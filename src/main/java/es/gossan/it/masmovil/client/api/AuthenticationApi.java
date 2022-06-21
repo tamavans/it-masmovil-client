@@ -10,7 +10,6 @@
  * Do not edit the class manually.
  */
 
-
 package es.gossan.it.masmovil.client.api;
 
 import java.io.IOException;
@@ -31,6 +30,7 @@ import es.gossan.it.masmovil.client.Pair;
 import es.gossan.it.masmovil.client.ProgressRequestBody;
 import es.gossan.it.masmovil.client.ProgressResponseBody;
 import es.gossan.it.masmovil.client.model.AuthenSIdResponse;
+import es.gossan.it.masmovil.client.model.LoginRequest;
 
 public class AuthenticationApi {
     private ApiClient apiClient;
@@ -53,110 +53,122 @@ public class AuthenticationApi {
 
     /**
      * Build call for loginAPI
-     * @param username Login Username (optional)
-     * @param password Login User Password (optional)
-     * @param domain Login domain instance (optional, default to test)
-     * @param progressListener Progress listener
-     * @param progressRequestListener Progress request listener
+     * 
+     * @param loginRequest
+     *            Login
+     * @param domain
+     *            Login domain instance (optional, default to test)
+     * @param progressListener
+     *            Progress listener
+     * @param progressRequestListener
+     *            Progress request listener
      * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @throws ApiException
+     *             If fail to serialize the request body object
      */
-    public com.squareup.okhttp.Call loginAPICall(String username, String password, String domain, final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
-        Object localVarPostBody = null;
+    public com.squareup.okhttp.Call loginAPICall(LoginRequest loginRequest, String domain,
+            final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener)
+            throws ApiException {
+        Object localVarPostBody = loginRequest;
 
         // create path and map variables
-        String localVarPath = "/v0/login-api";
+        String localVarPath = "/v2/login-api";
 
-        List<Pair> localVarQueryParams = new ArrayList<Pair>();
-        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
-        if (username != null)
-        localVarQueryParams.addAll(apiClient.parameterToPair("username", username));
-        if (password != null)
-        localVarQueryParams.addAll(apiClient.parameterToPair("password", password));
+        List<Pair> localVarQueryParams = new ArrayList<>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<>();
         if (domain != null)
-        localVarQueryParams.addAll(apiClient.parameterToPair("domain", domain));
+            localVarQueryParams.addAll(apiClient.parameterToPair("domain", domain));
 
-        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarHeaderParams = new HashMap<>();
 
-        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+        Map<String, Object> localVarFormParams = new HashMap<>();
 
-        final String[] localVarAccepts = {
-            "application/json"
-        };
+        final String[] localVarAccepts = { "application/json" };
         final String localVarAccept = apiClient.selectHeaderAccept(localVarAccepts);
-        if (localVarAccept != null) localVarHeaderParams.put("Accept", localVarAccept);
+        if (localVarAccept != null)
+            localVarHeaderParams.put("Accept", localVarAccept);
 
-        final String[] localVarContentTypes = {
-            "application/json"
-        };
+        final String[] localVarContentTypes = { "application/json" };
         final String localVarContentType = apiClient.selectHeaderContentType(localVarContentTypes);
         localVarHeaderParams.put("Content-Type", localVarContentType);
 
-        if(progressListener != null) {
+        if (progressListener != null) {
             apiClient.getHttpClient().networkInterceptors().add(new com.squareup.okhttp.Interceptor() {
                 @Override
                 public com.squareup.okhttp.Response intercept(com.squareup.okhttp.Interceptor.Chain chain) throws IOException {
                     com.squareup.okhttp.Response originalResponse = chain.proceed(chain.request());
-                    return originalResponse.newBuilder()
-                    .body(new ProgressResponseBody(originalResponse.body(), progressListener))
-                    .build();
+                    return originalResponse.newBuilder().body(new ProgressResponseBody(originalResponse.body(), progressListener)).build();
                 }
             });
         }
 
-        String[] localVarAuthNames = new String[] {  };
-        return apiClient.buildCall(localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarAuthNames, progressRequestListener);
+        String[] localVarAuthNames = new String[] {};
+        return apiClient.buildCall(localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams,
+                localVarFormParams, localVarAuthNames, progressRequestListener);
     }
 
-    @SuppressWarnings("rawtypes")
-    private com.squareup.okhttp.Call loginAPIValidateBeforeCall(String username, String password, String domain, final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
-        
+    private com.squareup.okhttp.Call loginAPIValidateBeforeCall(LoginRequest loginRequest, String domain,
+            final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener)
+            throws ApiException {
 
-        com.squareup.okhttp.Call call = loginAPICall(username, password, domain, progressListener, progressRequestListener);
-        return call;
-
+        return loginAPICall(loginRequest, domain, progressListener, progressRequestListener);
     }
 
     /**
-     * Recupera id de sesion, id de usuario y códigos de facturación del Cableoperador
-     * Con este endpoint recuperaremos información básica para el uso del resto de servicios como - &#x60;sessionID&#x60; Token de sesión - &#x60;parentAccId&#x60; Id del cableoperador - &#x60;billingCode&#x60; Listado de códigos de facturación del Cableoperador
-     * @param username Login Username (optional)
-     * @param password Login User Password (optional)
-     * @param domain Login domain instance (optional, default to test)
+     * Recupera id de sesion, id de usuario y códigos de facturación del Cableoperador Con este endpoint recuperaremos información básica para el uso
+     * del resto de servicios como - &#x60;sessionID&#x60; Token de sesión - &#x60;parentAccId&#x60; Id del cableoperador - &#x60;billingCode&#x60;
+     * Listado de códigos de facturación del Cableoperador
+     * 
+     * @param loginRequest
+     *            Login
+     * @param domain
+     *            Login domain instance (optional, default to test)
      * @return AuthenSIdResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @throws ApiException
+     *             If fail to call the API, e.g. server error or cannot deserialize the response body
      */
-    public AuthenSIdResponse loginAPI(String username, String password, String domain) throws ApiException {
-        ApiResponse<AuthenSIdResponse> resp = loginAPIWithHttpInfo(username, password, domain);
+    public AuthenSIdResponse loginAPI(LoginRequest loginRequest, String domain) throws ApiException {
+        ApiResponse<AuthenSIdResponse> resp = loginAPIWithHttpInfo(loginRequest, domain);
         return resp.getData();
     }
 
     /**
-     * Recupera id de sesion, id de usuario y códigos de facturación del Cableoperador
-     * Con este endpoint recuperaremos información básica para el uso del resto de servicios como - &#x60;sessionID&#x60; Token de sesión - &#x60;parentAccId&#x60; Id del cableoperador - &#x60;billingCode&#x60; Listado de códigos de facturación del Cableoperador
-     * @param username Login Username (optional)
-     * @param password Login User Password (optional)
-     * @param domain Login domain instance (optional, default to test)
+     * Recupera id de sesion, id de usuario y códigos de facturación del Cableoperador Con este endpoint recuperaremos información básica para el uso
+     * del resto de servicios como - &#x60;sessionID&#x60; Token de sesión - &#x60;parentAccId&#x60; Id del cableoperador - &#x60;billingCode&#x60;
+     * Listado de códigos de facturación del Cableoperador
+     * 
+     * @param loginRequest
+     *            Login
+     * @param domain
+     *            Login domain instance (optional, default to test)
      * @return ApiResponse&lt;AuthenSIdResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @throws ApiException
+     *             If fail to call the API, e.g. server error or cannot deserialize the response body
      */
-    public ApiResponse<AuthenSIdResponse> loginAPIWithHttpInfo(String username, String password, String domain) throws ApiException {
-        com.squareup.okhttp.Call call = loginAPIValidateBeforeCall(username, password, domain, null, null);
-        Type localVarReturnType = new TypeToken<AuthenSIdResponse>(){}.getType();
+    public ApiResponse<AuthenSIdResponse> loginAPIWithHttpInfo(LoginRequest loginRequest, String domain) throws ApiException {
+        com.squareup.okhttp.Call call = loginAPIValidateBeforeCall(loginRequest, domain, null, null);
+        Type localVarReturnType = new TypeToken<AuthenSIdResponse>() {
+        }.getType();
         return apiClient.execute(call, localVarReturnType);
     }
 
     /**
-     * Recupera id de sesion, id de usuario y códigos de facturación del Cableoperador (asynchronously)
-     * Con este endpoint recuperaremos información básica para el uso del resto de servicios como - &#x60;sessionID&#x60; Token de sesión - &#x60;parentAccId&#x60; Id del cableoperador - &#x60;billingCode&#x60; Listado de códigos de facturación del Cableoperador
-     * @param username Login Username (optional)
-     * @param password Login User Password (optional)
-     * @param domain Login domain instance (optional, default to test)
-     * @param callback The callback to be executed when the API call finishes
+     * Recupera id de sesion, id de usuario y códigos de facturación del Cableoperador (asynchronously) Con este endpoint recuperaremos información
+     * básica para el uso del resto de servicios como - &#x60;sessionID&#x60; Token de sesión - &#x60;parentAccId&#x60; Id del cableoperador -
+     * &#x60;billingCode&#x60; Listado de códigos de facturación del Cableoperador
+     * 
+     * @param loginRequest
+     *            Login
+     * @param domain
+     *            Login domain instance (optional, default to test)
+     * @param callback
+     *            The callback to be executed when the API call finishes
      * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @throws ApiException
+     *             If fail to process the API call, e.g. serializing the request body object
      */
-    public com.squareup.okhttp.Call loginAPIAsync(String username, String password, String domain, final ApiCallback<AuthenSIdResponse> callback) throws ApiException {
+    public com.squareup.okhttp.Call loginAPIAsync(LoginRequest loginRequest, String domain, final ApiCallback<AuthenSIdResponse> callback)
+            throws ApiException {
 
         ProgressResponseBody.ProgressListener progressListener = null;
         ProgressRequestBody.ProgressRequestListener progressRequestListener = null;
@@ -177,8 +189,9 @@ public class AuthenticationApi {
             };
         }
 
-        com.squareup.okhttp.Call call = loginAPIValidateBeforeCall(username, password, domain, progressListener, progressRequestListener);
-        Type localVarReturnType = new TypeToken<AuthenSIdResponse>(){}.getType();
+        com.squareup.okhttp.Call call = loginAPIValidateBeforeCall(loginRequest, domain, progressListener, progressRequestListener);
+        Type localVarReturnType = new TypeToken<AuthenSIdResponse>() {
+        }.getType();
         apiClient.executeAsync(call, localVarReturnType, callback);
         return call;
     }

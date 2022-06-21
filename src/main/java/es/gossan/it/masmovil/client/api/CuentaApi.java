@@ -80,16 +80,16 @@ public class CuentaApi {
         Object localVarPostBody = bodyAccount;
 
         // create path and map variables
-        String localVarPath = "/v0/accounts";
+        String localVarPath = "/v2/accounts";
 
-        List<Pair> localVarQueryParams = new ArrayList<Pair>();
-        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarQueryParams = new ArrayList<>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<>();
 
-        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarHeaderParams = new HashMap<>();
         if (authorization != null)
             localVarHeaderParams.put("Authorization", apiClient.parameterToString(authorization));
 
-        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+        Map<String, Object> localVarFormParams = new HashMap<>();
 
         final String[] localVarAccepts = { "application/json" };
         final String localVarAccept = apiClient.selectHeaderAccept(localVarAccepts);
@@ -115,7 +115,6 @@ public class CuentaApi {
                 localVarFormParams, localVarAuthNames, progressRequestListener);
     }
 
-    @SuppressWarnings("rawtypes")
     private com.squareup.okhttp.Call addAccountValidateBeforeCall(String authorization, AccountRequest bodyAccount,
             final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener)
             throws ApiException {
@@ -130,9 +129,7 @@ public class CuentaApi {
             throw new ApiException("Missing the required parameter 'bodyAccount' when calling addAccount(Async)");
         }
 
-        com.squareup.okhttp.Call call = addAccountCall(authorization, bodyAccount, progressListener, progressRequestListener);
-        return call;
-
+        return addAccountCall(authorization, bodyAccount, progressListener, progressRequestListener);
     }
 
     /**
@@ -261,16 +258,16 @@ public class CuentaApi {
         Object localVarPostBody = altaDeLnea;
 
         // create path and map variables
-        String localVarPath = "/v0/accounts/{id}/order-items".replaceAll("\\{" + "id" + "\\}", apiClient.escapeString(id.toString()));
+        String localVarPath = "/v1/accounts/{id}/order-items".replace("\\{" + "id" + "\\}", apiClient.escapeString(id));
 
-        List<Pair> localVarQueryParams = new ArrayList<Pair>();
-        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarQueryParams = new ArrayList<>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<>();
 
-        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarHeaderParams = new HashMap<>();
         if (authorization != null)
             localVarHeaderParams.put("Authorization", apiClient.parameterToString(authorization));
 
-        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+        Map<String, Object> localVarFormParams = new HashMap<>();
 
         final String[] localVarAccepts = { "application/json" };
         final String localVarAccept = apiClient.selectHeaderAccept(localVarAccepts);
@@ -296,7 +293,6 @@ public class CuentaApi {
                 localVarFormParams, localVarAuthNames, progressRequestListener);
     }
 
-    @SuppressWarnings("rawtypes")
     private com.squareup.okhttp.Call addOrderItemValidateBeforeCall(String authorization, String id, NewLineRequest altaDeLnea,
             final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener)
             throws ApiException {
@@ -316,9 +312,7 @@ public class CuentaApi {
             throw new ApiException("Missing the required parameter 'altaDeLnea' when calling addOrderItem(Async)");
         }
 
-        com.squareup.okhttp.Call call = addOrderItemCall(authorization, id, altaDeLnea, progressListener, progressRequestListener);
-        return call;
-
+        return addOrderItemCall(authorization, id, altaDeLnea, progressListener, progressRequestListener);
     }
 
     /**
@@ -450,10 +444,10 @@ public class CuentaApi {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/v0/accounts/{id}/cases".replaceAll("\\{" + "id" + "\\}", apiClient.escapeString(id.toString()));
+        String localVarPath = "/v1/accounts/{id}/cases".replace("\\{" + "id" + "\\}", apiClient.escapeString(id));
 
-        List<Pair> localVarQueryParams = new ArrayList<Pair>();
-        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarQueryParams = new ArrayList<>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<>();
         if (rowsPerPage != null)
             localVarQueryParams.addAll(apiClient.parameterToPair("rowsPerPage", rowsPerPage));
         if (actualPage != null)
@@ -463,11 +457,11 @@ public class CuentaApi {
         if (endDate != null)
             localVarQueryParams.addAll(apiClient.parameterToPair("endDate", endDate));
 
-        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarHeaderParams = new HashMap<>();
         if (authorization != null)
             localVarHeaderParams.put("Authorization", apiClient.parameterToString(authorization));
 
-        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+        Map<String, Object> localVarFormParams = new HashMap<>();
 
         final String[] localVarAccepts = { "application/json" };
         final String localVarAccept = apiClient.selectHeaderAccept(localVarAccepts);
@@ -493,7 +487,6 @@ public class CuentaApi {
                 localVarFormParams, localVarAuthNames, progressRequestListener);
     }
 
-    @SuppressWarnings("rawtypes")
     private com.squareup.okhttp.Call getAccCasesValidateBeforeCall(String authorization, String id, Long rowsPerPage, Long actualPage,
             LocalDate iniDate, LocalDate endDate, final ProgressResponseBody.ProgressListener progressListener,
             final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
@@ -518,10 +511,7 @@ public class CuentaApi {
             throw new ApiException("Missing the required parameter 'actualPage' when calling getAccCases(Async)");
         }
 
-        com.squareup.okhttp.Call call = getAccCasesCall(authorization, id, rowsPerPage, actualPage, iniDate, endDate, progressListener,
-                progressRequestListener);
-        return call;
-
+        return getAccCasesCall(authorization, id, rowsPerPage, actualPage, iniDate, endDate, progressListener, progressRequestListener);
     }
 
     /**
@@ -668,16 +658,16 @@ public class CuentaApi {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/v0/accounts/{id}".replaceAll("\\{" + "id" + "\\}", apiClient.escapeString(id.toString()));
+        String localVarPath = "/v1/accounts/{id}".replace("\\{" + "id" + "\\}", apiClient.escapeString(id));
 
-        List<Pair> localVarQueryParams = new ArrayList<Pair>();
-        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarQueryParams = new ArrayList<>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<>();
 
-        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarHeaderParams = new HashMap<>();
         if (authorization != null)
             localVarHeaderParams.put("Authorization", apiClient.parameterToString(authorization));
 
-        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+        Map<String, Object> localVarFormParams = new HashMap<>();
 
         final String[] localVarAccepts = { "application/json" };
         final String localVarAccept = apiClient.selectHeaderAccept(localVarAccepts);
@@ -703,7 +693,6 @@ public class CuentaApi {
                 localVarFormParams, localVarAuthNames, progressRequestListener);
     }
 
-    @SuppressWarnings("rawtypes")
     private com.squareup.okhttp.Call getAccountByIdValidateBeforeCall(String authorization, String id,
             final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener)
             throws ApiException {
@@ -718,9 +707,7 @@ public class CuentaApi {
             throw new ApiException("Missing the required parameter 'id' when calling getAccountById(Async)");
         }
 
-        com.squareup.okhttp.Call call = getAccountByIdCall(authorization, id, progressListener, progressRequestListener);
-        return call;
-
+        return getAccountByIdCall(authorization, id, progressListener, progressRequestListener);
     }
 
     /**
@@ -827,20 +814,20 @@ public class CuentaApi {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/v0/accounts";
+        String localVarPath = "/v2/accounts";
 
-        List<Pair> localVarQueryParams = new ArrayList<Pair>();
-        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarQueryParams = new ArrayList<>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<>();
         if (rowsPerPage != null)
             localVarQueryParams.addAll(apiClient.parameterToPair("rowsPerPage", rowsPerPage));
         if (actualPage != null)
             localVarQueryParams.addAll(apiClient.parameterToPair("actualPage", actualPage));
 
-        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarHeaderParams = new HashMap<>();
         if (authorization != null)
             localVarHeaderParams.put("Authorization", apiClient.parameterToString(authorization));
 
-        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+        Map<String, Object> localVarFormParams = new HashMap<>();
 
         final String[] localVarAccepts = { "application/json" };
         final String localVarAccept = apiClient.selectHeaderAccept(localVarAccepts);
@@ -866,7 +853,6 @@ public class CuentaApi {
                 localVarFormParams, localVarAuthNames, progressRequestListener);
     }
 
-    @SuppressWarnings("rawtypes")
     private com.squareup.okhttp.Call getAccountListValidateBeforeCall(String authorization, Long rowsPerPage, Long actualPage,
             final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener)
             throws ApiException {
@@ -886,9 +872,7 @@ public class CuentaApi {
             throw new ApiException("Missing the required parameter 'actualPage' when calling getAccountList(Async)");
         }
 
-        com.squareup.okhttp.Call call = getAccountListCall(authorization, rowsPerPage, actualPage, progressListener, progressRequestListener);
-        return call;
-
+        return getAccountListCall(authorization, rowsPerPage, actualPage, progressListener, progressRequestListener);
     }
 
     /**
@@ -1013,10 +997,10 @@ public class CuentaApi {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/v0/accounts/{id}/assets".replaceAll("\\{" + "id" + "\\}", apiClient.escapeString(id.toString()));
+        String localVarPath = "/v1/accounts/{id}/assets".replace("\\{" + "id" + "\\}", apiClient.escapeString(id));
 
-        List<Pair> localVarQueryParams = new ArrayList<Pair>();
-        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarQueryParams = new ArrayList<>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<>();
         if (rowsPerPage != null)
             localVarQueryParams.addAll(apiClient.parameterToPair("rowsPerPage", rowsPerPage));
         if (actualPage != null)
@@ -1030,11 +1014,11 @@ public class CuentaApi {
         if (status != null)
             localVarQueryParams.addAll(apiClient.parameterToPair("status", status));
 
-        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarHeaderParams = new HashMap<>();
         if (authorization != null)
             localVarHeaderParams.put("Authorization", apiClient.parameterToString(authorization));
 
-        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+        Map<String, Object> localVarFormParams = new HashMap<>();
 
         final String[] localVarAccepts = { "application/json" };
         final String localVarAccept = apiClient.selectHeaderAccept(localVarAccepts);
@@ -1060,7 +1044,6 @@ public class CuentaApi {
                 localVarFormParams, localVarAuthNames, progressRequestListener);
     }
 
-    @SuppressWarnings("rawtypes")
     private com.squareup.okhttp.Call getAssetHierarchyValidateBeforeCall(String authorization, String id, Long rowsPerPage, Long actualPage,
             String phone, LocalDate iniDate, LocalDate endDate, String status, final ProgressResponseBody.ProgressListener progressListener,
             final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
@@ -1085,10 +1068,8 @@ public class CuentaApi {
             throw new ApiException("Missing the required parameter 'actualPage' when calling getAssetHierarchy(Async)");
         }
 
-        com.squareup.okhttp.Call call = getAssetHierarchyCall(authorization, id, rowsPerPage, actualPage, phone, iniDate, endDate, status,
-                progressListener, progressRequestListener);
-        return call;
-
+        return getAssetHierarchyCall(authorization, id, rowsPerPage, actualPage, phone, iniDate, endDate, status, progressListener,
+                progressRequestListener);
     }
 
     /**
@@ -1262,10 +1243,10 @@ public class CuentaApi {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/v0/accounts/{id}/order-items".replaceAll("\\{" + "id" + "\\}", apiClient.escapeString(id.toString()));
+        String localVarPath = "/v1/accounts/{id}/order-items".replace("\\{" + "id" + "\\}", apiClient.escapeString(id));
 
-        List<Pair> localVarQueryParams = new ArrayList<Pair>();
-        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarQueryParams = new ArrayList<>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<>();
         if (rowsPerPage != null)
             localVarQueryParams.addAll(apiClient.parameterToPair("rowsPerPage", rowsPerPage));
         if (actualPage != null)
@@ -1277,11 +1258,11 @@ public class CuentaApi {
         if (endDate != null)
             localVarQueryParams.addAll(apiClient.parameterToPair("endDate", endDate));
 
-        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarHeaderParams = new HashMap<>();
         if (authorization != null)
             localVarHeaderParams.put("Authorization", apiClient.parameterToString(authorization));
 
-        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+        Map<String, Object> localVarFormParams = new HashMap<>();
 
         final String[] localVarAccepts = { "application/json" };
         final String localVarAccept = apiClient.selectHeaderAccept(localVarAccepts);
@@ -1307,7 +1288,6 @@ public class CuentaApi {
                 localVarFormParams, localVarAuthNames, progressRequestListener);
     }
 
-    @SuppressWarnings("rawtypes")
     private com.squareup.okhttp.Call getOrderHierarchyValidateBeforeCall(String authorization, String id, Long rowsPerPage, Long actualPage,
             String phone, LocalDate iniDate, LocalDate endDate, final ProgressResponseBody.ProgressListener progressListener,
             final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
@@ -1332,10 +1312,7 @@ public class CuentaApi {
             throw new ApiException("Missing the required parameter 'actualPage' when calling getOrderHierarchy(Async)");
         }
 
-        com.squareup.okhttp.Call call = getOrderHierarchyCall(authorization, id, rowsPerPage, actualPage, phone, iniDate, endDate, progressListener,
-                progressRequestListener);
-        return call;
-
+        return getOrderHierarchyCall(authorization, id, rowsPerPage, actualPage, phone, iniDate, endDate, progressListener, progressRequestListener);
     }
 
     /**
@@ -1497,10 +1474,10 @@ public class CuentaApi {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/v0/accounts/port-out";
+        String localVarPath = "/v1/accounts/port-out";
 
-        List<Pair> localVarQueryParams = new ArrayList<Pair>();
-        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarQueryParams = new ArrayList<>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<>();
         if (iniDate != null)
             localVarQueryParams.addAll(apiClient.parameterToPair("iniDate", iniDate));
         if (endDate != null)
@@ -1508,11 +1485,11 @@ public class CuentaApi {
         if (status != null)
             localVarQueryParams.addAll(apiClient.parameterToPair("status", status));
 
-        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarHeaderParams = new HashMap<>();
         if (authorization != null)
             localVarHeaderParams.put("Authorization", apiClient.parameterToString(authorization));
 
-        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+        Map<String, Object> localVarFormParams = new HashMap<>();
 
         final String[] localVarAccepts = { "application/json" };
         final String localVarAccept = apiClient.selectHeaderAccept(localVarAccepts);
@@ -1538,7 +1515,6 @@ public class CuentaApi {
                 localVarFormParams, localVarAuthNames, progressRequestListener);
     }
 
-    @SuppressWarnings("rawtypes")
     private com.squareup.okhttp.Call portOutValidateBeforeCall(String authorization, LocalDate iniDate, LocalDate endDate, String status,
             final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener)
             throws ApiException {
@@ -1548,9 +1524,7 @@ public class CuentaApi {
             throw new ApiException("Missing the required parameter 'authorization' when calling portOut(Async)");
         }
 
-        com.squareup.okhttp.Call call = portOutCall(authorization, iniDate, endDate, status, progressListener, progressRequestListener);
-        return call;
-
+        return portOutCall(authorization, iniDate, endDate, status, progressListener, progressRequestListener);
     }
 
     /**

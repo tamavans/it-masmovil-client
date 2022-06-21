@@ -10,12 +10,9 @@
  * Do not edit the class manually.
  */
 
-
 package es.gossan.it.masmovil.client.model;
 
 import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Objects;
 
 import com.google.gson.annotations.SerializedName;
@@ -27,238 +24,228 @@ import io.swagger.annotations.ApiModelProperty;
  */
 @javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2020-09-01T08:11:05.299Z")
 
-
-
 public class AuthenSIdResponse {
-  @SerializedName("parentAccId")
-  private String parentAccId = null;
+    @SerializedName("parentAccId")
+    private String parentAccId = null;
 
-  @SerializedName("userId")
-  private String userId = null;
+    @SerializedName("userId")
+    private String userId = null;
 
-  @SerializedName("statusMessage")
-  private String statusMessage = null;
+    @SerializedName("statusMessage")
+    private String statusMessage = null;
 
-  @SerializedName("statusCode")
-  private BigDecimal statusCode = null;
+    @SerializedName("statusCode")
+    private BigDecimal statusCode = null;
 
-  @SerializedName("sessionId")
-  private String sessionId = null;
+    @SerializedName("sessionId")
+    private String sessionId = null;
 
-  @SerializedName("isSuccess")
-  private Boolean isSuccess = null;
+    @SerializedName("isSuccess")
+    private Boolean isSuccess = null;
 
-  @SerializedName("billingCode")
-  private List<String> billingCode = null;
+    @SerializedName("billingCode")
+    private AuthenSIdResponseBillingCode billingCode = null;
 
-  @SerializedName("baseUrl")
-  private String baseUrl = null;
+    @SerializedName("baseUrl")
+    private String baseUrl = null;
 
-  public AuthenSIdResponse parentAccId(String parentAccId) {
-    this.parentAccId = parentAccId;
-    return this;
-  }
-
-   /**
-   * Get parentAccId
-   * @return parentAccId
-  **/
-  @ApiModelProperty(example = "0010C000006CP8zQDC", value = "")
-  public String getParentAccId() {
-    return parentAccId;
-  }
-
-  public void setParentAccId(String parentAccId) {
-    this.parentAccId = parentAccId;
-  }
-
-  public AuthenSIdResponse userId(String userId) {
-    this.userId = userId;
-    return this;
-  }
-
-   /**
-   * Get userId
-   * @return userId
-  **/
-  @ApiModelProperty(example = "0050C000002T9s5RAC", value = "")
-  public String getUserId() {
-    return userId;
-  }
-
-  public void setUserId(String userId) {
-    this.userId = userId;
-  }
-
-  public AuthenSIdResponse statusMessage(String statusMessage) {
-    this.statusMessage = statusMessage;
-    return this;
-  }
-
-   /**
-   * Get statusMessage
-   * @return statusMessage
-  **/
-  @ApiModelProperty(example = "OK", value = "")
-  public String getStatusMessage() {
-    return statusMessage;
-  }
-
-  public void setStatusMessage(String statusMessage) {
-    this.statusMessage = statusMessage;
-  }
-
-  public AuthenSIdResponse statusCode(BigDecimal statusCode) {
-    this.statusCode = statusCode;
-    return this;
-  }
-
-   /**
-   * Get statusCode
-   * @return statusCode
-  **/
-  @ApiModelProperty(example = "200.0", value = "")
-  public BigDecimal getStatusCode() {
-    return statusCode;
-  }
-
-  public void setStatusCode(BigDecimal statusCode) {
-    this.statusCode = statusCode;
-  }
-
-  public AuthenSIdResponse sessionId(String sessionId) {
-    this.sessionId = sessionId;
-    return this;
-  }
-
-   /**
-   * Get sessionId
-   * @return sessionId
-  **/
-  @ApiModelProperty(example = "00D0C0098520iog!AQIAQJG87LHaKZJHbqs0oOFvbq8Cv.f6D3jZeE0uZsa7gpTCsN81vHPvRS5cP7tOV7PxqRMwOs2Yozlm8q3IerlYSYL4cVb", value = "")
-  public String getSessionId() {
-    return sessionId;
-  }
-
-  public void setSessionId(String sessionId) {
-    this.sessionId = sessionId;
-  }
-
-  public AuthenSIdResponse isSuccess(Boolean isSuccess) {
-    this.isSuccess = isSuccess;
-    return this;
-  }
-
-   /**
-   * Get isSuccess
-   * @return isSuccess
-  **/
-  @ApiModelProperty(example = "true", value = "")
-  public Boolean isIsSuccess() {
-    return isSuccess;
-  }
-
-  public void setIsSuccess(Boolean isSuccess) {
-    this.isSuccess = isSuccess;
-  }
-
-  public AuthenSIdResponse billingCode(List<String> billingCode) {
-    this.billingCode = billingCode;
-    return this;
-  }
-
-  public AuthenSIdResponse addBillingCodeItem(String billingCodeItem) {
-    if (this.billingCode == null) {
-      this.billingCode = new ArrayList<String>();
+    public AuthenSIdResponse parentAccId(String parentAccId) {
+        this.parentAccId = parentAccId;
+        return this;
     }
-    this.billingCode.add(billingCodeItem);
-    return this;
-  }
 
-   /**
-   * Listado de códigos de facturación
-   * @return billingCode
-  **/
-  @ApiModelProperty(value = "Listado de códigos de facturación")
-  public List<String> getBillingCode() {
-    return billingCode;
-  }
-
-  public void setBillingCode(List<String> billingCode) {
-    this.billingCode = billingCode;
-  }
-
-  public AuthenSIdResponse baseUrl(String baseUrl) {
-    this.baseUrl = baseUrl;
-    return this;
-  }
-
-   /**
-   * Get baseUrl
-   * @return baseUrl
-  **/
-  @ApiModelProperty(example = "https://masmovil--DEV21.cs110.my.salesforce.com/services/Soap/c/44.0/00D0C0000000iog", value = "")
-  public String getBaseUrl() {
-    return baseUrl;
-  }
-
-  public void setBaseUrl(String baseUrl) {
-    this.baseUrl = baseUrl;
-  }
-
-
-  @Override
-  public boolean equals(java.lang.Object o) {
-    if (this == o) {
-      return true;
+    /**
+     * Get parentAccId
+     * 
+     * @return parentAccId
+     **/
+    @ApiModelProperty(example = "0010C000006CP8zQDC", value = "")
+    public String getParentAccId() {
+        return parentAccId;
     }
-    if (o == null || getClass() != o.getClass()) {
-      return false;
+
+    public void setParentAccId(String parentAccId) {
+        this.parentAccId = parentAccId;
     }
-    AuthenSIdResponse authenSIdResponse = (AuthenSIdResponse) o;
-    return Objects.equals(this.parentAccId, authenSIdResponse.parentAccId) &&
-        Objects.equals(this.userId, authenSIdResponse.userId) &&
-        Objects.equals(this.statusMessage, authenSIdResponse.statusMessage) &&
-        Objects.equals(this.statusCode, authenSIdResponse.statusCode) &&
-        Objects.equals(this.sessionId, authenSIdResponse.sessionId) &&
-        Objects.equals(this.isSuccess, authenSIdResponse.isSuccess) &&
-        Objects.equals(this.billingCode, authenSIdResponse.billingCode) &&
-        Objects.equals(this.baseUrl, authenSIdResponse.baseUrl);
-  }
 
-  @Override
-  public int hashCode() {
-    return Objects.hash(parentAccId, userId, statusMessage, statusCode, sessionId, isSuccess, billingCode, baseUrl);
-  }
-
-
-  @Override
-  public String toString() {
-    StringBuilder sb = new StringBuilder();
-    sb.append("class AuthenSIdResponse {\n");
-    
-    sb.append("    parentAccId: ").append(toIndentedString(parentAccId)).append("\n");
-    sb.append("    userId: ").append(toIndentedString(userId)).append("\n");
-    sb.append("    statusMessage: ").append(toIndentedString(statusMessage)).append("\n");
-    sb.append("    statusCode: ").append(toIndentedString(statusCode)).append("\n");
-    sb.append("    sessionId: ").append(toIndentedString(sessionId)).append("\n");
-    sb.append("    isSuccess: ").append(toIndentedString(isSuccess)).append("\n");
-    sb.append("    billingCode: ").append(toIndentedString(billingCode)).append("\n");
-    sb.append("    baseUrl: ").append(toIndentedString(baseUrl)).append("\n");
-    sb.append("}");
-    return sb.toString();
-  }
-
-  /**
-   * Convert the given object to string with each line indented by 4 spaces
-   * (except the first line).
-   */
-  private String toIndentedString(java.lang.Object o) {
-    if (o == null) {
-      return "null";
+    public AuthenSIdResponse userId(String userId) {
+        this.userId = userId;
+        return this;
     }
-    return o.toString().replace("\n", "\n    ");
-  }
+
+    /**
+     * Get userId
+     * 
+     * @return userId
+     **/
+    @ApiModelProperty(example = "0050C000002T9s5RAC", value = "")
+    public String getUserId() {
+        return userId;
+    }
+
+    public void setUserId(String userId) {
+        this.userId = userId;
+    }
+
+    public AuthenSIdResponse statusMessage(String statusMessage) {
+        this.statusMessage = statusMessage;
+        return this;
+    }
+
+    /**
+     * Get statusMessage
+     * 
+     * @return statusMessage
+     **/
+    @ApiModelProperty(example = "OK", value = "")
+    public String getStatusMessage() {
+        return statusMessage;
+    }
+
+    public void setStatusMessage(String statusMessage) {
+        this.statusMessage = statusMessage;
+    }
+
+    public AuthenSIdResponse statusCode(BigDecimal statusCode) {
+        this.statusCode = statusCode;
+        return this;
+    }
+
+    /**
+     * Get statusCode
+     * 
+     * @return statusCode
+     **/
+    @ApiModelProperty(example = "200.0", value = "")
+    public BigDecimal getStatusCode() {
+        return statusCode;
+    }
+
+    public void setStatusCode(BigDecimal statusCode) {
+        this.statusCode = statusCode;
+    }
+
+    public AuthenSIdResponse sessionId(String sessionId) {
+        this.sessionId = sessionId;
+        return this;
+    }
+
+    /**
+     * Get sessionId
+     * 
+     * @return sessionId
+     **/
+    @ApiModelProperty(example = "00D0C0098520iog!AQIAQJG87LHaKZJHbqs0oOFvbq8Cv.f6D3jZeE0uZsa7gpTCsN81vHPvRS5cP7tOV7PxqRMwOs2Yozlm8q3IerlYSYL4cVb", value = "")
+    public String getSessionId() {
+        return sessionId;
+    }
+
+    public void setSessionId(String sessionId) {
+        this.sessionId = sessionId;
+    }
+
+    public AuthenSIdResponse isSuccess(Boolean isSuccess) {
+        this.isSuccess = isSuccess;
+        return this;
+    }
+
+    /**
+     * Get isSuccess
+     * 
+     * @return isSuccess
+     **/
+    @ApiModelProperty(example = "true", value = "")
+    public Boolean isIsSuccess() {
+        return isSuccess;
+    }
+
+    public void setIsSuccess(Boolean isSuccess) {
+        this.isSuccess = isSuccess;
+    }
+
+    public AuthenSIdResponse billingCode(AuthenSIdResponseBillingCode billingCode) {
+        this.billingCode = billingCode;
+        return this;
+    }
+
+    /**
+     * Get billingCode
+     * 
+     * @return billingCode
+     **/
+    public AuthenSIdResponseBillingCode getBillingCode() {
+        return billingCode;
+    }
+
+    public void setBillingCode(AuthenSIdResponseBillingCode billingCode) {
+        this.billingCode = billingCode;
+    }
+
+    public AuthenSIdResponse baseUrl(String baseUrl) {
+        this.baseUrl = baseUrl;
+        return this;
+    }
+
+    /**
+     * Get baseUrl
+     * 
+     * @return baseUrl
+     **/
+    @ApiModelProperty(example = "https://masmovil--DEV21.cs110.my.salesforce.com/services/Soap/c/44.0/00D0C0000000iog", value = "")
+    public String getBaseUrl() {
+        return baseUrl;
+    }
+
+    public void setBaseUrl(String baseUrl) {
+        this.baseUrl = baseUrl;
+    }
+
+    @Override
+    public boolean equals(java.lang.Object o) {
+        if (this == o) {
+            return true;
+        }
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
+        AuthenSIdResponse authenSIdResponse = (AuthenSIdResponse) o;
+        return Objects.equals(this.parentAccId, authenSIdResponse.parentAccId) && Objects.equals(this.userId, authenSIdResponse.userId)
+                && Objects.equals(this.statusMessage, authenSIdResponse.statusMessage)
+                && Objects.equals(this.statusCode, authenSIdResponse.statusCode) && Objects.equals(this.sessionId, authenSIdResponse.sessionId)
+                && Objects.equals(this.isSuccess, authenSIdResponse.isSuccess) && Objects.equals(this.billingCode, authenSIdResponse.billingCode)
+                && Objects.equals(this.baseUrl, authenSIdResponse.baseUrl);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(parentAccId, userId, statusMessage, statusCode, sessionId, isSuccess, billingCode, baseUrl);
+    }
+
+    @Override
+    public String toString() {
+        StringBuilder sb = new StringBuilder();
+        sb.append("class AuthenSIdResponse {\n");
+
+        sb.append("    parentAccId: ").append(toIndentedString(parentAccId)).append("\n");
+        sb.append("    userId: ").append(toIndentedString(userId)).append("\n");
+        sb.append("    statusMessage: ").append(toIndentedString(statusMessage)).append("\n");
+        sb.append("    statusCode: ").append(toIndentedString(statusCode)).append("\n");
+        sb.append("    sessionId: ").append(toIndentedString(sessionId)).append("\n");
+        sb.append("    isSuccess: ").append(toIndentedString(isSuccess)).append("\n");
+        sb.append("    billingCode: ").append(toIndentedString(billingCode)).append("\n");
+        sb.append("    baseUrl: ").append(toIndentedString(baseUrl)).append("\n");
+        sb.append("}");
+        return sb.toString();
+    }
+
+    /**
+     * Convert the given object to string with each line indented by 4 spaces (except the first line).
+     */
+    private String toIndentedString(java.lang.Object o) {
+        if (o == null) {
+            return "null";
+        }
+        return o.toString().replace("\n", "\n    ");
+    }
 
 }
-

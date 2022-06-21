@@ -10,7 +10,6 @@
  * Do not edit the class manually.
  */
 
-
 package es.gossan.it.masmovil.client.api;
 
 import java.io.IOException;
@@ -58,79 +57,87 @@ public class QueryUtilApi {
 
     /**
      * Build call for getCCases
-     * @param authorization  (required)
-     * @param caseType Tipología del caso (optional)
-     * @param progressListener Progress listener
-     * @param progressRequestListener Progress request listener
+     * 
+     * @param authorization
+     *            (required)
+     * @param caseType
+     *            Tipología del caso (optional)
+     * @param progressListener
+     *            Progress listener
+     * @param progressRequestListener
+     *            Progress request listener
      * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @throws ApiException
+     *             If fail to serialize the request body object
      */
-    public com.squareup.okhttp.Call getCCasesCall(String authorization, String caseType, final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
+    public com.squareup.okhttp.Call getCCasesCall(String authorization, String caseType, final ProgressResponseBody.ProgressListener progressListener,
+            final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/v0/query-util/catalog-cases";
+        String localVarPath = "/v1/query-util/catalog-cases";
 
-        List<Pair> localVarQueryParams = new ArrayList<Pair>();
-        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarQueryParams = new ArrayList<>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<>();
         if (caseType != null)
-        localVarQueryParams.addAll(apiClient.parameterToPair("caseType", caseType));
+            localVarQueryParams.addAll(apiClient.parameterToPair("caseType", caseType));
 
-        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarHeaderParams = new HashMap<>();
         if (authorization != null)
-        localVarHeaderParams.put("Authorization", apiClient.parameterToString(authorization));
+            localVarHeaderParams.put("Authorization", apiClient.parameterToString(authorization));
 
-        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+        Map<String, Object> localVarFormParams = new HashMap<>();
 
-        final String[] localVarAccepts = {
-            "application/json"
-        };
+        final String[] localVarAccepts = { "application/json" };
         final String localVarAccept = apiClient.selectHeaderAccept(localVarAccepts);
-        if (localVarAccept != null) localVarHeaderParams.put("Accept", localVarAccept);
+        if (localVarAccept != null)
+            localVarHeaderParams.put("Accept", localVarAccept);
 
-        final String[] localVarContentTypes = {
-            "application/json"
-        };
+        final String[] localVarContentTypes = { "application/json" };
         final String localVarContentType = apiClient.selectHeaderContentType(localVarContentTypes);
         localVarHeaderParams.put("Content-Type", localVarContentType);
 
-        if(progressListener != null) {
+        if (progressListener != null) {
             apiClient.getHttpClient().networkInterceptors().add(new com.squareup.okhttp.Interceptor() {
                 @Override
                 public com.squareup.okhttp.Response intercept(com.squareup.okhttp.Interceptor.Chain chain) throws IOException {
                     com.squareup.okhttp.Response originalResponse = chain.proceed(chain.request());
-                    return originalResponse.newBuilder()
-                    .body(new ProgressResponseBody(originalResponse.body(), progressListener))
-                    .build();
+                    return originalResponse.newBuilder().body(new ProgressResponseBody(originalResponse.body(), progressListener)).build();
                 }
             });
         }
 
-        String[] localVarAuthNames = new String[] {  };
-        return apiClient.buildCall(localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarAuthNames, progressRequestListener);
+        String[] localVarAuthNames = new String[] {};
+        return apiClient.buildCall(localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams,
+                localVarFormParams, localVarAuthNames, progressRequestListener);
     }
 
-    @SuppressWarnings("rawtypes")
-    private com.squareup.okhttp.Call getCCasesValidateBeforeCall(String authorization, String caseType, final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
-        
+    private com.squareup.okhttp.Call getCCasesValidateBeforeCall(String authorization, String caseType,
+            final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener)
+            throws ApiException {
+
         // verify the required parameter 'authorization' is set
         if (authorization == null) {
             throw new ApiException("Missing the required parameter 'authorization' when calling getCCases(Async)");
         }
-        
 
-        com.squareup.okhttp.Call call = getCCasesCall(authorization, caseType, progressListener, progressRequestListener);
-        return call;
-
+        return getCCasesCall(authorization, caseType, progressListener, progressRequestListener);
     }
 
     /**
-     * Consulta catálogo casos postventa
-     *  ## **Funcionalidad**  Consulta información de catálogo de casos postventa &lt;br&gt;  ## **Parámetros**  Información opcional de la consulta, si no se selecciona valor, todas las tipologías serán recuperadas. Parámetros:  * query - Parámetros que se añaden a la URL. Por ejemplo, en /items?id&#x3D;###, el parámetro de consulta es id.&lt;br&gt; [Parameter Object](https://swagger.io/specification/v2/)   ##    |      Parámetro     |         Tipo         |            Requerido              |                  Descripción                   |  | ----------- | ---------------- | --------------------- | ------------------------------------- |  | caseType            |  query          | No  |  Tipología del caso &lt;br&gt;  
-     * @param authorization  (required)
-     * @param caseType Tipología del caso (optional)
+     * Consulta catálogo casos postventa ## **Funcionalidad** Consulta información de catálogo de casos postventa &lt;br&gt; ## **Parámetros**
+     * Información opcional de la consulta, si no se selecciona valor, todas las tipologías serán recuperadas. Parámetros: * query - Parámetros que se
+     * añaden a la URL. Por ejemplo, en /items?id&#x3D;###, el parámetro de consulta es id.&lt;br&gt; [Parameter
+     * Object](https://swagger.io/specification/v2/) ## | Parámetro | Tipo | Requerido | Descripción | | ----------- | ---------------- |
+     * --------------------- | ------------------------------------- | | caseType | query | No | Tipología del caso &lt;br&gt;
+     * 
+     * @param authorization
+     *            (required)
+     * @param caseType
+     *            Tipología del caso (optional)
      * @return CtgCasesResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @throws ApiException
+     *             If fail to call the API, e.g. server error or cannot deserialize the response body
      */
     public CtgCasesResponse getCCases(String authorization, String caseType) throws ApiException {
         ApiResponse<CtgCasesResponse> resp = getCCasesWithHttpInfo(authorization, caseType);
@@ -138,29 +145,46 @@ public class QueryUtilApi {
     }
 
     /**
-     * Consulta catálogo casos postventa
-     *  ## **Funcionalidad**  Consulta información de catálogo de casos postventa &lt;br&gt;  ## **Parámetros**  Información opcional de la consulta, si no se selecciona valor, todas las tipologías serán recuperadas. Parámetros:  * query - Parámetros que se añaden a la URL. Por ejemplo, en /items?id&#x3D;###, el parámetro de consulta es id.&lt;br&gt; [Parameter Object](https://swagger.io/specification/v2/)   ##    |      Parámetro     |         Tipo         |            Requerido              |                  Descripción                   |  | ----------- | ---------------- | --------------------- | ------------------------------------- |  | caseType            |  query          | No  |  Tipología del caso &lt;br&gt;  
-     * @param authorization  (required)
-     * @param caseType Tipología del caso (optional)
+     * Consulta catálogo casos postventa ## **Funcionalidad** Consulta información de catálogo de casos postventa &lt;br&gt; ## **Parámetros**
+     * Información opcional de la consulta, si no se selecciona valor, todas las tipologías serán recuperadas. Parámetros: * query - Parámetros que se
+     * añaden a la URL. Por ejemplo, en /items?id&#x3D;###, el parámetro de consulta es id.&lt;br&gt; [Parameter
+     * Object](https://swagger.io/specification/v2/) ## | Parámetro | Tipo | Requerido | Descripción | | ----------- | ---------------- |
+     * --------------------- | ------------------------------------- | | caseType | query | No | Tipología del caso &lt;br&gt;
+     * 
+     * @param authorization
+     *            (required)
+     * @param caseType
+     *            Tipología del caso (optional)
      * @return ApiResponse&lt;CtgCasesResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @throws ApiException
+     *             If fail to call the API, e.g. server error or cannot deserialize the response body
      */
     public ApiResponse<CtgCasesResponse> getCCasesWithHttpInfo(String authorization, String caseType) throws ApiException {
         com.squareup.okhttp.Call call = getCCasesValidateBeforeCall(authorization, caseType, null, null);
-        Type localVarReturnType = new TypeToken<CtgCasesResponse>(){}.getType();
+        Type localVarReturnType = new TypeToken<CtgCasesResponse>() {
+        }.getType();
         return apiClient.execute(call, localVarReturnType);
     }
 
     /**
-     * Consulta catálogo casos postventa (asynchronously)
-     *  ## **Funcionalidad**  Consulta información de catálogo de casos postventa &lt;br&gt;  ## **Parámetros**  Información opcional de la consulta, si no se selecciona valor, todas las tipologías serán recuperadas. Parámetros:  * query - Parámetros que se añaden a la URL. Por ejemplo, en /items?id&#x3D;###, el parámetro de consulta es id.&lt;br&gt; [Parameter Object](https://swagger.io/specification/v2/)   ##    |      Parámetro     |         Tipo         |            Requerido              |                  Descripción                   |  | ----------- | ---------------- | --------------------- | ------------------------------------- |  | caseType            |  query          | No  |  Tipología del caso &lt;br&gt;  
-     * @param authorization  (required)
-     * @param caseType Tipología del caso (optional)
-     * @param callback The callback to be executed when the API call finishes
+     * Consulta catálogo casos postventa (asynchronously) ## **Funcionalidad** Consulta información de catálogo de casos postventa &lt;br&gt; ##
+     * **Parámetros** Información opcional de la consulta, si no se selecciona valor, todas las tipologías serán recuperadas. Parámetros: * query -
+     * Parámetros que se añaden a la URL. Por ejemplo, en /items?id&#x3D;###, el parámetro de consulta es id.&lt;br&gt; [Parameter
+     * Object](https://swagger.io/specification/v2/) ## | Parámetro | Tipo | Requerido | Descripción | | ----------- | ---------------- |
+     * --------------------- | ------------------------------------- | | caseType | query | No | Tipología del caso &lt;br&gt;
+     * 
+     * @param authorization
+     *            (required)
+     * @param caseType
+     *            Tipología del caso (optional)
+     * @param callback
+     *            The callback to be executed when the API call finishes
      * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @throws ApiException
+     *             If fail to process the API call, e.g. serializing the request body object
      */
-    public com.squareup.okhttp.Call getCCasesAsync(String authorization, String caseType, final ApiCallback<CtgCasesResponse> callback) throws ApiException {
+    public com.squareup.okhttp.Call getCCasesAsync(String authorization, String caseType, final ApiCallback<CtgCasesResponse> callback)
+            throws ApiException {
 
         ProgressResponseBody.ProgressListener progressListener = null;
         ProgressRequestBody.ProgressRequestListener progressRequestListener = null;
@@ -182,90 +206,98 @@ public class QueryUtilApi {
         }
 
         com.squareup.okhttp.Call call = getCCasesValidateBeforeCall(authorization, caseType, progressListener, progressRequestListener);
-        Type localVarReturnType = new TypeToken<CtgCasesResponse>(){}.getType();
+        Type localVarReturnType = new TypeToken<CtgCasesResponse>() {
+        }.getType();
         apiClient.executeAsync(call, localVarReturnType, callback);
         return call;
     }
+
     /**
      * Build call for getCatalogue
-     * @param authorization  (required)
-     * @param impuesto Impuesto:              0.21  - IVA incluido              0     - Sin impuestos              0.03  - IGIC (Canarias)              0.04  - IPSI (Melilla)              0.10  - IPSI (Ceuta)  (required)
-     * @param progressListener Progress listener
-     * @param progressRequestListener Progress request listener
+     * 
+     * @param authorization
+     *            (required)
+     * @param impuesto
+     *            Impuesto: 0.21 - IVA incluido 0 - Sin impuestos 0.03 - IGIC (Canarias) 0.04 - IPSI (Melilla) 0.10 - IPSI (Ceuta) (required)
+     * @param progressListener
+     *            Progress listener
+     * @param progressRequestListener
+     *            Progress request listener
      * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @throws ApiException
+     *             If fail to serialize the request body object
      */
-    public com.squareup.okhttp.Call getCatalogueCall(String authorization, BigDecimal impuesto, final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
+    public com.squareup.okhttp.Call getCatalogueCall(String authorization, BigDecimal impuesto,
+            final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener)
+            throws ApiException {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/v0/query-util/catalog";
+        String localVarPath = "/v2/query-util/catalog";
 
-        List<Pair> localVarQueryParams = new ArrayList<Pair>();
-        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarQueryParams = new ArrayList<>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<>();
         if (impuesto != null)
-        localVarQueryParams.addAll(apiClient.parameterToPair("impuesto", impuesto));
+            localVarQueryParams.addAll(apiClient.parameterToPair("impuesto", impuesto));
 
-        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarHeaderParams = new HashMap<>();
         if (authorization != null)
-        localVarHeaderParams.put("Authorization", apiClient.parameterToString(authorization));
+            localVarHeaderParams.put("Authorization", apiClient.parameterToString(authorization));
 
-        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+        Map<String, Object> localVarFormParams = new HashMap<>();
 
-        final String[] localVarAccepts = {
-            "application/json"
-        };
+        final String[] localVarAccepts = { "application/json" };
         final String localVarAccept = apiClient.selectHeaderAccept(localVarAccepts);
-        if (localVarAccept != null) localVarHeaderParams.put("Accept", localVarAccept);
+        if (localVarAccept != null)
+            localVarHeaderParams.put("Accept", localVarAccept);
 
-        final String[] localVarContentTypes = {
-            "application/json"
-        };
+        final String[] localVarContentTypes = { "application/json" };
         final String localVarContentType = apiClient.selectHeaderContentType(localVarContentTypes);
         localVarHeaderParams.put("Content-Type", localVarContentType);
 
-        if(progressListener != null) {
+        if (progressListener != null) {
             apiClient.getHttpClient().networkInterceptors().add(new com.squareup.okhttp.Interceptor() {
                 @Override
                 public com.squareup.okhttp.Response intercept(com.squareup.okhttp.Interceptor.Chain chain) throws IOException {
                     com.squareup.okhttp.Response originalResponse = chain.proceed(chain.request());
-                    return originalResponse.newBuilder()
-                    .body(new ProgressResponseBody(originalResponse.body(), progressListener))
-                    .build();
+                    return originalResponse.newBuilder().body(new ProgressResponseBody(originalResponse.body(), progressListener)).build();
                 }
             });
         }
 
-        String[] localVarAuthNames = new String[] {  };
-        return apiClient.buildCall(localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarAuthNames, progressRequestListener);
+        String[] localVarAuthNames = new String[] {};
+        return apiClient.buildCall(localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams,
+                localVarFormParams, localVarAuthNames, progressRequestListener);
     }
 
-    @SuppressWarnings("rawtypes")
-    private com.squareup.okhttp.Call getCatalogueValidateBeforeCall(String authorization, BigDecimal impuesto, final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
-        
+    private com.squareup.okhttp.Call getCatalogueValidateBeforeCall(String authorization, BigDecimal impuesto,
+            final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener)
+            throws ApiException {
+
         // verify the required parameter 'authorization' is set
         if (authorization == null) {
             throw new ApiException("Missing the required parameter 'authorization' when calling getCatalogue(Async)");
         }
-        
+
         // verify the required parameter 'impuesto' is set
         if (impuesto == null) {
             throw new ApiException("Missing the required parameter 'impuesto' when calling getCatalogue(Async)");
         }
-        
 
-        com.squareup.okhttp.Call call = getCatalogueCall(authorization, impuesto, progressListener, progressRequestListener);
-        return call;
-
+        return getCatalogueCall(authorization, impuesto, progressListener, progressRequestListener);
     }
 
     /**
-     * Consulta productos disponibles para el CableOperador
-     *  ## **Funcionalidad**  Consulta catálogo de productos disponibles para el Cableoperador. &lt;br&gt;  ## **Parámetros**      ##   | Parámetro| Tipo | Requerido | Descripción  |-----|-----|-----|----- |impuesto| query | Si |Impuesto &lt;br&gt;  
-     * @param authorization  (required)
-     * @param impuesto Impuesto:              0.21  - IVA incluido              0     - Sin impuestos              0.03  - IGIC (Canarias)              0.04  - IPSI (Melilla)              0.10  - IPSI (Ceuta)  (required)
+     * Consulta productos disponibles para el CableOperador ## **Funcionalidad** Consulta catálogo de productos disponibles para el Cableoperador.
+     * &lt;br&gt; ## **Parámetros** ## | Parámetro| Tipo | Requerido | Descripción |-----|-----|-----|----- |impuesto| query | Si |Impuesto &lt;br&gt;
+     * 
+     * @param authorization
+     *            (required)
+     * @param impuesto
+     *            Impuesto: 0.21 - IVA incluido 0 - Sin impuestos 0.03 - IGIC (Canarias) 0.04 - IPSI (Melilla) 0.10 - IPSI (Ceuta) (required)
      * @return CatalogResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @throws ApiException
+     *             If fail to call the API, e.g. server error or cannot deserialize the response body
      */
     public CatalogResponse getCatalogue(String authorization, BigDecimal impuesto) throws ApiException {
         ApiResponse<CatalogResponse> resp = getCatalogueWithHttpInfo(authorization, impuesto);
@@ -273,29 +305,41 @@ public class QueryUtilApi {
     }
 
     /**
-     * Consulta productos disponibles para el CableOperador
-     *  ## **Funcionalidad**  Consulta catálogo de productos disponibles para el Cableoperador. &lt;br&gt;  ## **Parámetros**      ##   | Parámetro| Tipo | Requerido | Descripción  |-----|-----|-----|----- |impuesto| query | Si |Impuesto &lt;br&gt;  
-     * @param authorization  (required)
-     * @param impuesto Impuesto:              0.21  - IVA incluido              0     - Sin impuestos              0.03  - IGIC (Canarias)              0.04  - IPSI (Melilla)              0.10  - IPSI (Ceuta)  (required)
+     * Consulta productos disponibles para el CableOperador ## **Funcionalidad** Consulta catálogo de productos disponibles para el Cableoperador.
+     * &lt;br&gt; ## **Parámetros** ## | Parámetro| Tipo | Requerido | Descripción |-----|-----|-----|----- |impuesto| query | Si |Impuesto &lt;br&gt;
+     * 
+     * @param authorization
+     *            (required)
+     * @param impuesto
+     *            Impuesto: 0.21 - IVA incluido 0 - Sin impuestos 0.03 - IGIC (Canarias) 0.04 - IPSI (Melilla) 0.10 - IPSI (Ceuta) (required)
      * @return ApiResponse&lt;CatalogResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @throws ApiException
+     *             If fail to call the API, e.g. server error or cannot deserialize the response body
      */
     public ApiResponse<CatalogResponse> getCatalogueWithHttpInfo(String authorization, BigDecimal impuesto) throws ApiException {
         com.squareup.okhttp.Call call = getCatalogueValidateBeforeCall(authorization, impuesto, null, null);
-        Type localVarReturnType = new TypeToken<CatalogResponse>(){}.getType();
+        Type localVarReturnType = new TypeToken<CatalogResponse>() {
+        }.getType();
         return apiClient.execute(call, localVarReturnType);
     }
 
     /**
-     * Consulta productos disponibles para el CableOperador (asynchronously)
-     *  ## **Funcionalidad**  Consulta catálogo de productos disponibles para el Cableoperador. &lt;br&gt;  ## **Parámetros**      ##   | Parámetro| Tipo | Requerido | Descripción  |-----|-----|-----|----- |impuesto| query | Si |Impuesto &lt;br&gt;  
-     * @param authorization  (required)
-     * @param impuesto Impuesto:              0.21  - IVA incluido              0     - Sin impuestos              0.03  - IGIC (Canarias)              0.04  - IPSI (Melilla)              0.10  - IPSI (Ceuta)  (required)
-     * @param callback The callback to be executed when the API call finishes
+     * Consulta productos disponibles para el CableOperador (asynchronously) ## **Funcionalidad** Consulta catálogo de productos disponibles para el
+     * Cableoperador. &lt;br&gt; ## **Parámetros** ## | Parámetro| Tipo | Requerido | Descripción |-----|-----|-----|----- |impuesto| query | Si
+     * |Impuesto &lt;br&gt;
+     * 
+     * @param authorization
+     *            (required)
+     * @param impuesto
+     *            Impuesto: 0.21 - IVA incluido 0 - Sin impuestos 0.03 - IGIC (Canarias) 0.04 - IPSI (Melilla) 0.10 - IPSI (Ceuta) (required)
+     * @param callback
+     *            The callback to be executed when the API call finishes
      * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @throws ApiException
+     *             If fail to process the API call, e.g. serializing the request body object
      */
-    public com.squareup.okhttp.Call getCatalogueAsync(String authorization, BigDecimal impuesto, final ApiCallback<CatalogResponse> callback) throws ApiException {
+    public com.squareup.okhttp.Call getCatalogueAsync(String authorization, BigDecimal impuesto, final ApiCallback<CatalogResponse> callback)
+            throws ApiException {
 
         ProgressResponseBody.ProgressListener progressListener = null;
         ProgressRequestBody.ProgressRequestListener progressRequestListener = null;
@@ -317,81 +361,85 @@ public class QueryUtilApi {
         }
 
         com.squareup.okhttp.Call call = getCatalogueValidateBeforeCall(authorization, impuesto, progressListener, progressRequestListener);
-        Type localVarReturnType = new TypeToken<CatalogResponse>(){}.getType();
+        Type localVarReturnType = new TypeToken<CatalogResponse>() {
+        }.getType();
         apiClient.executeAsync(call, localVarReturnType, callback);
         return call;
     }
+
     /**
      * Build call for getDiscMotive
-     * @param authorization  (required)
-     * @param progressListener Progress listener
-     * @param progressRequestListener Progress request listener
+     * 
+     * @param authorization
+     *            (required)
+     * @param progressListener
+     *            Progress listener
+     * @param progressRequestListener
+     *            Progress request listener
      * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @throws ApiException
+     *             If fail to serialize the request body object
      */
-    public com.squareup.okhttp.Call getDiscMotiveCall(String authorization, final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
+    public com.squareup.okhttp.Call getDiscMotiveCall(String authorization, final ProgressResponseBody.ProgressListener progressListener,
+            final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/v0/query-util/disconnect-motive";
+        String localVarPath = "/v1/query-util/disconnect-motive";
 
-        List<Pair> localVarQueryParams = new ArrayList<Pair>();
-        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarQueryParams = new ArrayList<>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<>();
 
-        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarHeaderParams = new HashMap<>();
         if (authorization != null)
-        localVarHeaderParams.put("Authorization", apiClient.parameterToString(authorization));
+            localVarHeaderParams.put("Authorization", apiClient.parameterToString(authorization));
 
-        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+        Map<String, Object> localVarFormParams = new HashMap<>();
 
-        final String[] localVarAccepts = {
-            "application/json"
-        };
+        final String[] localVarAccepts = { "application/json" };
         final String localVarAccept = apiClient.selectHeaderAccept(localVarAccepts);
-        if (localVarAccept != null) localVarHeaderParams.put("Accept", localVarAccept);
+        if (localVarAccept != null)
+            localVarHeaderParams.put("Accept", localVarAccept);
 
-        final String[] localVarContentTypes = {
-            "application/json"
-        };
+        final String[] localVarContentTypes = { "application/json" };
         final String localVarContentType = apiClient.selectHeaderContentType(localVarContentTypes);
         localVarHeaderParams.put("Content-Type", localVarContentType);
 
-        if(progressListener != null) {
+        if (progressListener != null) {
             apiClient.getHttpClient().networkInterceptors().add(new com.squareup.okhttp.Interceptor() {
                 @Override
                 public com.squareup.okhttp.Response intercept(com.squareup.okhttp.Interceptor.Chain chain) throws IOException {
                     com.squareup.okhttp.Response originalResponse = chain.proceed(chain.request());
-                    return originalResponse.newBuilder()
-                    .body(new ProgressResponseBody(originalResponse.body(), progressListener))
-                    .build();
+                    return originalResponse.newBuilder().body(new ProgressResponseBody(originalResponse.body(), progressListener)).build();
                 }
             });
         }
 
-        String[] localVarAuthNames = new String[] {  };
-        return apiClient.buildCall(localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarAuthNames, progressRequestListener);
+        String[] localVarAuthNames = new String[] {};
+        return apiClient.buildCall(localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams,
+                localVarFormParams, localVarAuthNames, progressRequestListener);
     }
 
-    @SuppressWarnings("rawtypes")
-    private com.squareup.okhttp.Call getDiscMotiveValidateBeforeCall(String authorization, final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
-        
+    private com.squareup.okhttp.Call getDiscMotiveValidateBeforeCall(String authorization,
+            final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener)
+            throws ApiException {
+
         // verify the required parameter 'authorization' is set
         if (authorization == null) {
             throw new ApiException("Missing the required parameter 'authorization' when calling getDiscMotive(Async)");
         }
-        
 
-        com.squareup.okhttp.Call call = getDiscMotiveCall(authorization, progressListener, progressRequestListener);
-        return call;
-
+        return getDiscMotiveCall(authorization, progressListener, progressRequestListener);
     }
 
     /**
      * Recupera valores de motivo de baja de un activo
      * 
-     * @param authorization  (required)
+     * @param authorization
+     *            (required)
      * @return DiscMotiveResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @throws ApiException
+     *             If fail to call the API, e.g. server error or cannot deserialize the response body
      */
     public DiscMotiveResponse getDiscMotive(String authorization) throws ApiException {
         ApiResponse<DiscMotiveResponse> resp = getDiscMotiveWithHttpInfo(authorization);
@@ -401,23 +449,29 @@ public class QueryUtilApi {
     /**
      * Recupera valores de motivo de baja de un activo
      * 
-     * @param authorization  (required)
+     * @param authorization
+     *            (required)
      * @return ApiResponse&lt;DiscMotiveResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @throws ApiException
+     *             If fail to call the API, e.g. server error or cannot deserialize the response body
      */
     public ApiResponse<DiscMotiveResponse> getDiscMotiveWithHttpInfo(String authorization) throws ApiException {
         com.squareup.okhttp.Call call = getDiscMotiveValidateBeforeCall(authorization, null, null);
-        Type localVarReturnType = new TypeToken<DiscMotiveResponse>(){}.getType();
+        Type localVarReturnType = new TypeToken<DiscMotiveResponse>() {
+        }.getType();
         return apiClient.execute(call, localVarReturnType);
     }
 
     /**
      * Recupera valores de motivo de baja de un activo (asynchronously)
      * 
-     * @param authorization  (required)
-     * @param callback The callback to be executed when the API call finishes
+     * @param authorization
+     *            (required)
+     * @param callback
+     *            The callback to be executed when the API call finishes
      * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @throws ApiException
+     *             If fail to process the API call, e.g. serializing the request body object
      */
     public com.squareup.okhttp.Call getDiscMotiveAsync(String authorization, final ApiCallback<DiscMotiveResponse> callback) throws ApiException {
 
@@ -441,81 +495,84 @@ public class QueryUtilApi {
         }
 
         com.squareup.okhttp.Call call = getDiscMotiveValidateBeforeCall(authorization, progressListener, progressRequestListener);
-        Type localVarReturnType = new TypeToken<DiscMotiveResponse>(){}.getType();
+        Type localVarReturnType = new TypeToken<DiscMotiveResponse>() {
+        }.getType();
         apiClient.executeAsync(call, localVarReturnType, callback);
         return call;
     }
+
     /**
      * Build call for getMotive
-     * @param authorization  (required)
-     * @param progressListener Progress listener
-     * @param progressRequestListener Progress request listener
+     * 
+     * @param authorization
+     *            (required)
+     * @param progressListener
+     *            Progress listener
+     * @param progressRequestListener
+     *            Progress request listener
      * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @throws ApiException
+     *             If fail to serialize the request body object
      */
-    public com.squareup.okhttp.Call getMotiveCall(String authorization, final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
+    public com.squareup.okhttp.Call getMotiveCall(String authorization, final ProgressResponseBody.ProgressListener progressListener,
+            final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/v0/query-util/motive-submotive";
+        String localVarPath = "/v1/query-util/motive-submotive";
 
-        List<Pair> localVarQueryParams = new ArrayList<Pair>();
-        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarQueryParams = new ArrayList<>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<>();
 
-        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarHeaderParams = new HashMap<>();
         if (authorization != null)
-        localVarHeaderParams.put("Authorization", apiClient.parameterToString(authorization));
+            localVarHeaderParams.put("Authorization", apiClient.parameterToString(authorization));
 
-        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+        Map<String, Object> localVarFormParams = new HashMap<>();
 
-        final String[] localVarAccepts = {
-            "application/json"
-        };
+        final String[] localVarAccepts = { "application/json" };
         final String localVarAccept = apiClient.selectHeaderAccept(localVarAccepts);
-        if (localVarAccept != null) localVarHeaderParams.put("Accept", localVarAccept);
+        if (localVarAccept != null)
+            localVarHeaderParams.put("Accept", localVarAccept);
 
-        final String[] localVarContentTypes = {
-            "application/json"
-        };
+        final String[] localVarContentTypes = { "application/json" };
         final String localVarContentType = apiClient.selectHeaderContentType(localVarContentTypes);
         localVarHeaderParams.put("Content-Type", localVarContentType);
 
-        if(progressListener != null) {
+        if (progressListener != null) {
             apiClient.getHttpClient().networkInterceptors().add(new com.squareup.okhttp.Interceptor() {
                 @Override
                 public com.squareup.okhttp.Response intercept(com.squareup.okhttp.Interceptor.Chain chain) throws IOException {
                     com.squareup.okhttp.Response originalResponse = chain.proceed(chain.request());
-                    return originalResponse.newBuilder()
-                    .body(new ProgressResponseBody(originalResponse.body(), progressListener))
-                    .build();
+                    return originalResponse.newBuilder().body(new ProgressResponseBody(originalResponse.body(), progressListener)).build();
                 }
             });
         }
 
-        String[] localVarAuthNames = new String[] {  };
-        return apiClient.buildCall(localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarAuthNames, progressRequestListener);
+        String[] localVarAuthNames = new String[] {};
+        return apiClient.buildCall(localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams,
+                localVarFormParams, localVarAuthNames, progressRequestListener);
     }
 
-    @SuppressWarnings("rawtypes")
-    private com.squareup.okhttp.Call getMotiveValidateBeforeCall(String authorization, final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
-        
+    private com.squareup.okhttp.Call getMotiveValidateBeforeCall(String authorization, final ProgressResponseBody.ProgressListener progressListener,
+            final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
+
         // verify the required parameter 'authorization' is set
         if (authorization == null) {
             throw new ApiException("Missing the required parameter 'authorization' when calling getMotive(Async)");
         }
-        
 
-        com.squareup.okhttp.Call call = getMotiveCall(authorization, progressListener, progressRequestListener);
-        return call;
-
+        return getMotiveCall(authorization, progressListener, progressRequestListener);
     }
 
     /**
      * Recupera valores de motivo y submotivo de cancelación de una orden
      * 
-     * @param authorization  (required)
+     * @param authorization
+     *            (required)
      * @return MotiveResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @throws ApiException
+     *             If fail to call the API, e.g. server error or cannot deserialize the response body
      */
     public MotiveResponse getMotive(String authorization) throws ApiException {
         ApiResponse<MotiveResponse> resp = getMotiveWithHttpInfo(authorization);
@@ -525,23 +582,29 @@ public class QueryUtilApi {
     /**
      * Recupera valores de motivo y submotivo de cancelación de una orden
      * 
-     * @param authorization  (required)
+     * @param authorization
+     *            (required)
      * @return ApiResponse&lt;MotiveResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @throws ApiException
+     *             If fail to call the API, e.g. server error or cannot deserialize the response body
      */
     public ApiResponse<MotiveResponse> getMotiveWithHttpInfo(String authorization) throws ApiException {
         com.squareup.okhttp.Call call = getMotiveValidateBeforeCall(authorization, null, null);
-        Type localVarReturnType = new TypeToken<MotiveResponse>(){}.getType();
+        Type localVarReturnType = new TypeToken<MotiveResponse>() {
+        }.getType();
         return apiClient.execute(call, localVarReturnType);
     }
 
     /**
      * Recupera valores de motivo y submotivo de cancelación de una orden (asynchronously)
      * 
-     * @param authorization  (required)
-     * @param callback The callback to be executed when the API call finishes
+     * @param authorization
+     *            (required)
+     * @param callback
+     *            The callback to be executed when the API call finishes
      * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @throws ApiException
+     *             If fail to process the API call, e.g. serializing the request body object
      */
     public com.squareup.okhttp.Call getMotiveAsync(String authorization, final ApiCallback<MotiveResponse> callback) throws ApiException {
 
@@ -565,81 +628,84 @@ public class QueryUtilApi {
         }
 
         com.squareup.okhttp.Call call = getMotiveValidateBeforeCall(authorization, progressListener, progressRequestListener);
-        Type localVarReturnType = new TypeToken<MotiveResponse>(){}.getType();
+        Type localVarReturnType = new TypeToken<MotiveResponse>() {
+        }.getType();
         apiClient.executeAsync(call, localVarReturnType, callback);
         return call;
     }
+
     /**
      * Build call for getOperator
-     * @param authorization  (required)
-     * @param progressListener Progress listener
-     * @param progressRequestListener Progress request listener
+     * 
+     * @param authorization
+     *            (required)
+     * @param progressListener
+     *            Progress listener
+     * @param progressRequestListener
+     *            Progress request listener
      * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @throws ApiException
+     *             If fail to serialize the request body object
      */
-    public com.squareup.okhttp.Call getOperatorCall(String authorization, final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
+    public com.squareup.okhttp.Call getOperatorCall(String authorization, final ProgressResponseBody.ProgressListener progressListener,
+            final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/v0/query-util/operator";
+        String localVarPath = "/v1/query-util/operator";
 
-        List<Pair> localVarQueryParams = new ArrayList<Pair>();
-        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarQueryParams = new ArrayList<>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<>();
 
-        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarHeaderParams = new HashMap<>();
         if (authorization != null)
-        localVarHeaderParams.put("Authorization", apiClient.parameterToString(authorization));
+            localVarHeaderParams.put("Authorization", apiClient.parameterToString(authorization));
 
-        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+        Map<String, Object> localVarFormParams = new HashMap<>();
 
-        final String[] localVarAccepts = {
-            "application/json"
-        };
+        final String[] localVarAccepts = { "application/json" };
         final String localVarAccept = apiClient.selectHeaderAccept(localVarAccepts);
-        if (localVarAccept != null) localVarHeaderParams.put("Accept", localVarAccept);
+        if (localVarAccept != null)
+            localVarHeaderParams.put("Accept", localVarAccept);
 
-        final String[] localVarContentTypes = {
-            "application/json"
-        };
+        final String[] localVarContentTypes = { "application/json" };
         final String localVarContentType = apiClient.selectHeaderContentType(localVarContentTypes);
         localVarHeaderParams.put("Content-Type", localVarContentType);
 
-        if(progressListener != null) {
+        if (progressListener != null) {
             apiClient.getHttpClient().networkInterceptors().add(new com.squareup.okhttp.Interceptor() {
                 @Override
                 public com.squareup.okhttp.Response intercept(com.squareup.okhttp.Interceptor.Chain chain) throws IOException {
                     com.squareup.okhttp.Response originalResponse = chain.proceed(chain.request());
-                    return originalResponse.newBuilder()
-                    .body(new ProgressResponseBody(originalResponse.body(), progressListener))
-                    .build();
+                    return originalResponse.newBuilder().body(new ProgressResponseBody(originalResponse.body(), progressListener)).build();
                 }
             });
         }
 
-        String[] localVarAuthNames = new String[] {  };
-        return apiClient.buildCall(localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarAuthNames, progressRequestListener);
+        String[] localVarAuthNames = new String[] {};
+        return apiClient.buildCall(localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams,
+                localVarFormParams, localVarAuthNames, progressRequestListener);
     }
 
-    @SuppressWarnings("rawtypes")
-    private com.squareup.okhttp.Call getOperatorValidateBeforeCall(String authorization, final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
-        
+    private com.squareup.okhttp.Call getOperatorValidateBeforeCall(String authorization, final ProgressResponseBody.ProgressListener progressListener,
+            final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
+
         // verify the required parameter 'authorization' is set
         if (authorization == null) {
             throw new ApiException("Missing the required parameter 'authorization' when calling getOperator(Async)");
         }
-        
 
-        com.squareup.okhttp.Call call = getOperatorCall(authorization, progressListener, progressRequestListener);
-        return call;
-
+        return getOperatorCall(authorization, progressListener, progressRequestListener);
     }
 
     /**
      * Recupera lista de operadores donantes, en caso de realizar una Portabilidad
      * 
-     * @param authorization  (required)
+     * @param authorization
+     *            (required)
      * @return OperatorResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @throws ApiException
+     *             If fail to call the API, e.g. server error or cannot deserialize the response body
      */
     public OperatorResponse getOperator(String authorization) throws ApiException {
         ApiResponse<OperatorResponse> resp = getOperatorWithHttpInfo(authorization);
@@ -649,23 +715,29 @@ public class QueryUtilApi {
     /**
      * Recupera lista de operadores donantes, en caso de realizar una Portabilidad
      * 
-     * @param authorization  (required)
+     * @param authorization
+     *            (required)
      * @return ApiResponse&lt;OperatorResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @throws ApiException
+     *             If fail to call the API, e.g. server error or cannot deserialize the response body
      */
     public ApiResponse<OperatorResponse> getOperatorWithHttpInfo(String authorization) throws ApiException {
         com.squareup.okhttp.Call call = getOperatorValidateBeforeCall(authorization, null, null);
-        Type localVarReturnType = new TypeToken<OperatorResponse>(){}.getType();
+        Type localVarReturnType = new TypeToken<OperatorResponse>() {
+        }.getType();
         return apiClient.execute(call, localVarReturnType);
     }
 
     /**
      * Recupera lista de operadores donantes, en caso de realizar una Portabilidad (asynchronously)
      * 
-     * @param authorization  (required)
-     * @param callback The callback to be executed when the API call finishes
+     * @param authorization
+     *            (required)
+     * @param callback
+     *            The callback to be executed when the API call finishes
      * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @throws ApiException
+     *             If fail to process the API call, e.g. serializing the request body object
      */
     public com.squareup.okhttp.Call getOperatorAsync(String authorization, final ApiCallback<OperatorResponse> callback) throws ApiException {
 
@@ -689,7 +761,8 @@ public class QueryUtilApi {
         }
 
         com.squareup.okhttp.Call call = getOperatorValidateBeforeCall(authorization, progressListener, progressRequestListener);
-        Type localVarReturnType = new TypeToken<OperatorResponse>(){}.getType();
+        Type localVarReturnType = new TypeToken<OperatorResponse>() {
+        }.getType();
         apiClient.executeAsync(call, localVarReturnType, callback);
         return call;
     }

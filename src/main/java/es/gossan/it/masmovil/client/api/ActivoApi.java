@@ -10,7 +10,6 @@
  * Do not edit the class manually.
  */
 
-
 package es.gossan.it.masmovil.client.api;
 
 import java.io.IOException;
@@ -66,163 +65,209 @@ public class ActivoApi {
 
     /**
      * Build call for cancelAsset
-     * @param authorization  (required)
-     * @param id Id de 18 caracteres de la Activo que se desea solicitar la baja (required)
-     * @param dni Documento Nacional de Identificación (required)
-     * @param nombre Nombre del cliente (required)
-     * @param apellidos Apellidos del cliente (required)
-     * @param motivo Motivo, seleccionado de getDiscMotive (required)
-     * @param uploadDocs Documentación a adjuntar en formato BASE64 (required)
-     * @param progressListener Progress listener
-     * @param progressRequestListener Progress request listener
+     * 
+     * @param authorization
+     *            (required)
+     * @param id
+     *            Id de 18 caracteres de la Activo que se desea solicitar la baja (required)
+     * @param dni
+     *            Documento Nacional de Identificación (required)
+     * @param nombre
+     *            Nombre del cliente (required)
+     * @param apellidos
+     *            Apellidos del cliente (required)
+     * @param motivo
+     *            Motivo, seleccionado de getDiscMotive (required)
+     * @param uploadDocs
+     *            Documentación a adjuntar en formato BASE64 (required)
+     * @param progressListener
+     *            Progress listener
+     * @param progressRequestListener
+     *            Progress request listener
      * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @throws ApiException
+     *             If fail to serialize the request body object
      */
-    public com.squareup.okhttp.Call cancelAssetCall(String authorization, String id, String dni, String nombre, String apellidos, String motivo, DiscAssetDocs uploadDocs, final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
+    public com.squareup.okhttp.Call cancelAssetCall(String authorization, String id, String dni, String nombre, String apellidos, String motivo,
+            DiscAssetDocs uploadDocs, final ProgressResponseBody.ProgressListener progressListener,
+            final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
         Object localVarPostBody = uploadDocs;
 
         // create path and map variables
-        String localVarPath = "/v0/assets/{id}/disconnect"
-            .replaceAll("\\{" + "id" + "\\}", apiClient.escapeString(id.toString()));
+        String localVarPath = "/v2/assets/{id}/disconnect".replace("\\{" + "id" + "\\}", apiClient.escapeString(id));
 
-        List<Pair> localVarQueryParams = new ArrayList<Pair>();
-        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarQueryParams = new ArrayList<>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<>();
         if (dni != null)
-        localVarQueryParams.addAll(apiClient.parameterToPair("dni", dni));
+            localVarQueryParams.addAll(apiClient.parameterToPair("dni", dni));
         if (nombre != null)
-        localVarQueryParams.addAll(apiClient.parameterToPair("nombre", nombre));
+            localVarQueryParams.addAll(apiClient.parameterToPair("nombre", nombre));
         if (apellidos != null)
-        localVarQueryParams.addAll(apiClient.parameterToPair("apellidos", apellidos));
+            localVarQueryParams.addAll(apiClient.parameterToPair("apellidos", apellidos));
         if (motivo != null)
-        localVarQueryParams.addAll(apiClient.parameterToPair("motivo", motivo));
+            localVarQueryParams.addAll(apiClient.parameterToPair("motivo", motivo));
 
-        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarHeaderParams = new HashMap<>();
         if (authorization != null)
-        localVarHeaderParams.put("Authorization", apiClient.parameterToString(authorization));
+            localVarHeaderParams.put("Authorization", apiClient.parameterToString(authorization));
 
-        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+        Map<String, Object> localVarFormParams = new HashMap<>();
 
-        final String[] localVarAccepts = {
-            "application/json"
-        };
+        final String[] localVarAccepts = { "application/json" };
         final String localVarAccept = apiClient.selectHeaderAccept(localVarAccepts);
-        if (localVarAccept != null) localVarHeaderParams.put("Accept", localVarAccept);
+        if (localVarAccept != null)
+            localVarHeaderParams.put("Accept", localVarAccept);
 
-        final String[] localVarContentTypes = {
-            "application/json"
-        };
+        final String[] localVarContentTypes = { "application/json" };
         final String localVarContentType = apiClient.selectHeaderContentType(localVarContentTypes);
         localVarHeaderParams.put("Content-Type", localVarContentType);
 
-        if(progressListener != null) {
+        if (progressListener != null) {
             apiClient.getHttpClient().networkInterceptors().add(new com.squareup.okhttp.Interceptor() {
                 @Override
                 public com.squareup.okhttp.Response intercept(com.squareup.okhttp.Interceptor.Chain chain) throws IOException {
                     com.squareup.okhttp.Response originalResponse = chain.proceed(chain.request());
-                    return originalResponse.newBuilder()
-                    .body(new ProgressResponseBody(originalResponse.body(), progressListener))
-                    .build();
+                    return originalResponse.newBuilder().body(new ProgressResponseBody(originalResponse.body(), progressListener)).build();
                 }
             });
         }
 
-        String[] localVarAuthNames = new String[] {  };
-        return apiClient.buildCall(localVarPath, "PATCH", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarAuthNames, progressRequestListener);
+        String[] localVarAuthNames = new String[] {};
+        return apiClient.buildCall(localVarPath, "PATCH", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams,
+                localVarFormParams, localVarAuthNames, progressRequestListener);
     }
 
-    @SuppressWarnings("rawtypes")
-    private com.squareup.okhttp.Call cancelAssetValidateBeforeCall(String authorization, String id, String dni, String nombre, String apellidos, String motivo, DiscAssetDocs uploadDocs, final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
-        
+    private com.squareup.okhttp.Call cancelAssetValidateBeforeCall(String authorization, String id, String dni, String nombre, String apellidos,
+            String motivo, DiscAssetDocs uploadDocs, final ProgressResponseBody.ProgressListener progressListener,
+            final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
+
         // verify the required parameter 'authorization' is set
         if (authorization == null) {
             throw new ApiException("Missing the required parameter 'authorization' when calling cancelAsset(Async)");
         }
-        
+
         // verify the required parameter 'id' is set
         if (id == null) {
             throw new ApiException("Missing the required parameter 'id' when calling cancelAsset(Async)");
         }
-        
+
         // verify the required parameter 'dni' is set
         if (dni == null) {
             throw new ApiException("Missing the required parameter 'dni' when calling cancelAsset(Async)");
         }
-        
+
         // verify the required parameter 'nombre' is set
         if (nombre == null) {
             throw new ApiException("Missing the required parameter 'nombre' when calling cancelAsset(Async)");
         }
-        
+
         // verify the required parameter 'apellidos' is set
         if (apellidos == null) {
             throw new ApiException("Missing the required parameter 'apellidos' when calling cancelAsset(Async)");
         }
-        
+
         // verify the required parameter 'motivo' is set
         if (motivo == null) {
             throw new ApiException("Missing the required parameter 'motivo' when calling cancelAsset(Async)");
         }
-        
+
         // verify the required parameter 'uploadDocs' is set
         if (uploadDocs == null) {
             throw new ApiException("Missing the required parameter 'uploadDocs' when calling cancelAsset(Async)");
         }
-        
 
-        com.squareup.okhttp.Call call = cancelAssetCall(authorization, id, dni, nombre, apellidos, motivo, uploadDocs, progressListener, progressRequestListener);
-        return call;
-
+        return cancelAssetCall(authorization, id, dni, nombre, apellidos, motivo, uploadDocs, progressListener, progressRequestListener);
     }
 
     /**
-     * Solicitud de baja de un activo
-     *  ## **Funcionalidad**  Solicitud de baja de un activo &lt;br&gt;  ## **Parámetros**  Información necesaria de la operación. Parámetros:   ##    |      Parámetro     |         Tipo         |            Requerido              |                  Descripción                   |  | ----------- | ---------------- | --------------------- | ------------------------------------- |  | id                  |  path           | Si  |  Id de activo  | dni                 |  query          | Si  |  Número de documento    | nombre              |  query          | Si  |  Nombre del cliente residencial    | apellidos           |  query          | Si  |  Apellidos del cliente residencial    | motivo              |  query          | Si  |  Motivo de la baja   | uploadDocs          |  body           | Si  |  Copia documentación y documento de baja en formato BASE64     &lt;br&gt;  
-     * @param authorization  (required)
-     * @param id Id de 18 caracteres de la Activo que se desea solicitar la baja (required)
-     * @param dni Documento Nacional de Identificación (required)
-     * @param nombre Nombre del cliente (required)
-     * @param apellidos Apellidos del cliente (required)
-     * @param motivo Motivo, seleccionado de getDiscMotive (required)
-     * @param uploadDocs Documentación a adjuntar en formato BASE64 (required)
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * Solicitud de baja de un activo ## **Funcionalidad** Solicitud de baja de un activo &lt;br&gt; ## **Parámetros** Información necesaria de la
+     * operación. Parámetros: ## | Parámetro | Tipo | Requerido | Descripción | | ----------- | ---------------- | --------------------- |
+     * ------------------------------------- | | id | path | Si | Id de activo | dni | query | Si | Número de documento | nombre | query | Si | Nombre
+     * del cliente residencial | apellidos | query | Si | Apellidos del cliente residencial | motivo | query | Si | Motivo de la baja | uploadDocs |
+     * body | Si | Copia documentación y documento de baja en formato BASE64 &lt;br&gt;
+     * 
+     * @param authorization
+     *            (required)
+     * @param id
+     *            Id de 18 caracteres de la Activo que se desea solicitar la baja (required)
+     * @param dni
+     *            Documento Nacional de Identificación (required)
+     * @param nombre
+     *            Nombre del cliente (required)
+     * @param apellidos
+     *            Apellidos del cliente (required)
+     * @param motivo
+     *            Motivo, seleccionado de getDiscMotive (required)
+     * @param uploadDocs
+     *            Documentación a adjuntar en formato BASE64 (required)
+     * @throws ApiException
+     *             If fail to call the API, e.g. server error or cannot deserialize the response body
      */
-    public void cancelAsset(String authorization, String id, String dni, String nombre, String apellidos, String motivo, DiscAssetDocs uploadDocs) throws ApiException {
+    public void cancelAsset(String authorization, String id, String dni, String nombre, String apellidos, String motivo, DiscAssetDocs uploadDocs)
+            throws ApiException {
         cancelAssetWithHttpInfo(authorization, id, dni, nombre, apellidos, motivo, uploadDocs);
     }
 
     /**
-     * Solicitud de baja de un activo
-     *  ## **Funcionalidad**  Solicitud de baja de un activo &lt;br&gt;  ## **Parámetros**  Información necesaria de la operación. Parámetros:   ##    |      Parámetro     |         Tipo         |            Requerido              |                  Descripción                   |  | ----------- | ---------------- | --------------------- | ------------------------------------- |  | id                  |  path           | Si  |  Id de activo  | dni                 |  query          | Si  |  Número de documento    | nombre              |  query          | Si  |  Nombre del cliente residencial    | apellidos           |  query          | Si  |  Apellidos del cliente residencial    | motivo              |  query          | Si  |  Motivo de la baja   | uploadDocs          |  body           | Si  |  Copia documentación y documento de baja en formato BASE64     &lt;br&gt;  
-     * @param authorization  (required)
-     * @param id Id de 18 caracteres de la Activo que se desea solicitar la baja (required)
-     * @param dni Documento Nacional de Identificación (required)
-     * @param nombre Nombre del cliente (required)
-     * @param apellidos Apellidos del cliente (required)
-     * @param motivo Motivo, seleccionado de getDiscMotive (required)
-     * @param uploadDocs Documentación a adjuntar en formato BASE64 (required)
+     * Solicitud de baja de un activo ## **Funcionalidad** Solicitud de baja de un activo &lt;br&gt; ## **Parámetros** Información necesaria de la
+     * operación. Parámetros: ## | Parámetro | Tipo | Requerido | Descripción | | ----------- | ---------------- | --------------------- |
+     * ------------------------------------- | | id | path | Si | Id de activo | dni | query | Si | Número de documento | nombre | query | Si | Nombre
+     * del cliente residencial | apellidos | query | Si | Apellidos del cliente residencial | motivo | query | Si | Motivo de la baja | uploadDocs |
+     * body | Si | Copia documentación y documento de baja en formato BASE64 &lt;br&gt;
+     * 
+     * @param authorization
+     *            (required)
+     * @param id
+     *            Id de 18 caracteres de la Activo que se desea solicitar la baja (required)
+     * @param dni
+     *            Documento Nacional de Identificación (required)
+     * @param nombre
+     *            Nombre del cliente (required)
+     * @param apellidos
+     *            Apellidos del cliente (required)
+     * @param motivo
+     *            Motivo, seleccionado de getDiscMotive (required)
+     * @param uploadDocs
+     *            Documentación a adjuntar en formato BASE64 (required)
      * @return ApiResponse&lt;Void&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @throws ApiException
+     *             If fail to call the API, e.g. server error or cannot deserialize the response body
      */
-    public ApiResponse<Void> cancelAssetWithHttpInfo(String authorization, String id, String dni, String nombre, String apellidos, String motivo, DiscAssetDocs uploadDocs) throws ApiException {
+    public ApiResponse<Void> cancelAssetWithHttpInfo(String authorization, String id, String dni, String nombre, String apellidos, String motivo,
+            DiscAssetDocs uploadDocs) throws ApiException {
         com.squareup.okhttp.Call call = cancelAssetValidateBeforeCall(authorization, id, dni, nombre, apellidos, motivo, uploadDocs, null, null);
         return apiClient.execute(call);
     }
 
     /**
-     * Solicitud de baja de un activo (asynchronously)
-     *  ## **Funcionalidad**  Solicitud de baja de un activo &lt;br&gt;  ## **Parámetros**  Información necesaria de la operación. Parámetros:   ##    |      Parámetro     |         Tipo         |            Requerido              |                  Descripción                   |  | ----------- | ---------------- | --------------------- | ------------------------------------- |  | id                  |  path           | Si  |  Id de activo  | dni                 |  query          | Si  |  Número de documento    | nombre              |  query          | Si  |  Nombre del cliente residencial    | apellidos           |  query          | Si  |  Apellidos del cliente residencial    | motivo              |  query          | Si  |  Motivo de la baja   | uploadDocs          |  body           | Si  |  Copia documentación y documento de baja en formato BASE64     &lt;br&gt;  
-     * @param authorization  (required)
-     * @param id Id de 18 caracteres de la Activo que se desea solicitar la baja (required)
-     * @param dni Documento Nacional de Identificación (required)
-     * @param nombre Nombre del cliente (required)
-     * @param apellidos Apellidos del cliente (required)
-     * @param motivo Motivo, seleccionado de getDiscMotive (required)
-     * @param uploadDocs Documentación a adjuntar en formato BASE64 (required)
-     * @param callback The callback to be executed when the API call finishes
+     * Solicitud de baja de un activo (asynchronously) ## **Funcionalidad** Solicitud de baja de un activo &lt;br&gt; ## **Parámetros** Información
+     * necesaria de la operación. Parámetros: ## | Parámetro | Tipo | Requerido | Descripción | | ----------- | ---------------- |
+     * --------------------- | ------------------------------------- | | id | path | Si | Id de activo | dni | query | Si | Número de documento |
+     * nombre | query | Si | Nombre del cliente residencial | apellidos | query | Si | Apellidos del cliente residencial | motivo | query | Si |
+     * Motivo de la baja | uploadDocs | body | Si | Copia documentación y documento de baja en formato BASE64 &lt;br&gt;
+     * 
+     * @param authorization
+     *            (required)
+     * @param id
+     *            Id de 18 caracteres de la Activo que se desea solicitar la baja (required)
+     * @param dni
+     *            Documento Nacional de Identificación (required)
+     * @param nombre
+     *            Nombre del cliente (required)
+     * @param apellidos
+     *            Apellidos del cliente (required)
+     * @param motivo
+     *            Motivo, seleccionado de getDiscMotive (required)
+     * @param uploadDocs
+     *            Documentación a adjuntar en formato BASE64 (required)
+     * @param callback
+     *            The callback to be executed when the API call finishes
      * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @throws ApiException
+     *             If fail to process the API call, e.g. serializing the request body object
      */
-    public com.squareup.okhttp.Call cancelAssetAsync(String authorization, String id, String dni, String nombre, String apellidos, String motivo, DiscAssetDocs uploadDocs, final ApiCallback<Void> callback) throws ApiException {
+    public com.squareup.okhttp.Call cancelAssetAsync(String authorization, String id, String dni, String nombre, String apellidos, String motivo,
+            DiscAssetDocs uploadDocs, final ApiCallback<Void> callback) throws ApiException {
 
         ProgressResponseBody.ProgressListener progressListener = null;
         ProgressRequestBody.ProgressRequestListener progressRequestListener = null;
@@ -243,108 +288,136 @@ public class ActivoApi {
             };
         }
 
-        com.squareup.okhttp.Call call = cancelAssetValidateBeforeCall(authorization, id, dni, nombre, apellidos, motivo, uploadDocs, progressListener, progressRequestListener);
+        com.squareup.okhttp.Call call = cancelAssetValidateBeforeCall(authorization, id, dni, nombre, apellidos, motivo, uploadDocs, progressListener,
+                progressRequestListener);
         apiClient.executeAsync(call, callback);
         return call;
     }
+
     /**
      * Build call for changeAsset
-     * @param authorization  (required)
-     * @param id Id del activo para el que se va a realizar la petición (Id de 18 caracteres) (required)
-     * @param cambioActivo Cambio sobre Activo de un Cliente Residencial (required)
-     * @param progressListener Progress listener
-     * @param progressRequestListener Progress request listener
+     * 
+     * @param authorization
+     *            (required)
+     * @param id
+     *            Id del activo para el que se va a realizar la petición (Id de 18 caracteres) (required)
+     * @param cambioActivo
+     *            Cambio sobre Activo de un Cliente Residencial (required)
+     * @param progressListener
+     *            Progress listener
+     * @param progressRequestListener
+     *            Progress request listener
      * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @throws ApiException
+     *             If fail to serialize the request body object
      */
-    public com.squareup.okhttp.Call changeAssetCall(String authorization, String id, ChangeAssetRequest cambioActivo, final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
+    public com.squareup.okhttp.Call changeAssetCall(String authorization, String id, ChangeAssetRequest cambioActivo,
+            final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener)
+            throws ApiException {
         Object localVarPostBody = cambioActivo;
 
         // create path and map variables
-        String localVarPath = "/v0/assets/{id}/change-asset"
-            .replaceAll("\\{" + "id" + "\\}", apiClient.escapeString(id.toString()));
+        String localVarPath = "/v1/assets/{id}/change-asset".replace("\\{" + "id" + "\\}", apiClient.escapeString(id));
 
-        List<Pair> localVarQueryParams = new ArrayList<Pair>();
-        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarQueryParams = new ArrayList<>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<>();
 
-        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarHeaderParams = new HashMap<>();
         if (authorization != null)
-        localVarHeaderParams.put("Authorization", apiClient.parameterToString(authorization));
+            localVarHeaderParams.put("Authorization", apiClient.parameterToString(authorization));
 
-        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+        Map<String, Object> localVarFormParams = new HashMap<>();
 
-        final String[] localVarAccepts = {
-            "application/json"
-        };
+        final String[] localVarAccepts = { "application/json" };
         final String localVarAccept = apiClient.selectHeaderAccept(localVarAccepts);
-        if (localVarAccept != null) localVarHeaderParams.put("Accept", localVarAccept);
+        if (localVarAccept != null)
+            localVarHeaderParams.put("Accept", localVarAccept);
 
-        final String[] localVarContentTypes = {
-            "application/json"
-        };
+        final String[] localVarContentTypes = { "application/json" };
         final String localVarContentType = apiClient.selectHeaderContentType(localVarContentTypes);
         localVarHeaderParams.put("Content-Type", localVarContentType);
 
-        if(progressListener != null) {
+        if (progressListener != null) {
             apiClient.getHttpClient().networkInterceptors().add(new com.squareup.okhttp.Interceptor() {
                 @Override
                 public com.squareup.okhttp.Response intercept(com.squareup.okhttp.Interceptor.Chain chain) throws IOException {
                     com.squareup.okhttp.Response originalResponse = chain.proceed(chain.request());
-                    return originalResponse.newBuilder()
-                    .body(new ProgressResponseBody(originalResponse.body(), progressListener))
-                    .build();
+                    return originalResponse.newBuilder().body(new ProgressResponseBody(originalResponse.body(), progressListener)).build();
                 }
             });
         }
 
-        String[] localVarAuthNames = new String[] {  };
-        return apiClient.buildCall(localVarPath, "PATCH", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarAuthNames, progressRequestListener);
+        String[] localVarAuthNames = new String[] {};
+        return apiClient.buildCall(localVarPath, "PATCH", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams,
+                localVarFormParams, localVarAuthNames, progressRequestListener);
     }
 
-    @SuppressWarnings("rawtypes")
-    private com.squareup.okhttp.Call changeAssetValidateBeforeCall(String authorization, String id, ChangeAssetRequest cambioActivo, final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
-        
+    private com.squareup.okhttp.Call changeAssetValidateBeforeCall(String authorization, String id, ChangeAssetRequest cambioActivo,
+            final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener)
+            throws ApiException {
+
         // verify the required parameter 'authorization' is set
         if (authorization == null) {
             throw new ApiException("Missing the required parameter 'authorization' when calling changeAsset(Async)");
         }
-        
+
         // verify the required parameter 'id' is set
         if (id == null) {
             throw new ApiException("Missing the required parameter 'id' when calling changeAsset(Async)");
         }
-        
+
         // verify the required parameter 'cambioActivo' is set
         if (cambioActivo == null) {
             throw new ApiException("Missing the required parameter 'cambioActivo' when calling changeAsset(Async)");
         }
-        
 
-        com.squareup.okhttp.Call call = changeAssetCall(authorization, id, cambioActivo, progressListener, progressRequestListener);
-        return call;
-
+        return changeAssetCall(authorization, id, cambioActivo, progressListener, progressRequestListener);
     }
 
     /**
-     * Solicitud de modificación en un activo de cliente  residencial, plan de precios, añadir bonos adicionales/promociones o eliminar bonos adicionales/promociones
-     * Dependencias:  - Consulta de catálogo, para conocer la oferta comercial correspondiente para el cableoperador debe consultarse el servicio &#x60;/query-util/catalog GET&#x60;  - En caso de Cambio de Plan de precio debe rellenarse:   - **productId:** Id del Producto de la nueva Tarifa. Si es Tarifa Compartida se debe rellenar el apartado de SharedBond:     - **productId:** Id del Producto (Rellenar si se quiere Bono Compartido Nuevo)     - **productRelation:** Prod Relacionado  (Rellenar si se quiere asociar a un Activo Bono existente)     - **percentConsumption:** Porcentaje Consumo  (Obligatorio)        - **additionalBonds:**: Rellenar en caso de Añadir Bonos Adicionales:     - **id:** Id del Producto (Obligatorio)     - **qty:** Cantidad (Obligatorio)   - **promotions:**: Rellenar en caso de Añadir Promociones:     - **id:** Id del Producto (Obligatorio)     - **qty:** Cantidad (Obligatorio)   - **removeBonds:** Rellenar en caso de Eliminar Bonos o Promociones:     - **assetId:** Id del Activo que se quiera dar de baja (Obligatorio) 
-     * @param authorization  (required)
-     * @param id Id del activo para el que se va a realizar la petición (Id de 18 caracteres) (required)
-     * @param cambioActivo Cambio sobre Activo de un Cliente Residencial (required)
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * Solicitud de modificación en un activo de cliente residencial, plan de precios, añadir bonos adicionales/promociones o eliminar bonos
+     * adicionales/promociones Dependencias: - Consulta de catálogo, para conocer la oferta comercial correspondiente para el cableoperador debe
+     * consultarse el servicio &#x60;/query-util/catalog GET&#x60; - En caso de Cambio de Plan de precio debe rellenarse: - **productId:** Id del
+     * Producto de la nueva Tarifa. Si es Tarifa Compartida se debe rellenar el apartado de SharedBond: - **productId:** Id del Producto (Rellenar si
+     * se quiere Bono Compartido Nuevo) - **productRelation:** Prod Relacionado (Rellenar si se quiere asociar a un Activo Bono existente) -
+     * **percentConsumption:** Porcentaje Consumo (Obligatorio) - **additionalBonds:**: Rellenar en caso de Añadir Bonos Adicionales: - **id:** Id del
+     * Producto (Obligatorio) - **qty:** Cantidad (Obligatorio) - **promotions:**: Rellenar en caso de Añadir Promociones: - **id:** Id del Producto
+     * (Obligatorio) - **qty:** Cantidad (Obligatorio) - **removeBonds:** Rellenar en caso de Eliminar Bonos o Promociones: - **assetId:** Id del
+     * Activo que se quiera dar de baja (Obligatorio)
+     * 
+     * @param authorization
+     *            (required)
+     * @param id
+     *            Id del activo para el que se va a realizar la petición (Id de 18 caracteres) (required)
+     * @param cambioActivo
+     *            Cambio sobre Activo de un Cliente Residencial (required)
+     * @throws ApiException
+     *             If fail to call the API, e.g. server error or cannot deserialize the response body
      */
     public void changeAsset(String authorization, String id, ChangeAssetRequest cambioActivo) throws ApiException {
         changeAssetWithHttpInfo(authorization, id, cambioActivo);
     }
 
     /**
-     * Solicitud de modificación en un activo de cliente  residencial, plan de precios, añadir bonos adicionales/promociones o eliminar bonos adicionales/promociones
-     * Dependencias:  - Consulta de catálogo, para conocer la oferta comercial correspondiente para el cableoperador debe consultarse el servicio &#x60;/query-util/catalog GET&#x60;  - En caso de Cambio de Plan de precio debe rellenarse:   - **productId:** Id del Producto de la nueva Tarifa. Si es Tarifa Compartida se debe rellenar el apartado de SharedBond:     - **productId:** Id del Producto (Rellenar si se quiere Bono Compartido Nuevo)     - **productRelation:** Prod Relacionado  (Rellenar si se quiere asociar a un Activo Bono existente)     - **percentConsumption:** Porcentaje Consumo  (Obligatorio)        - **additionalBonds:**: Rellenar en caso de Añadir Bonos Adicionales:     - **id:** Id del Producto (Obligatorio)     - **qty:** Cantidad (Obligatorio)   - **promotions:**: Rellenar en caso de Añadir Promociones:     - **id:** Id del Producto (Obligatorio)     - **qty:** Cantidad (Obligatorio)   - **removeBonds:** Rellenar en caso de Eliminar Bonos o Promociones:     - **assetId:** Id del Activo que se quiera dar de baja (Obligatorio) 
-     * @param authorization  (required)
-     * @param id Id del activo para el que se va a realizar la petición (Id de 18 caracteres) (required)
-     * @param cambioActivo Cambio sobre Activo de un Cliente Residencial (required)
+     * Solicitud de modificación en un activo de cliente residencial, plan de precios, añadir bonos adicionales/promociones o eliminar bonos
+     * adicionales/promociones Dependencias: - Consulta de catálogo, para conocer la oferta comercial correspondiente para el cableoperador debe
+     * consultarse el servicio &#x60;/query-util/catalog GET&#x60; - En caso de Cambio de Plan de precio debe rellenarse: - **productId:** Id del
+     * Producto de la nueva Tarifa. Si es Tarifa Compartida se debe rellenar el apartado de SharedBond: - **productId:** Id del Producto (Rellenar si
+     * se quiere Bono Compartido Nuevo) - **productRelation:** Prod Relacionado (Rellenar si se quiere asociar a un Activo Bono existente) -
+     * **percentConsumption:** Porcentaje Consumo (Obligatorio) - **additionalBonds:**: Rellenar en caso de Añadir Bonos Adicionales: - **id:** Id del
+     * Producto (Obligatorio) - **qty:** Cantidad (Obligatorio) - **promotions:**: Rellenar en caso de Añadir Promociones: - **id:** Id del Producto
+     * (Obligatorio) - **qty:** Cantidad (Obligatorio) - **removeBonds:** Rellenar en caso de Eliminar Bonos o Promociones: - **assetId:** Id del
+     * Activo que se quiera dar de baja (Obligatorio)
+     * 
+     * @param authorization
+     *            (required)
+     * @param id
+     *            Id del activo para el que se va a realizar la petición (Id de 18 caracteres) (required)
+     * @param cambioActivo
+     *            Cambio sobre Activo de un Cliente Residencial (required)
      * @return ApiResponse&lt;Void&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @throws ApiException
+     *             If fail to call the API, e.g. server error or cannot deserialize the response body
      */
     public ApiResponse<Void> changeAssetWithHttpInfo(String authorization, String id, ChangeAssetRequest cambioActivo) throws ApiException {
         com.squareup.okhttp.Call call = changeAssetValidateBeforeCall(authorization, id, cambioActivo, null, null);
@@ -352,16 +425,30 @@ public class ActivoApi {
     }
 
     /**
-     * Solicitud de modificación en un activo de cliente  residencial, plan de precios, añadir bonos adicionales/promociones o eliminar bonos adicionales/promociones (asynchronously)
-     * Dependencias:  - Consulta de catálogo, para conocer la oferta comercial correspondiente para el cableoperador debe consultarse el servicio &#x60;/query-util/catalog GET&#x60;  - En caso de Cambio de Plan de precio debe rellenarse:   - **productId:** Id del Producto de la nueva Tarifa. Si es Tarifa Compartida se debe rellenar el apartado de SharedBond:     - **productId:** Id del Producto (Rellenar si se quiere Bono Compartido Nuevo)     - **productRelation:** Prod Relacionado  (Rellenar si se quiere asociar a un Activo Bono existente)     - **percentConsumption:** Porcentaje Consumo  (Obligatorio)        - **additionalBonds:**: Rellenar en caso de Añadir Bonos Adicionales:     - **id:** Id del Producto (Obligatorio)     - **qty:** Cantidad (Obligatorio)   - **promotions:**: Rellenar en caso de Añadir Promociones:     - **id:** Id del Producto (Obligatorio)     - **qty:** Cantidad (Obligatorio)   - **removeBonds:** Rellenar en caso de Eliminar Bonos o Promociones:     - **assetId:** Id del Activo que se quiera dar de baja (Obligatorio) 
-     * @param authorization  (required)
-     * @param id Id del activo para el que se va a realizar la petición (Id de 18 caracteres) (required)
-     * @param cambioActivo Cambio sobre Activo de un Cliente Residencial (required)
-     * @param callback The callback to be executed when the API call finishes
+     * Solicitud de modificación en un activo de cliente residencial, plan de precios, añadir bonos adicionales/promociones o eliminar bonos
+     * adicionales/promociones (asynchronously) Dependencias: - Consulta de catálogo, para conocer la oferta comercial correspondiente para el
+     * cableoperador debe consultarse el servicio &#x60;/query-util/catalog GET&#x60; - En caso de Cambio de Plan de precio debe rellenarse: -
+     * **productId:** Id del Producto de la nueva Tarifa. Si es Tarifa Compartida se debe rellenar el apartado de SharedBond: - **productId:** Id del
+     * Producto (Rellenar si se quiere Bono Compartido Nuevo) - **productRelation:** Prod Relacionado (Rellenar si se quiere asociar a un Activo Bono
+     * existente) - **percentConsumption:** Porcentaje Consumo (Obligatorio) - **additionalBonds:**: Rellenar en caso de Añadir Bonos Adicionales: -
+     * **id:** Id del Producto (Obligatorio) - **qty:** Cantidad (Obligatorio) - **promotions:**: Rellenar en caso de Añadir Promociones: - **id:** Id
+     * del Producto (Obligatorio) - **qty:** Cantidad (Obligatorio) - **removeBonds:** Rellenar en caso de Eliminar Bonos o Promociones: -
+     * **assetId:** Id del Activo que se quiera dar de baja (Obligatorio)
+     * 
+     * @param authorization
+     *            (required)
+     * @param id
+     *            Id del activo para el que se va a realizar la petición (Id de 18 caracteres) (required)
+     * @param cambioActivo
+     *            Cambio sobre Activo de un Cliente Residencial (required)
+     * @param callback
+     *            The callback to be executed when the API call finishes
      * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @throws ApiException
+     *             If fail to process the API call, e.g. serializing the request body object
      */
-    public com.squareup.okhttp.Call changeAssetAsync(String authorization, String id, ChangeAssetRequest cambioActivo, final ApiCallback<Void> callback) throws ApiException {
+    public com.squareup.okhttp.Call changeAssetAsync(String authorization, String id, ChangeAssetRequest cambioActivo,
+            final ApiCallback<Void> callback) throws ApiException {
 
         ProgressResponseBody.ProgressListener progressListener = null;
         ProgressRequestBody.ProgressRequestListener progressRequestListener = null;
@@ -386,106 +473,121 @@ public class ActivoApi {
         apiClient.executeAsync(call, callback);
         return call;
     }
+
     /**
      * Build call for changeSIM
-     * @param authorization  (required)
-     * @param id Id del activo para el que se va a solicitar el reemplazo de la tarjeta SIM (Id de 18 caracteres) (required)
-     * @param iccid Iccid de la nueva SIM (required)
-     * @param progressListener Progress listener
-     * @param progressRequestListener Progress request listener
+     * 
+     * @param authorization
+     *            (required)
+     * @param id
+     *            Id del activo para el que se va a solicitar el reemplazo de la tarjeta SIM (Id de 18 caracteres) (required)
+     * @param iccid
+     *            Iccid de la nueva SIM (required)
+     * @param progressListener
+     *            Progress listener
+     * @param progressRequestListener
+     *            Progress request listener
      * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @throws ApiException
+     *             If fail to serialize the request body object
      */
-    public com.squareup.okhttp.Call changeSIMCall(String authorization, String id, String iccid, final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
+    public com.squareup.okhttp.Call changeSIMCall(String authorization, String id, String iccid,
+            final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener)
+            throws ApiException {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/v0/assets/{id}/change-sim"
-            .replaceAll("\\{" + "id" + "\\}", apiClient.escapeString(id.toString()));
+        String localVarPath = "/v2/assets/{id}/change-sim".replace("\\{" + "id" + "\\}", apiClient.escapeString(id));
 
-        List<Pair> localVarQueryParams = new ArrayList<Pair>();
-        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarQueryParams = new ArrayList<>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<>();
         if (iccid != null)
-        localVarQueryParams.addAll(apiClient.parameterToPair("iccid", iccid));
+            localVarQueryParams.addAll(apiClient.parameterToPair("iccid", iccid));
 
-        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarHeaderParams = new HashMap<>();
         if (authorization != null)
-        localVarHeaderParams.put("Authorization", apiClient.parameterToString(authorization));
+            localVarHeaderParams.put("Authorization", apiClient.parameterToString(authorization));
 
-        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+        Map<String, Object> localVarFormParams = new HashMap<>();
 
-        final String[] localVarAccepts = {
-            "application/json"
-        };
+        final String[] localVarAccepts = { "application/json" };
         final String localVarAccept = apiClient.selectHeaderAccept(localVarAccepts);
-        if (localVarAccept != null) localVarHeaderParams.put("Accept", localVarAccept);
+        if (localVarAccept != null)
+            localVarHeaderParams.put("Accept", localVarAccept);
 
-        final String[] localVarContentTypes = {
-            "application/json"
-        };
+        final String[] localVarContentTypes = { "application/json" };
         final String localVarContentType = apiClient.selectHeaderContentType(localVarContentTypes);
         localVarHeaderParams.put("Content-Type", localVarContentType);
 
-        if(progressListener != null) {
+        if (progressListener != null) {
             apiClient.getHttpClient().networkInterceptors().add(new com.squareup.okhttp.Interceptor() {
                 @Override
                 public com.squareup.okhttp.Response intercept(com.squareup.okhttp.Interceptor.Chain chain) throws IOException {
                     com.squareup.okhttp.Response originalResponse = chain.proceed(chain.request());
-                    return originalResponse.newBuilder()
-                    .body(new ProgressResponseBody(originalResponse.body(), progressListener))
-                    .build();
+                    return originalResponse.newBuilder().body(new ProgressResponseBody(originalResponse.body(), progressListener)).build();
                 }
             });
         }
 
-        String[] localVarAuthNames = new String[] {  };
-        return apiClient.buildCall(localVarPath, "PATCH", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarAuthNames, progressRequestListener);
+        String[] localVarAuthNames = new String[] {};
+        return apiClient.buildCall(localVarPath, "PATCH", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams,
+                localVarFormParams, localVarAuthNames, progressRequestListener);
     }
 
-    @SuppressWarnings("rawtypes")
-    private com.squareup.okhttp.Call changeSIMValidateBeforeCall(String authorization, String id, String iccid, final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
-        
+    private com.squareup.okhttp.Call changeSIMValidateBeforeCall(String authorization, String id, String iccid,
+            final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener)
+            throws ApiException {
+
         // verify the required parameter 'authorization' is set
         if (authorization == null) {
             throw new ApiException("Missing the required parameter 'authorization' when calling changeSIM(Async)");
         }
-        
+
         // verify the required parameter 'id' is set
         if (id == null) {
             throw new ApiException("Missing the required parameter 'id' when calling changeSIM(Async)");
         }
-        
+
         // verify the required parameter 'iccid' is set
         if (iccid == null) {
             throw new ApiException("Missing the required parameter 'iccid' when calling changeSIM(Async)");
         }
-        
 
-        com.squareup.okhttp.Call call = changeSIMCall(authorization, id, iccid, progressListener, progressRequestListener);
-        return call;
-
+        return changeSIMCall(authorization, id, iccid, progressListener, progressRequestListener);
     }
 
     /**
-     * Alta solicitud de reemplazo SIM
-     *  ## **Funcionalidad**  Solicitud de nueva SIM &lt;br&gt;  ## **Parámetros**  Información necesaria. Parámetros:   ##    |      Parámetro     |         Tipo         |            Requerido              |                  Descripción                   |  | ----------- | ---------------- | --------------------- | ------------------------------------- |  | id                  |  path           | Si  |  Id de activo  | iccid               |  query          | Si  |  ICCID de la nueva tarjeta SIM   &lt;br&gt;  
-     * @param authorization  (required)
-     * @param id Id del activo para el que se va a solicitar el reemplazo de la tarjeta SIM (Id de 18 caracteres) (required)
-     * @param iccid Iccid de la nueva SIM (required)
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * Alta solicitud de reemplazo SIM ## **Funcionalidad** Solicitud de nueva SIM &lt;br&gt; ## **Parámetros** Información necesaria. Parámetros: ##
+     * | Parámetro | Tipo | Requerido | Descripción | | ----------- | ---------------- | --------------------- | -------------------------------------
+     * | | id | path | Si | Id de activo | iccid | query | Si | ICCID de la nueva tarjeta SIM &lt;br&gt;
+     * 
+     * @param authorization
+     *            (required)
+     * @param id
+     *            Id del activo para el que se va a solicitar el reemplazo de la tarjeta SIM (Id de 18 caracteres) (required)
+     * @param iccid
+     *            Iccid de la nueva SIM (required)
+     * @throws ApiException
+     *             If fail to call the API, e.g. server error or cannot deserialize the response body
      */
     public void changeSIM(String authorization, String id, String iccid) throws ApiException {
         changeSIMWithHttpInfo(authorization, id, iccid);
     }
 
     /**
-     * Alta solicitud de reemplazo SIM
-     *  ## **Funcionalidad**  Solicitud de nueva SIM &lt;br&gt;  ## **Parámetros**  Información necesaria. Parámetros:   ##    |      Parámetro     |         Tipo         |            Requerido              |                  Descripción                   |  | ----------- | ---------------- | --------------------- | ------------------------------------- |  | id                  |  path           | Si  |  Id de activo  | iccid               |  query          | Si  |  ICCID de la nueva tarjeta SIM   &lt;br&gt;  
-     * @param authorization  (required)
-     * @param id Id del activo para el que se va a solicitar el reemplazo de la tarjeta SIM (Id de 18 caracteres) (required)
-     * @param iccid Iccid de la nueva SIM (required)
+     * Alta solicitud de reemplazo SIM ## **Funcionalidad** Solicitud de nueva SIM &lt;br&gt; ## **Parámetros** Información necesaria. Parámetros: ##
+     * | Parámetro | Tipo | Requerido | Descripción | | ----------- | ---------------- | --------------------- | -------------------------------------
+     * | | id | path | Si | Id de activo | iccid | query | Si | ICCID de la nueva tarjeta SIM &lt;br&gt;
+     * 
+     * @param authorization
+     *            (required)
+     * @param id
+     *            Id del activo para el que se va a solicitar el reemplazo de la tarjeta SIM (Id de 18 caracteres) (required)
+     * @param iccid
+     *            Iccid de la nueva SIM (required)
      * @return ApiResponse&lt;Void&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @throws ApiException
+     *             If fail to call the API, e.g. server error or cannot deserialize the response body
      */
     public ApiResponse<Void> changeSIMWithHttpInfo(String authorization, String id, String iccid) throws ApiException {
         com.squareup.okhttp.Call call = changeSIMValidateBeforeCall(authorization, id, iccid, null, null);
@@ -493,16 +595,24 @@ public class ActivoApi {
     }
 
     /**
-     * Alta solicitud de reemplazo SIM (asynchronously)
-     *  ## **Funcionalidad**  Solicitud de nueva SIM &lt;br&gt;  ## **Parámetros**  Información necesaria. Parámetros:   ##    |      Parámetro     |         Tipo         |            Requerido              |                  Descripción                   |  | ----------- | ---------------- | --------------------- | ------------------------------------- |  | id                  |  path           | Si  |  Id de activo  | iccid               |  query          | Si  |  ICCID de la nueva tarjeta SIM   &lt;br&gt;  
-     * @param authorization  (required)
-     * @param id Id del activo para el que se va a solicitar el reemplazo de la tarjeta SIM (Id de 18 caracteres) (required)
-     * @param iccid Iccid de la nueva SIM (required)
-     * @param callback The callback to be executed when the API call finishes
+     * Alta solicitud de reemplazo SIM (asynchronously) ## **Funcionalidad** Solicitud de nueva SIM &lt;br&gt; ## **Parámetros** Información
+     * necesaria. Parámetros: ## | Parámetro | Tipo | Requerido | Descripción | | ----------- | ---------------- | --------------------- |
+     * ------------------------------------- | | id | path | Si | Id de activo | iccid | query | Si | ICCID de la nueva tarjeta SIM &lt;br&gt;
+     * 
+     * @param authorization
+     *            (required)
+     * @param id
+     *            Id del activo para el que se va a solicitar el reemplazo de la tarjeta SIM (Id de 18 caracteres) (required)
+     * @param iccid
+     *            Iccid de la nueva SIM (required)
+     * @param callback
+     *            The callback to be executed when the API call finishes
      * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @throws ApiException
+     *             If fail to process the API call, e.g. serializing the request body object
      */
-    public com.squareup.okhttp.Call changeSIMAsync(String authorization, String id, String iccid, final ApiCallback<Void> callback) throws ApiException {
+    public com.squareup.okhttp.Call changeSIMAsync(String authorization, String id, String iccid, final ApiCallback<Void> callback)
+            throws ApiException {
 
         ProgressResponseBody.ProgressListener progressListener = null;
         ProgressRequestBody.ProgressRequestListener progressRequestListener = null;
@@ -527,85 +637,91 @@ public class ActivoApi {
         apiClient.executeAsync(call, callback);
         return call;
     }
+
     /**
      * Build call for getAssetById
-     * @param authorization  (required)
-     * @param id Id del activo (Id de 18 caracteres) (required)
-     * @param progressListener Progress listener
-     * @param progressRequestListener Progress request listener
+     * 
+     * @param authorization
+     *            (required)
+     * @param id
+     *            Id del activo (Id de 18 caracteres) (required)
+     * @param progressListener
+     *            Progress listener
+     * @param progressRequestListener
+     *            Progress request listener
      * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @throws ApiException
+     *             If fail to serialize the request body object
      */
-    public com.squareup.okhttp.Call getAssetByIdCall(String authorization, String id, final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
+    public com.squareup.okhttp.Call getAssetByIdCall(String authorization, String id, final ProgressResponseBody.ProgressListener progressListener,
+            final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/v0/assets/{id}"
-            .replaceAll("\\{" + "id" + "\\}", apiClient.escapeString(id.toString()));
+        String localVarPath = "/v2/assets/{id}".replace("\\{" + "id" + "\\}", apiClient.escapeString(id));
 
-        List<Pair> localVarQueryParams = new ArrayList<Pair>();
-        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarQueryParams = new ArrayList<>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<>();
 
-        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarHeaderParams = new HashMap<>();
         if (authorization != null)
-        localVarHeaderParams.put("Authorization", apiClient.parameterToString(authorization));
+            localVarHeaderParams.put("Authorization", apiClient.parameterToString(authorization));
 
-        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+        Map<String, Object> localVarFormParams = new HashMap<>();
 
-        final String[] localVarAccepts = {
-            "application/json"
-        };
+        final String[] localVarAccepts = { "application/json" };
         final String localVarAccept = apiClient.selectHeaderAccept(localVarAccepts);
-        if (localVarAccept != null) localVarHeaderParams.put("Accept", localVarAccept);
+        if (localVarAccept != null)
+            localVarHeaderParams.put("Accept", localVarAccept);
 
-        final String[] localVarContentTypes = {
-            "application/json"
-        };
+        final String[] localVarContentTypes = { "application/json" };
         final String localVarContentType = apiClient.selectHeaderContentType(localVarContentTypes);
         localVarHeaderParams.put("Content-Type", localVarContentType);
 
-        if(progressListener != null) {
+        if (progressListener != null) {
             apiClient.getHttpClient().networkInterceptors().add(new com.squareup.okhttp.Interceptor() {
                 @Override
                 public com.squareup.okhttp.Response intercept(com.squareup.okhttp.Interceptor.Chain chain) throws IOException {
                     com.squareup.okhttp.Response originalResponse = chain.proceed(chain.request());
-                    return originalResponse.newBuilder()
-                    .body(new ProgressResponseBody(originalResponse.body(), progressListener))
-                    .build();
+                    return originalResponse.newBuilder().body(new ProgressResponseBody(originalResponse.body(), progressListener)).build();
                 }
             });
         }
 
-        String[] localVarAuthNames = new String[] {  };
-        return apiClient.buildCall(localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarAuthNames, progressRequestListener);
+        String[] localVarAuthNames = new String[] {};
+        return apiClient.buildCall(localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams,
+                localVarFormParams, localVarAuthNames, progressRequestListener);
     }
 
-    @SuppressWarnings("rawtypes")
-    private com.squareup.okhttp.Call getAssetByIdValidateBeforeCall(String authorization, String id, final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
-        
+    private com.squareup.okhttp.Call getAssetByIdValidateBeforeCall(String authorization, String id,
+            final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener)
+            throws ApiException {
+
         // verify the required parameter 'authorization' is set
         if (authorization == null) {
             throw new ApiException("Missing the required parameter 'authorization' when calling getAssetById(Async)");
         }
-        
+
         // verify the required parameter 'id' is set
         if (id == null) {
             throw new ApiException("Missing the required parameter 'id' when calling getAssetById(Async)");
         }
-        
 
-        com.squareup.okhttp.Call call = getAssetByIdCall(authorization, id, progressListener, progressRequestListener);
-        return call;
-
+        return getAssetByIdCall(authorization, id, progressListener, progressRequestListener);
     }
 
     /**
-     * Consulta un activo único
-     *  ## **Funcionalidad**  Consulta información de un activo por Id. El activo debe pertenecer a un cliente de la cartera de clientes del Cableoperador &lt;br&gt;  ## **Parámetros**      ##   | Parámetro| Tipo | Requerido | Descripción  |-----|-----|-----|----- |id| path | Si |Id de activo &lt;br&gt;  
-     * @param authorization  (required)
-     * @param id Id del activo (Id de 18 caracteres) (required)
+     * Consulta un activo único ## **Funcionalidad** Consulta información de un activo por Id. El activo debe pertenecer a un cliente de la cartera de
+     * clientes del Cableoperador &lt;br&gt; ## **Parámetros** ## | Parámetro| Tipo | Requerido | Descripción |-----|-----|-----|----- |id| path | Si
+     * |Id de activo &lt;br&gt;
+     * 
+     * @param authorization
+     *            (required)
+     * @param id
+     *            Id del activo (Id de 18 caracteres) (required)
      * @return AssetListRows
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @throws ApiException
+     *             If fail to call the API, e.g. server error or cannot deserialize the response body
      */
     public AssetListRows getAssetById(String authorization, String id) throws ApiException {
         ApiResponse<AssetListRows> resp = getAssetByIdWithHttpInfo(authorization, id);
@@ -613,29 +729,42 @@ public class ActivoApi {
     }
 
     /**
-     * Consulta un activo único
-     *  ## **Funcionalidad**  Consulta información de un activo por Id. El activo debe pertenecer a un cliente de la cartera de clientes del Cableoperador &lt;br&gt;  ## **Parámetros**      ##   | Parámetro| Tipo | Requerido | Descripción  |-----|-----|-----|----- |id| path | Si |Id de activo &lt;br&gt;  
-     * @param authorization  (required)
-     * @param id Id del activo (Id de 18 caracteres) (required)
+     * Consulta un activo único ## **Funcionalidad** Consulta información de un activo por Id. El activo debe pertenecer a un cliente de la cartera de
+     * clientes del Cableoperador &lt;br&gt; ## **Parámetros** ## | Parámetro| Tipo | Requerido | Descripción |-----|-----|-----|----- |id| path | Si
+     * |Id de activo &lt;br&gt;
+     * 
+     * @param authorization
+     *            (required)
+     * @param id
+     *            Id del activo (Id de 18 caracteres) (required)
      * @return ApiResponse&lt;AssetListRows&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @throws ApiException
+     *             If fail to call the API, e.g. server error or cannot deserialize the response body
      */
     public ApiResponse<AssetListRows> getAssetByIdWithHttpInfo(String authorization, String id) throws ApiException {
         com.squareup.okhttp.Call call = getAssetByIdValidateBeforeCall(authorization, id, null, null);
-        Type localVarReturnType = new TypeToken<AssetListRows>(){}.getType();
+        Type localVarReturnType = new TypeToken<AssetListRows>() {
+        }.getType();
         return apiClient.execute(call, localVarReturnType);
     }
 
     /**
-     * Consulta un activo único (asynchronously)
-     *  ## **Funcionalidad**  Consulta información de un activo por Id. El activo debe pertenecer a un cliente de la cartera de clientes del Cableoperador &lt;br&gt;  ## **Parámetros**      ##   | Parámetro| Tipo | Requerido | Descripción  |-----|-----|-----|----- |id| path | Si |Id de activo &lt;br&gt;  
-     * @param authorization  (required)
-     * @param id Id del activo (Id de 18 caracteres) (required)
-     * @param callback The callback to be executed when the API call finishes
+     * Consulta un activo único (asynchronously) ## **Funcionalidad** Consulta información de un activo por Id. El activo debe pertenecer a un cliente
+     * de la cartera de clientes del Cableoperador &lt;br&gt; ## **Parámetros** ## | Parámetro| Tipo | Requerido | Descripción
+     * |-----|-----|-----|----- |id| path | Si |Id de activo &lt;br&gt;
+     * 
+     * @param authorization
+     *            (required)
+     * @param id
+     *            Id del activo (Id de 18 caracteres) (required)
+     * @param callback
+     *            The callback to be executed when the API call finishes
      * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @throws ApiException
+     *             If fail to process the API call, e.g. serializing the request body object
      */
-    public com.squareup.okhttp.Call getAssetByIdAsync(String authorization, String id, final ApiCallback<AssetListRows> callback) throws ApiException {
+    public com.squareup.okhttp.Call getAssetByIdAsync(String authorization, String id, final ApiCallback<AssetListRows> callback)
+            throws ApiException {
 
         ProgressResponseBody.ProgressListener progressListener = null;
         ProgressRequestBody.ProgressRequestListener progressRequestListener = null;
@@ -657,149 +786,198 @@ public class ActivoApi {
         }
 
         com.squareup.okhttp.Call call = getAssetByIdValidateBeforeCall(authorization, id, progressListener, progressRequestListener);
-        Type localVarReturnType = new TypeToken<AssetListRows>(){}.getType();
+        Type localVarReturnType = new TypeToken<AssetListRows>() {
+        }.getType();
         apiClient.executeAsync(call, localVarReturnType, callback);
         return call;
     }
+
     /**
      * Build call for getAssetList
-     * @param authorization  (required)
-     * @param rowsPerPage Filas por Pagina (required)
-     * @param actualPage Pagina actual (required)
-     * @param phone Teléfono (optional)
-     * @param iniDate Fecha de inicio del periodo que se quiere recuperar, formato AAAA-MM-DD (optional)
-     * @param endDate Fecha de fin del periodo que se quiere recuperar, formato AAAA-MM-DD (optional)
-     * @param progressListener Progress listener
-     * @param progressRequestListener Progress request listener
+     * 
+     * @param authorization
+     *            (required)
+     * @param rowsPerPage
+     *            Filas por Pagina (required)
+     * @param actualPage
+     *            Pagina actual (required)
+     * @param phone
+     *            Teléfono (optional)
+     * @param iniDate
+     *            Fecha de inicio del periodo que se quiere recuperar, formato AAAA-MM-DD (optional)
+     * @param endDate
+     *            Fecha de fin del periodo que se quiere recuperar, formato AAAA-MM-DD (optional)
+     * @param progressListener
+     *            Progress listener
+     * @param progressRequestListener
+     *            Progress request listener
      * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @throws ApiException
+     *             If fail to serialize the request body object
      */
-    public com.squareup.okhttp.Call getAssetListCall(String authorization, BigDecimal rowsPerPage, BigDecimal actualPage, String phone, LocalDate iniDate, LocalDate endDate, final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
+    public com.squareup.okhttp.Call getAssetListCall(String authorization, BigDecimal rowsPerPage, BigDecimal actualPage, String phone,
+            LocalDate iniDate, LocalDate endDate, final ProgressResponseBody.ProgressListener progressListener,
+            final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/v0/assets";
+        String localVarPath = "/v2/assets";
 
-        List<Pair> localVarQueryParams = new ArrayList<Pair>();
-        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarQueryParams = new ArrayList<>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<>();
         if (rowsPerPage != null)
-        localVarQueryParams.addAll(apiClient.parameterToPair("rowsPerPage", rowsPerPage));
+            localVarQueryParams.addAll(apiClient.parameterToPair("rowsPerPage", rowsPerPage));
         if (actualPage != null)
-        localVarQueryParams.addAll(apiClient.parameterToPair("actualPage", actualPage));
+            localVarQueryParams.addAll(apiClient.parameterToPair("actualPage", actualPage));
         if (phone != null)
-        localVarQueryParams.addAll(apiClient.parameterToPair("phone", phone));
+            localVarQueryParams.addAll(apiClient.parameterToPair("phone", phone));
         if (iniDate != null)
-        localVarQueryParams.addAll(apiClient.parameterToPair("iniDate", iniDate));
+            localVarQueryParams.addAll(apiClient.parameterToPair("iniDate", iniDate));
         if (endDate != null)
-        localVarQueryParams.addAll(apiClient.parameterToPair("endDate", endDate));
+            localVarQueryParams.addAll(apiClient.parameterToPair("endDate", endDate));
 
-        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarHeaderParams = new HashMap<>();
         if (authorization != null)
-        localVarHeaderParams.put("Authorization", apiClient.parameterToString(authorization));
+            localVarHeaderParams.put("Authorization", apiClient.parameterToString(authorization));
 
-        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+        Map<String, Object> localVarFormParams = new HashMap<>();
 
-        final String[] localVarAccepts = {
-            "application/json"
-        };
+        final String[] localVarAccepts = { "application/json" };
         final String localVarAccept = apiClient.selectHeaderAccept(localVarAccepts);
-        if (localVarAccept != null) localVarHeaderParams.put("Accept", localVarAccept);
+        if (localVarAccept != null)
+            localVarHeaderParams.put("Accept", localVarAccept);
 
-        final String[] localVarContentTypes = {
-            "application/json"
-        };
+        final String[] localVarContentTypes = { "application/json" };
         final String localVarContentType = apiClient.selectHeaderContentType(localVarContentTypes);
         localVarHeaderParams.put("Content-Type", localVarContentType);
 
-        if(progressListener != null) {
+        if (progressListener != null) {
             apiClient.getHttpClient().networkInterceptors().add(new com.squareup.okhttp.Interceptor() {
                 @Override
                 public com.squareup.okhttp.Response intercept(com.squareup.okhttp.Interceptor.Chain chain) throws IOException {
                     com.squareup.okhttp.Response originalResponse = chain.proceed(chain.request());
-                    return originalResponse.newBuilder()
-                    .body(new ProgressResponseBody(originalResponse.body(), progressListener))
-                    .build();
+                    return originalResponse.newBuilder().body(new ProgressResponseBody(originalResponse.body(), progressListener)).build();
                 }
             });
         }
 
-        String[] localVarAuthNames = new String[] {  };
-        return apiClient.buildCall(localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarAuthNames, progressRequestListener);
+        String[] localVarAuthNames = new String[] {};
+        return apiClient.buildCall(localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams,
+                localVarFormParams, localVarAuthNames, progressRequestListener);
     }
 
-    @SuppressWarnings("rawtypes")
-    private com.squareup.okhttp.Call getAssetListValidateBeforeCall(String authorization, BigDecimal rowsPerPage, BigDecimal actualPage, String phone, LocalDate iniDate, LocalDate endDate, final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
-        
+    private com.squareup.okhttp.Call getAssetListValidateBeforeCall(String authorization, BigDecimal rowsPerPage, BigDecimal actualPage, String phone,
+            LocalDate iniDate, LocalDate endDate, final ProgressResponseBody.ProgressListener progressListener,
+            final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
+
         // verify the required parameter 'authorization' is set
         if (authorization == null) {
             throw new ApiException("Missing the required parameter 'authorization' when calling getAssetList(Async)");
         }
-        
+
         // verify the required parameter 'rowsPerPage' is set
         if (rowsPerPage == null) {
             throw new ApiException("Missing the required parameter 'rowsPerPage' when calling getAssetList(Async)");
         }
-        
+
         // verify the required parameter 'actualPage' is set
         if (actualPage == null) {
             throw new ApiException("Missing the required parameter 'actualPage' when calling getAssetList(Async)");
         }
-        
 
-        com.squareup.okhttp.Call call = getAssetListCall(authorization, rowsPerPage, actualPage, phone, iniDate, endDate, progressListener, progressRequestListener);
-        return call;
-
+        return getAssetListCall(authorization, rowsPerPage, actualPage, phone, iniDate, endDate, progressListener, progressRequestListener);
     }
 
     /**
-     * Consulta activos del Cableoperador
-     *  ## **Funcionalidad**  Consulta información de activos de un Cableoperador &lt;br&gt;  ## **Parámetros**  Información necesaria, configuración de paginación y filtros de la consulta. Parámetros:  * query - Parámetros que se añaden a la URL. Por ejemplo, en /items?id&#x3D;###, el parámetro de consulta es id.&lt;br&gt; [Parameter Object](https://swagger.io/specification/v2/)   ##    |      Parámetro     |         Tipo         |            Requerido              |                  Descripción                   |  | ----------- | ---------------- | --------------------- | ------------------------------------- |  | rowsPerPage         |  query          | Si  |  Número de registros por pagina   | actualPage          |  query          | Si  |  Número de pagina            | phone               |  query          | No  |  Teléfono por el que se desea filtrar   | iniDate             |  query          | No  |  Fecha de inicio del intervalo        | endDate             |  query          | No  |  Fecha de fin del intervalo &lt;br&gt;  
-     * @param authorization  (required)
-     * @param rowsPerPage Filas por Pagina (required)
-     * @param actualPage Pagina actual (required)
-     * @param phone Teléfono (optional)
-     * @param iniDate Fecha de inicio del periodo que se quiere recuperar, formato AAAA-MM-DD (optional)
-     * @param endDate Fecha de fin del periodo que se quiere recuperar, formato AAAA-MM-DD (optional)
+     * Consulta activos del Cableoperador ## **Funcionalidad** Consulta información de activos de un Cableoperador &lt;br&gt; ## **Parámetros**
+     * Información necesaria, configuración de paginación y filtros de la consulta. Parámetros: * query - Parámetros que se añaden a la URL. Por
+     * ejemplo, en /items?id&#x3D;###, el parámetro de consulta es id.&lt;br&gt; [Parameter Object](https://swagger.io/specification/v2/) ## |
+     * Parámetro | Tipo | Requerido | Descripción | | ----------- | ---------------- | --------------------- | ------------------------------------- |
+     * | rowsPerPage | query | Si | Número de registros por pagina | actualPage | query | Si | Número de pagina | phone | query | No | Teléfono por el
+     * que se desea filtrar | iniDate | query | No | Fecha de inicio del intervalo | endDate | query | No | Fecha de fin del intervalo &lt;br&gt;
+     * 
+     * @param authorization
+     *            (required)
+     * @param rowsPerPage
+     *            Filas por Pagina (required)
+     * @param actualPage
+     *            Pagina actual (required)
+     * @param phone
+     *            Teléfono (optional)
+     * @param iniDate
+     *            Fecha de inicio del periodo que se quiere recuperar, formato AAAA-MM-DD (optional)
+     * @param endDate
+     *            Fecha de fin del periodo que se quiere recuperar, formato AAAA-MM-DD (optional)
      * @return AssetsResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @throws ApiException
+     *             If fail to call the API, e.g. server error or cannot deserialize the response body
      */
-    public AssetsResponse getAssetList(String authorization, BigDecimal rowsPerPage, BigDecimal actualPage, String phone, LocalDate iniDate, LocalDate endDate) throws ApiException {
+    public AssetsResponse getAssetList(String authorization, BigDecimal rowsPerPage, BigDecimal actualPage, String phone, LocalDate iniDate,
+            LocalDate endDate) throws ApiException {
         ApiResponse<AssetsResponse> resp = getAssetListWithHttpInfo(authorization, rowsPerPage, actualPage, phone, iniDate, endDate);
         return resp.getData();
     }
 
     /**
-     * Consulta activos del Cableoperador
-     *  ## **Funcionalidad**  Consulta información de activos de un Cableoperador &lt;br&gt;  ## **Parámetros**  Información necesaria, configuración de paginación y filtros de la consulta. Parámetros:  * query - Parámetros que se añaden a la URL. Por ejemplo, en /items?id&#x3D;###, el parámetro de consulta es id.&lt;br&gt; [Parameter Object](https://swagger.io/specification/v2/)   ##    |      Parámetro     |         Tipo         |            Requerido              |                  Descripción                   |  | ----------- | ---------------- | --------------------- | ------------------------------------- |  | rowsPerPage         |  query          | Si  |  Número de registros por pagina   | actualPage          |  query          | Si  |  Número de pagina            | phone               |  query          | No  |  Teléfono por el que se desea filtrar   | iniDate             |  query          | No  |  Fecha de inicio del intervalo        | endDate             |  query          | No  |  Fecha de fin del intervalo &lt;br&gt;  
-     * @param authorization  (required)
-     * @param rowsPerPage Filas por Pagina (required)
-     * @param actualPage Pagina actual (required)
-     * @param phone Teléfono (optional)
-     * @param iniDate Fecha de inicio del periodo que se quiere recuperar, formato AAAA-MM-DD (optional)
-     * @param endDate Fecha de fin del periodo que se quiere recuperar, formato AAAA-MM-DD (optional)
+     * Consulta activos del Cableoperador ## **Funcionalidad** Consulta información de activos de un Cableoperador &lt;br&gt; ## **Parámetros**
+     * Información necesaria, configuración de paginación y filtros de la consulta. Parámetros: * query - Parámetros que se añaden a la URL. Por
+     * ejemplo, en /items?id&#x3D;###, el parámetro de consulta es id.&lt;br&gt; [Parameter Object](https://swagger.io/specification/v2/) ## |
+     * Parámetro | Tipo | Requerido | Descripción | | ----------- | ---------------- | --------------------- | ------------------------------------- |
+     * | rowsPerPage | query | Si | Número de registros por pagina | actualPage | query | Si | Número de pagina | phone | query | No | Teléfono por el
+     * que se desea filtrar | iniDate | query | No | Fecha de inicio del intervalo | endDate | query | No | Fecha de fin del intervalo &lt;br&gt;
+     * 
+     * @param authorization
+     *            (required)
+     * @param rowsPerPage
+     *            Filas por Pagina (required)
+     * @param actualPage
+     *            Pagina actual (required)
+     * @param phone
+     *            Teléfono (optional)
+     * @param iniDate
+     *            Fecha de inicio del periodo que se quiere recuperar, formato AAAA-MM-DD (optional)
+     * @param endDate
+     *            Fecha de fin del periodo que se quiere recuperar, formato AAAA-MM-DD (optional)
      * @return ApiResponse&lt;AssetsResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @throws ApiException
+     *             If fail to call the API, e.g. server error or cannot deserialize the response body
      */
-    public ApiResponse<AssetsResponse> getAssetListWithHttpInfo(String authorization, BigDecimal rowsPerPage, BigDecimal actualPage, String phone, LocalDate iniDate, LocalDate endDate) throws ApiException {
+    public ApiResponse<AssetsResponse> getAssetListWithHttpInfo(String authorization, BigDecimal rowsPerPage, BigDecimal actualPage, String phone,
+            LocalDate iniDate, LocalDate endDate) throws ApiException {
         com.squareup.okhttp.Call call = getAssetListValidateBeforeCall(authorization, rowsPerPage, actualPage, phone, iniDate, endDate, null, null);
-        Type localVarReturnType = new TypeToken<AssetsResponse>(){}.getType();
+        Type localVarReturnType = new TypeToken<AssetsResponse>() {
+        }.getType();
         return apiClient.execute(call, localVarReturnType);
     }
 
     /**
-     * Consulta activos del Cableoperador (asynchronously)
-     *  ## **Funcionalidad**  Consulta información de activos de un Cableoperador &lt;br&gt;  ## **Parámetros**  Información necesaria, configuración de paginación y filtros de la consulta. Parámetros:  * query - Parámetros que se añaden a la URL. Por ejemplo, en /items?id&#x3D;###, el parámetro de consulta es id.&lt;br&gt; [Parameter Object](https://swagger.io/specification/v2/)   ##    |      Parámetro     |         Tipo         |            Requerido              |                  Descripción                   |  | ----------- | ---------------- | --------------------- | ------------------------------------- |  | rowsPerPage         |  query          | Si  |  Número de registros por pagina   | actualPage          |  query          | Si  |  Número de pagina            | phone               |  query          | No  |  Teléfono por el que se desea filtrar   | iniDate             |  query          | No  |  Fecha de inicio del intervalo        | endDate             |  query          | No  |  Fecha de fin del intervalo &lt;br&gt;  
-     * @param authorization  (required)
-     * @param rowsPerPage Filas por Pagina (required)
-     * @param actualPage Pagina actual (required)
-     * @param phone Teléfono (optional)
-     * @param iniDate Fecha de inicio del periodo que se quiere recuperar, formato AAAA-MM-DD (optional)
-     * @param endDate Fecha de fin del periodo que se quiere recuperar, formato AAAA-MM-DD (optional)
-     * @param callback The callback to be executed when the API call finishes
+     * Consulta activos del Cableoperador (asynchronously) ## **Funcionalidad** Consulta información de activos de un Cableoperador &lt;br&gt; ##
+     * **Parámetros** Información necesaria, configuración de paginación y filtros de la consulta. Parámetros: * query - Parámetros que se añaden a la
+     * URL. Por ejemplo, en /items?id&#x3D;###, el parámetro de consulta es id.&lt;br&gt; [Parameter Object](https://swagger.io/specification/v2/) ##
+     * | Parámetro | Tipo | Requerido | Descripción | | ----------- | ---------------- | --------------------- | -------------------------------------
+     * | | rowsPerPage | query | Si | Número de registros por pagina | actualPage | query | Si | Número de pagina | phone | query | No | Teléfono por
+     * el que se desea filtrar | iniDate | query | No | Fecha de inicio del intervalo | endDate | query | No | Fecha de fin del intervalo &lt;br&gt;
+     * 
+     * @param authorization
+     *            (required)
+     * @param rowsPerPage
+     *            Filas por Pagina (required)
+     * @param actualPage
+     *            Pagina actual (required)
+     * @param phone
+     *            Teléfono (optional)
+     * @param iniDate
+     *            Fecha de inicio del periodo que se quiere recuperar, formato AAAA-MM-DD (optional)
+     * @param endDate
+     *            Fecha de fin del periodo que se quiere recuperar, formato AAAA-MM-DD (optional)
+     * @param callback
+     *            The callback to be executed when the API call finishes
      * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @throws ApiException
+     *             If fail to process the API call, e.g. serializing the request body object
      */
-    public com.squareup.okhttp.Call getAssetListAsync(String authorization, BigDecimal rowsPerPage, BigDecimal actualPage, String phone, LocalDate iniDate, LocalDate endDate, final ApiCallback<AssetsResponse> callback) throws ApiException {
+    public com.squareup.okhttp.Call getAssetListAsync(String authorization, BigDecimal rowsPerPage, BigDecimal actualPage, String phone,
+            LocalDate iniDate, LocalDate endDate, final ApiCallback<AssetsResponse> callback) throws ApiException {
 
         ProgressResponseBody.ProgressListener progressListener = null;
         ProgressRequestBody.ProgressRequestListener progressRequestListener = null;
@@ -820,98 +998,113 @@ public class ActivoApi {
             };
         }
 
-        com.squareup.okhttp.Call call = getAssetListValidateBeforeCall(authorization, rowsPerPage, actualPage, phone, iniDate, endDate, progressListener, progressRequestListener);
-        Type localVarReturnType = new TypeToken<AssetsResponse>(){}.getType();
+        com.squareup.okhttp.Call call = getAssetListValidateBeforeCall(authorization, rowsPerPage, actualPage, phone, iniDate, endDate,
+                progressListener, progressRequestListener);
+        Type localVarReturnType = new TypeToken<AssetsResponse>() {
+        }.getType();
         apiClient.executeAsync(call, localVarReturnType, callback);
         return call;
     }
+
     /**
      * Build call for getBarringHistory
-     * @param authorization  (required)
-     * @param id Id del activo para el que se va a consultar el histórico de barrings (Id de 18 caracteres) (required)
-     * @param iniDate Fecha de inicio de búsqueda del histórico, formato AAAA-MM-DD (optional)
-     * @param endDate Fecha de fin de búsqueda del histórico, formato AAAA-MM-DD (optional)
-     * @param progressListener Progress listener
-     * @param progressRequestListener Progress request listener
+     * 
+     * @param authorization
+     *            (required)
+     * @param id
+     *            Id del activo para el que se va a consultar el histórico de barrings (Id de 18 caracteres) (required)
+     * @param iniDate
+     *            Fecha de inicio de búsqueda del histórico, formato AAAA-MM-DD (optional)
+     * @param endDate
+     *            Fecha de fin de búsqueda del histórico, formato AAAA-MM-DD (optional)
+     * @param progressListener
+     *            Progress listener
+     * @param progressRequestListener
+     *            Progress request listener
      * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @throws ApiException
+     *             If fail to serialize the request body object
      */
-    public com.squareup.okhttp.Call getBarringHistoryCall(String authorization, String id, LocalDate iniDate, LocalDate endDate, final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
+    public com.squareup.okhttp.Call getBarringHistoryCall(String authorization, String id, LocalDate iniDate, LocalDate endDate,
+            final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener)
+            throws ApiException {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/v0/assets/{id}/barrings-history"
-            .replaceAll("\\{" + "id" + "\\}", apiClient.escapeString(id.toString()));
+        String localVarPath = "/v1/assets/{id}/barrings-history".replace("\\{" + "id" + "\\}", apiClient.escapeString(id));
 
-        List<Pair> localVarQueryParams = new ArrayList<Pair>();
-        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarQueryParams = new ArrayList<>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<>();
         if (iniDate != null)
-        localVarQueryParams.addAll(apiClient.parameterToPair("iniDate", iniDate));
+            localVarQueryParams.addAll(apiClient.parameterToPair("iniDate", iniDate));
         if (endDate != null)
-        localVarQueryParams.addAll(apiClient.parameterToPair("endDate", endDate));
+            localVarQueryParams.addAll(apiClient.parameterToPair("endDate", endDate));
 
-        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarHeaderParams = new HashMap<>();
         if (authorization != null)
-        localVarHeaderParams.put("Authorization", apiClient.parameterToString(authorization));
+            localVarHeaderParams.put("Authorization", apiClient.parameterToString(authorization));
 
-        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+        Map<String, Object> localVarFormParams = new HashMap<>();
 
-        final String[] localVarAccepts = {
-            "application/json"
-        };
+        final String[] localVarAccepts = { "application/json" };
         final String localVarAccept = apiClient.selectHeaderAccept(localVarAccepts);
-        if (localVarAccept != null) localVarHeaderParams.put("Accept", localVarAccept);
+        if (localVarAccept != null)
+            localVarHeaderParams.put("Accept", localVarAccept);
 
-        final String[] localVarContentTypes = {
-            "application/json"
-        };
+        final String[] localVarContentTypes = { "application/json" };
         final String localVarContentType = apiClient.selectHeaderContentType(localVarContentTypes);
         localVarHeaderParams.put("Content-Type", localVarContentType);
 
-        if(progressListener != null) {
+        if (progressListener != null) {
             apiClient.getHttpClient().networkInterceptors().add(new com.squareup.okhttp.Interceptor() {
                 @Override
                 public com.squareup.okhttp.Response intercept(com.squareup.okhttp.Interceptor.Chain chain) throws IOException {
                     com.squareup.okhttp.Response originalResponse = chain.proceed(chain.request());
-                    return originalResponse.newBuilder()
-                    .body(new ProgressResponseBody(originalResponse.body(), progressListener))
-                    .build();
+                    return originalResponse.newBuilder().body(new ProgressResponseBody(originalResponse.body(), progressListener)).build();
                 }
             });
         }
 
-        String[] localVarAuthNames = new String[] {  };
-        return apiClient.buildCall(localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarAuthNames, progressRequestListener);
+        String[] localVarAuthNames = new String[] {};
+        return apiClient.buildCall(localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams,
+                localVarFormParams, localVarAuthNames, progressRequestListener);
     }
 
-    @SuppressWarnings("rawtypes")
-    private com.squareup.okhttp.Call getBarringHistoryValidateBeforeCall(String authorization, String id, LocalDate iniDate, LocalDate endDate, final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
-        
+    private com.squareup.okhttp.Call getBarringHistoryValidateBeforeCall(String authorization, String id, LocalDate iniDate, LocalDate endDate,
+            final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener)
+            throws ApiException {
+
         // verify the required parameter 'authorization' is set
         if (authorization == null) {
             throw new ApiException("Missing the required parameter 'authorization' when calling getBarringHistory(Async)");
         }
-        
+
         // verify the required parameter 'id' is set
         if (id == null) {
             throw new ApiException("Missing the required parameter 'id' when calling getBarringHistory(Async)");
         }
-        
 
-        com.squareup.okhttp.Call call = getBarringHistoryCall(authorization, id, iniDate, endDate, progressListener, progressRequestListener);
-        return call;
-
+        return getBarringHistoryCall(authorization, id, iniDate, endDate, progressListener, progressRequestListener);
     }
 
     /**
-     * Consulta histórico de estados de red
-     *  ## **Funcionalidad**  Consulta información de histórico de estados de red de un activo. El activo debe pertenecer a un cliente de la cartera de clientes del Cableoperador &lt;br&gt;  ## **Parámetros**  Información necesaria y definición del intervalo de fechas de la consulta. Parámetros:   ##    |      Parámetro     |         Tipo         |            Requerido              |                  Descripción                   |  | ----------- | ---------------- | --------------------- | ------------------------------------- |  | id                  |  path           | Si  |  Id de activo  | iniDate             |  query          | No  |  Fecha de inicio del intervalo        | endDate             |  query          | No  |  Fecha de fin del intervalo  &lt;br&gt;  
-     * @param authorization  (required)
-     * @param id Id del activo para el que se va a consultar el histórico de barrings (Id de 18 caracteres) (required)
-     * @param iniDate Fecha de inicio de búsqueda del histórico, formato AAAA-MM-DD (optional)
-     * @param endDate Fecha de fin de búsqueda del histórico, formato AAAA-MM-DD (optional)
+     * Consulta histórico de estados de red ## **Funcionalidad** Consulta información de histórico de estados de red de un activo. El activo debe
+     * pertenecer a un cliente de la cartera de clientes del Cableoperador &lt;br&gt; ## **Parámetros** Información necesaria y definición del
+     * intervalo de fechas de la consulta. Parámetros: ## | Parámetro | Tipo | Requerido | Descripción | | ----------- | ---------------- |
+     * --------------------- | ------------------------------------- | | id | path | Si | Id de activo | iniDate | query | No | Fecha de inicio del
+     * intervalo | endDate | query | No | Fecha de fin del intervalo &lt;br&gt;
+     * 
+     * @param authorization
+     *            (required)
+     * @param id
+     *            Id del activo para el que se va a consultar el histórico de barrings (Id de 18 caracteres) (required)
+     * @param iniDate
+     *            Fecha de inicio de búsqueda del histórico, formato AAAA-MM-DD (optional)
+     * @param endDate
+     *            Fecha de fin de búsqueda del histórico, formato AAAA-MM-DD (optional)
      * @return BHistoryResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @throws ApiException
+     *             If fail to call the API, e.g. server error or cannot deserialize the response body
      */
     public BHistoryResponse getBarringHistory(String authorization, String id, LocalDate iniDate, LocalDate endDate) throws ApiException {
         ApiResponse<BHistoryResponse> resp = getBarringHistoryWithHttpInfo(authorization, id, iniDate, endDate);
@@ -919,33 +1112,55 @@ public class ActivoApi {
     }
 
     /**
-     * Consulta histórico de estados de red
-     *  ## **Funcionalidad**  Consulta información de histórico de estados de red de un activo. El activo debe pertenecer a un cliente de la cartera de clientes del Cableoperador &lt;br&gt;  ## **Parámetros**  Información necesaria y definición del intervalo de fechas de la consulta. Parámetros:   ##    |      Parámetro     |         Tipo         |            Requerido              |                  Descripción                   |  | ----------- | ---------------- | --------------------- | ------------------------------------- |  | id                  |  path           | Si  |  Id de activo  | iniDate             |  query          | No  |  Fecha de inicio del intervalo        | endDate             |  query          | No  |  Fecha de fin del intervalo  &lt;br&gt;  
-     * @param authorization  (required)
-     * @param id Id del activo para el que se va a consultar el histórico de barrings (Id de 18 caracteres) (required)
-     * @param iniDate Fecha de inicio de búsqueda del histórico, formato AAAA-MM-DD (optional)
-     * @param endDate Fecha de fin de búsqueda del histórico, formato AAAA-MM-DD (optional)
+     * Consulta histórico de estados de red ## **Funcionalidad** Consulta información de histórico de estados de red de un activo. El activo debe
+     * pertenecer a un cliente de la cartera de clientes del Cableoperador &lt;br&gt; ## **Parámetros** Información necesaria y definición del
+     * intervalo de fechas de la consulta. Parámetros: ## | Parámetro | Tipo | Requerido | Descripción | | ----------- | ---------------- |
+     * --------------------- | ------------------------------------- | | id | path | Si | Id de activo | iniDate | query | No | Fecha de inicio del
+     * intervalo | endDate | query | No | Fecha de fin del intervalo &lt;br&gt;
+     * 
+     * @param authorization
+     *            (required)
+     * @param id
+     *            Id del activo para el que se va a consultar el histórico de barrings (Id de 18 caracteres) (required)
+     * @param iniDate
+     *            Fecha de inicio de búsqueda del histórico, formato AAAA-MM-DD (optional)
+     * @param endDate
+     *            Fecha de fin de búsqueda del histórico, formato AAAA-MM-DD (optional)
      * @return ApiResponse&lt;BHistoryResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @throws ApiException
+     *             If fail to call the API, e.g. server error or cannot deserialize the response body
      */
-    public ApiResponse<BHistoryResponse> getBarringHistoryWithHttpInfo(String authorization, String id, LocalDate iniDate, LocalDate endDate) throws ApiException {
+    public ApiResponse<BHistoryResponse> getBarringHistoryWithHttpInfo(String authorization, String id, LocalDate iniDate, LocalDate endDate)
+            throws ApiException {
         com.squareup.okhttp.Call call = getBarringHistoryValidateBeforeCall(authorization, id, iniDate, endDate, null, null);
-        Type localVarReturnType = new TypeToken<BHistoryResponse>(){}.getType();
+        Type localVarReturnType = new TypeToken<BHistoryResponse>() {
+        }.getType();
         return apiClient.execute(call, localVarReturnType);
     }
 
     /**
-     * Consulta histórico de estados de red (asynchronously)
-     *  ## **Funcionalidad**  Consulta información de histórico de estados de red de un activo. El activo debe pertenecer a un cliente de la cartera de clientes del Cableoperador &lt;br&gt;  ## **Parámetros**  Información necesaria y definición del intervalo de fechas de la consulta. Parámetros:   ##    |      Parámetro     |         Tipo         |            Requerido              |                  Descripción                   |  | ----------- | ---------------- | --------------------- | ------------------------------------- |  | id                  |  path           | Si  |  Id de activo  | iniDate             |  query          | No  |  Fecha de inicio del intervalo        | endDate             |  query          | No  |  Fecha de fin del intervalo  &lt;br&gt;  
-     * @param authorization  (required)
-     * @param id Id del activo para el que se va a consultar el histórico de barrings (Id de 18 caracteres) (required)
-     * @param iniDate Fecha de inicio de búsqueda del histórico, formato AAAA-MM-DD (optional)
-     * @param endDate Fecha de fin de búsqueda del histórico, formato AAAA-MM-DD (optional)
-     * @param callback The callback to be executed when the API call finishes
+     * Consulta histórico de estados de red (asynchronously) ## **Funcionalidad** Consulta información de histórico de estados de red de un activo. El
+     * activo debe pertenecer a un cliente de la cartera de clientes del Cableoperador &lt;br&gt; ## **Parámetros** Información necesaria y definición
+     * del intervalo de fechas de la consulta. Parámetros: ## | Parámetro | Tipo | Requerido | Descripción | | ----------- | ---------------- |
+     * --------------------- | ------------------------------------- | | id | path | Si | Id de activo | iniDate | query | No | Fecha de inicio del
+     * intervalo | endDate | query | No | Fecha de fin del intervalo &lt;br&gt;
+     * 
+     * @param authorization
+     *            (required)
+     * @param id
+     *            Id del activo para el que se va a consultar el histórico de barrings (Id de 18 caracteres) (required)
+     * @param iniDate
+     *            Fecha de inicio de búsqueda del histórico, formato AAAA-MM-DD (optional)
+     * @param endDate
+     *            Fecha de fin de búsqueda del histórico, formato AAAA-MM-DD (optional)
+     * @param callback
+     *            The callback to be executed when the API call finishes
      * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @throws ApiException
+     *             If fail to process the API call, e.g. serializing the request body object
      */
-    public com.squareup.okhttp.Call getBarringHistoryAsync(String authorization, String id, LocalDate iniDate, LocalDate endDate, final ApiCallback<BHistoryResponse> callback) throws ApiException {
+    public com.squareup.okhttp.Call getBarringHistoryAsync(String authorization, String id, LocalDate iniDate, LocalDate endDate,
+            final ApiCallback<BHistoryResponse> callback) throws ApiException {
 
         ProgressResponseBody.ProgressListener progressListener = null;
         ProgressRequestBody.ProgressRequestListener progressRequestListener = null;
@@ -966,90 +1181,98 @@ public class ActivoApi {
             };
         }
 
-        com.squareup.okhttp.Call call = getBarringHistoryValidateBeforeCall(authorization, id, iniDate, endDate, progressListener, progressRequestListener);
-        Type localVarReturnType = new TypeToken<BHistoryResponse>(){}.getType();
+        com.squareup.okhttp.Call call = getBarringHistoryValidateBeforeCall(authorization, id, iniDate, endDate, progressListener,
+                progressRequestListener);
+        Type localVarReturnType = new TypeToken<BHistoryResponse>() {
+        }.getType();
         apiClient.executeAsync(call, localVarReturnType, callback);
         return call;
     }
+
     /**
      * Build call for getBarringSt
-     * @param authorization  (required)
-     * @param id Id del activo para el que se va a consultar barrings (Id de 18 caracteres) (required)
-     * @param progressListener Progress listener
-     * @param progressRequestListener Progress request listener
+     * 
+     * @param authorization
+     *            (required)
+     * @param id
+     *            Id del activo para el que se va a consultar barrings (Id de 18 caracteres) (required)
+     * @param progressListener
+     *            Progress listener
+     * @param progressRequestListener
+     *            Progress request listener
      * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @throws ApiException
+     *             If fail to serialize the request body object
      */
-    public com.squareup.okhttp.Call getBarringStCall(String authorization, String id, final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
+    public com.squareup.okhttp.Call getBarringStCall(String authorization, String id, final ProgressResponseBody.ProgressListener progressListener,
+            final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/v0/assets/{id}/network-status"
-            .replaceAll("\\{" + "id" + "\\}", apiClient.escapeString(id.toString()));
+        String localVarPath = "/v1/assets/{id}/network-status".replace("\\{" + "id" + "\\}", apiClient.escapeString(id));
 
-        List<Pair> localVarQueryParams = new ArrayList<Pair>();
-        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarQueryParams = new ArrayList<>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<>();
 
-        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarHeaderParams = new HashMap<>();
         if (authorization != null)
-        localVarHeaderParams.put("Authorization", apiClient.parameterToString(authorization));
+            localVarHeaderParams.put("Authorization", apiClient.parameterToString(authorization));
 
-        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+        Map<String, Object> localVarFormParams = new HashMap<>();
 
-        final String[] localVarAccepts = {
-            "application/json"
-        };
+        final String[] localVarAccepts = { "application/json" };
         final String localVarAccept = apiClient.selectHeaderAccept(localVarAccepts);
-        if (localVarAccept != null) localVarHeaderParams.put("Accept", localVarAccept);
+        if (localVarAccept != null)
+            localVarHeaderParams.put("Accept", localVarAccept);
 
-        final String[] localVarContentTypes = {
-            "application/json"
-        };
+        final String[] localVarContentTypes = { "application/json" };
         final String localVarContentType = apiClient.selectHeaderContentType(localVarContentTypes);
         localVarHeaderParams.put("Content-Type", localVarContentType);
 
-        if(progressListener != null) {
+        if (progressListener != null) {
             apiClient.getHttpClient().networkInterceptors().add(new com.squareup.okhttp.Interceptor() {
                 @Override
                 public com.squareup.okhttp.Response intercept(com.squareup.okhttp.Interceptor.Chain chain) throws IOException {
                     com.squareup.okhttp.Response originalResponse = chain.proceed(chain.request());
-                    return originalResponse.newBuilder()
-                    .body(new ProgressResponseBody(originalResponse.body(), progressListener))
-                    .build();
+                    return originalResponse.newBuilder().body(new ProgressResponseBody(originalResponse.body(), progressListener)).build();
                 }
             });
         }
 
-        String[] localVarAuthNames = new String[] {  };
-        return apiClient.buildCall(localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarAuthNames, progressRequestListener);
+        String[] localVarAuthNames = new String[] {};
+        return apiClient.buildCall(localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams,
+                localVarFormParams, localVarAuthNames, progressRequestListener);
     }
 
-    @SuppressWarnings("rawtypes")
-    private com.squareup.okhttp.Call getBarringStValidateBeforeCall(String authorization, String id, final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
-        
+    private com.squareup.okhttp.Call getBarringStValidateBeforeCall(String authorization, String id,
+            final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener)
+            throws ApiException {
+
         // verify the required parameter 'authorization' is set
         if (authorization == null) {
             throw new ApiException("Missing the required parameter 'authorization' when calling getBarringSt(Async)");
         }
-        
+
         // verify the required parameter 'id' is set
         if (id == null) {
             throw new ApiException("Missing the required parameter 'id' when calling getBarringSt(Async)");
         }
-        
 
-        com.squareup.okhttp.Call call = getBarringStCall(authorization, id, progressListener, progressRequestListener);
-        return call;
-
+        return getBarringStCall(authorization, id, progressListener, progressRequestListener);
     }
 
     /**
-     * Consulta estado barrings
-     *  ## **Funcionalidad**  Consulta información de estado de barrings de un activo. El activo debe pertenecer a un cliente de la cartera de clientes del Cableoperador &lt;br&gt;  ## **Parámetros**      ##   | Parámetro| Tipo | Requerido | Descripción  |-----|-----|-----|----- |id| path | Si |Id de activo &lt;br&gt;  
-     * @param authorization  (required)
-     * @param id Id del activo para el que se va a consultar barrings (Id de 18 caracteres) (required)
+     * Consulta estado barrings ## **Funcionalidad** Consulta información de estado de barrings de un activo. El activo debe pertenecer a un cliente
+     * de la cartera de clientes del Cableoperador &lt;br&gt; ## **Parámetros** ## | Parámetro| Tipo | Requerido | Descripción
+     * |-----|-----|-----|----- |id| path | Si |Id de activo &lt;br&gt;
+     * 
+     * @param authorization
+     *            (required)
+     * @param id
+     *            Id del activo para el que se va a consultar barrings (Id de 18 caracteres) (required)
      * @return BarringResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @throws ApiException
+     *             If fail to call the API, e.g. server error or cannot deserialize the response body
      */
     public BarringResponse getBarringSt(String authorization, String id) throws ApiException {
         ApiResponse<BarringResponse> resp = getBarringStWithHttpInfo(authorization, id);
@@ -1057,29 +1280,42 @@ public class ActivoApi {
     }
 
     /**
-     * Consulta estado barrings
-     *  ## **Funcionalidad**  Consulta información de estado de barrings de un activo. El activo debe pertenecer a un cliente de la cartera de clientes del Cableoperador &lt;br&gt;  ## **Parámetros**      ##   | Parámetro| Tipo | Requerido | Descripción  |-----|-----|-----|----- |id| path | Si |Id de activo &lt;br&gt;  
-     * @param authorization  (required)
-     * @param id Id del activo para el que se va a consultar barrings (Id de 18 caracteres) (required)
+     * Consulta estado barrings ## **Funcionalidad** Consulta información de estado de barrings de un activo. El activo debe pertenecer a un cliente
+     * de la cartera de clientes del Cableoperador &lt;br&gt; ## **Parámetros** ## | Parámetro| Tipo | Requerido | Descripción
+     * |-----|-----|-----|----- |id| path | Si |Id de activo &lt;br&gt;
+     * 
+     * @param authorization
+     *            (required)
+     * @param id
+     *            Id del activo para el que se va a consultar barrings (Id de 18 caracteres) (required)
      * @return ApiResponse&lt;BarringResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @throws ApiException
+     *             If fail to call the API, e.g. server error or cannot deserialize the response body
      */
     public ApiResponse<BarringResponse> getBarringStWithHttpInfo(String authorization, String id) throws ApiException {
         com.squareup.okhttp.Call call = getBarringStValidateBeforeCall(authorization, id, null, null);
-        Type localVarReturnType = new TypeToken<BarringResponse>(){}.getType();
+        Type localVarReturnType = new TypeToken<BarringResponse>() {
+        }.getType();
         return apiClient.execute(call, localVarReturnType);
     }
 
     /**
-     * Consulta estado barrings (asynchronously)
-     *  ## **Funcionalidad**  Consulta información de estado de barrings de un activo. El activo debe pertenecer a un cliente de la cartera de clientes del Cableoperador &lt;br&gt;  ## **Parámetros**      ##   | Parámetro| Tipo | Requerido | Descripción  |-----|-----|-----|----- |id| path | Si |Id de activo &lt;br&gt;  
-     * @param authorization  (required)
-     * @param id Id del activo para el que se va a consultar barrings (Id de 18 caracteres) (required)
-     * @param callback The callback to be executed when the API call finishes
+     * Consulta estado barrings (asynchronously) ## **Funcionalidad** Consulta información de estado de barrings de un activo. El activo debe
+     * pertenecer a un cliente de la cartera de clientes del Cableoperador &lt;br&gt; ## **Parámetros** ## | Parámetro| Tipo | Requerido | Descripción
+     * |-----|-----|-----|----- |id| path | Si |Id de activo &lt;br&gt;
+     * 
+     * @param authorization
+     *            (required)
+     * @param id
+     *            Id del activo para el que se va a consultar barrings (Id de 18 caracteres) (required)
+     * @param callback
+     *            The callback to be executed when the API call finishes
      * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @throws ApiException
+     *             If fail to process the API call, e.g. serializing the request body object
      */
-    public com.squareup.okhttp.Call getBarringStAsync(String authorization, String id, final ApiCallback<BarringResponse> callback) throws ApiException {
+    public com.squareup.okhttp.Call getBarringStAsync(String authorization, String id, final ApiCallback<BarringResponse> callback)
+            throws ApiException {
 
         ProgressResponseBody.ProgressListener progressListener = null;
         ProgressRequestBody.ProgressRequestListener progressRequestListener = null;
@@ -1101,107 +1337,120 @@ public class ActivoApi {
         }
 
         com.squareup.okhttp.Call call = getBarringStValidateBeforeCall(authorization, id, progressListener, progressRequestListener);
-        Type localVarReturnType = new TypeToken<BarringResponse>(){}.getType();
+        Type localVarReturnType = new TypeToken<BarringResponse>() {
+        }.getType();
         apiClient.executeAsync(call, localVarReturnType, callback);
         return call;
     }
+
     /**
      * Build call for getCDR
-     * @param authorization  (required)
-     * @param id Id del activo para el que se va a consultar CDRs (Id de 18 caracteres) (required)
-     * @param iniDate Fecha de inicio de busqueda del periodo de facturación formato AAAA-MM-DD (required)
-     * @param endDate Fecha de fin de busqueda del periodo de facturación formato AAAA-MM-DD (required)
-     * @param progressListener Progress listener
-     * @param progressRequestListener Progress request listener
+     * 
+     * @param authorization
+     *            (required)
+     * @param id
+     *            Id del activo para el que se va a consultar CDRs (Id de 18 caracteres) (required)
+     * @param iniDate
+     *            Fecha de inicio de busqueda del periodo de facturación formato AAAA-MM-DD (required)
+     * @param endDate
+     *            Fecha de fin de busqueda del periodo de facturación formato AAAA-MM-DD (required)
+     * @param progressListener
+     *            Progress listener
+     * @param progressRequestListener
+     *            Progress request listener
      * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @throws ApiException
+     *             If fail to serialize the request body object
      */
-    public com.squareup.okhttp.Call getCDRCall(String authorization, String id, LocalDate iniDate, LocalDate endDate, final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
+    public com.squareup.okhttp.Call getCDRCall(String authorization, String id, LocalDate iniDate, LocalDate endDate,
+            final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener)
+            throws ApiException {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/v0/assets/{id}/cdrs"
-            .replaceAll("\\{" + "id" + "\\}", apiClient.escapeString(id.toString()));
+        String localVarPath = "/v1/assets/{id}/cdrs".replace("\\{" + "id" + "\\}", apiClient.escapeString(id));
 
-        List<Pair> localVarQueryParams = new ArrayList<Pair>();
-        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarQueryParams = new ArrayList<>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<>();
         if (iniDate != null)
-        localVarQueryParams.addAll(apiClient.parameterToPair("iniDate", iniDate));
+            localVarQueryParams.addAll(apiClient.parameterToPair("iniDate", iniDate));
         if (endDate != null)
-        localVarQueryParams.addAll(apiClient.parameterToPair("endDate", endDate));
+            localVarQueryParams.addAll(apiClient.parameterToPair("endDate", endDate));
 
-        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarHeaderParams = new HashMap<>();
         if (authorization != null)
-        localVarHeaderParams.put("Authorization", apiClient.parameterToString(authorization));
+            localVarHeaderParams.put("Authorization", apiClient.parameterToString(authorization));
 
-        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+        Map<String, Object> localVarFormParams = new HashMap<>();
 
-        final String[] localVarAccepts = {
-            "application/json"
-        };
+        final String[] localVarAccepts = { "application/json" };
         final String localVarAccept = apiClient.selectHeaderAccept(localVarAccepts);
-        if (localVarAccept != null) localVarHeaderParams.put("Accept", localVarAccept);
+        if (localVarAccept != null)
+            localVarHeaderParams.put("Accept", localVarAccept);
 
-        final String[] localVarContentTypes = {
-            "application/json"
-        };
+        final String[] localVarContentTypes = { "application/json" };
         final String localVarContentType = apiClient.selectHeaderContentType(localVarContentTypes);
         localVarHeaderParams.put("Content-Type", localVarContentType);
 
-        if(progressListener != null) {
+        if (progressListener != null) {
             apiClient.getHttpClient().networkInterceptors().add(new com.squareup.okhttp.Interceptor() {
                 @Override
                 public com.squareup.okhttp.Response intercept(com.squareup.okhttp.Interceptor.Chain chain) throws IOException {
                     com.squareup.okhttp.Response originalResponse = chain.proceed(chain.request());
-                    return originalResponse.newBuilder()
-                    .body(new ProgressResponseBody(originalResponse.body(), progressListener))
-                    .build();
+                    return originalResponse.newBuilder().body(new ProgressResponseBody(originalResponse.body(), progressListener)).build();
                 }
             });
         }
 
-        String[] localVarAuthNames = new String[] {  };
-        return apiClient.buildCall(localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarAuthNames, progressRequestListener);
+        String[] localVarAuthNames = new String[] {};
+        return apiClient.buildCall(localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams,
+                localVarFormParams, localVarAuthNames, progressRequestListener);
     }
 
-    @SuppressWarnings("rawtypes")
-    private com.squareup.okhttp.Call getCDRValidateBeforeCall(String authorization, String id, LocalDate iniDate, LocalDate endDate, final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
-        
+    private com.squareup.okhttp.Call getCDRValidateBeforeCall(String authorization, String id, LocalDate iniDate, LocalDate endDate,
+            final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener)
+            throws ApiException {
+
         // verify the required parameter 'authorization' is set
         if (authorization == null) {
             throw new ApiException("Missing the required parameter 'authorization' when calling getCDR(Async)");
         }
-        
+
         // verify the required parameter 'id' is set
         if (id == null) {
             throw new ApiException("Missing the required parameter 'id' when calling getCDR(Async)");
         }
-        
+
         // verify the required parameter 'iniDate' is set
         if (iniDate == null) {
             throw new ApiException("Missing the required parameter 'iniDate' when calling getCDR(Async)");
         }
-        
+
         // verify the required parameter 'endDate' is set
         if (endDate == null) {
             throw new ApiException("Missing the required parameter 'endDate' when calling getCDR(Async)");
         }
-        
 
-        com.squareup.okhttp.Call call = getCDRCall(authorization, id, iniDate, endDate, progressListener, progressRequestListener);
-        return call;
-
+        return getCDRCall(authorization, id, iniDate, endDate, progressListener, progressRequestListener);
     }
 
     /**
-     * Consulta CDRs
-     *  ## **Funcionalidad**  Consulta información de CDRs de un activo &lt;br&gt;  ## **Parámetros**  Información necesaria y definición del intervalo de fechas de la consulta. Parámetros:   ##    |      Parámetro     |         Tipo         |            Requerido              |                  Descripción                   |  | ----------- | ---------------- | --------------------- | ------------------------------------- |  | id                  |  path           | Si  |  Id de activo  | iniDate             |  query          | Si  |  Fecha de inicio del intervalo        | endDate             |  query          | Si  |  Fecha de fin del intervalo  &lt;br&gt;  
-     * @param authorization  (required)
-     * @param id Id del activo para el que se va a consultar CDRs (Id de 18 caracteres) (required)
-     * @param iniDate Fecha de inicio de busqueda del periodo de facturación formato AAAA-MM-DD (required)
-     * @param endDate Fecha de fin de busqueda del periodo de facturación formato AAAA-MM-DD (required)
+     * Consulta CDRs ## **Funcionalidad** Consulta información de CDRs de un activo &lt;br&gt; ## **Parámetros** Información necesaria y definición
+     * del intervalo de fechas de la consulta. Parámetros: ## | Parámetro | Tipo | Requerido | Descripción | | ----------- | ---------------- |
+     * --------------------- | ------------------------------------- | | id | path | Si | Id de activo | iniDate | query | Si | Fecha de inicio del
+     * intervalo | endDate | query | Si | Fecha de fin del intervalo &lt;br&gt;
+     * 
+     * @param authorization
+     *            (required)
+     * @param id
+     *            Id del activo para el que se va a consultar CDRs (Id de 18 caracteres) (required)
+     * @param iniDate
+     *            Fecha de inicio de busqueda del periodo de facturación formato AAAA-MM-DD (required)
+     * @param endDate
+     *            Fecha de fin de busqueda del periodo de facturación formato AAAA-MM-DD (required)
      * @return CdrResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @throws ApiException
+     *             If fail to call the API, e.g. server error or cannot deserialize the response body
      */
     public CdrResponse getCDR(String authorization, String id, LocalDate iniDate, LocalDate endDate) throws ApiException {
         ApiResponse<CdrResponse> resp = getCDRWithHttpInfo(authorization, id, iniDate, endDate);
@@ -1209,33 +1458,52 @@ public class ActivoApi {
     }
 
     /**
-     * Consulta CDRs
-     *  ## **Funcionalidad**  Consulta información de CDRs de un activo &lt;br&gt;  ## **Parámetros**  Información necesaria y definición del intervalo de fechas de la consulta. Parámetros:   ##    |      Parámetro     |         Tipo         |            Requerido              |                  Descripción                   |  | ----------- | ---------------- | --------------------- | ------------------------------------- |  | id                  |  path           | Si  |  Id de activo  | iniDate             |  query          | Si  |  Fecha de inicio del intervalo        | endDate             |  query          | Si  |  Fecha de fin del intervalo  &lt;br&gt;  
-     * @param authorization  (required)
-     * @param id Id del activo para el que se va a consultar CDRs (Id de 18 caracteres) (required)
-     * @param iniDate Fecha de inicio de busqueda del periodo de facturación formato AAAA-MM-DD (required)
-     * @param endDate Fecha de fin de busqueda del periodo de facturación formato AAAA-MM-DD (required)
+     * Consulta CDRs ## **Funcionalidad** Consulta información de CDRs de un activo &lt;br&gt; ## **Parámetros** Información necesaria y definición
+     * del intervalo de fechas de la consulta. Parámetros: ## | Parámetro | Tipo | Requerido | Descripción | | ----------- | ---------------- |
+     * --------------------- | ------------------------------------- | | id | path | Si | Id de activo | iniDate | query | Si | Fecha de inicio del
+     * intervalo | endDate | query | Si | Fecha de fin del intervalo &lt;br&gt;
+     * 
+     * @param authorization
+     *            (required)
+     * @param id
+     *            Id del activo para el que se va a consultar CDRs (Id de 18 caracteres) (required)
+     * @param iniDate
+     *            Fecha de inicio de busqueda del periodo de facturación formato AAAA-MM-DD (required)
+     * @param endDate
+     *            Fecha de fin de busqueda del periodo de facturación formato AAAA-MM-DD (required)
      * @return ApiResponse&lt;CdrResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @throws ApiException
+     *             If fail to call the API, e.g. server error or cannot deserialize the response body
      */
     public ApiResponse<CdrResponse> getCDRWithHttpInfo(String authorization, String id, LocalDate iniDate, LocalDate endDate) throws ApiException {
         com.squareup.okhttp.Call call = getCDRValidateBeforeCall(authorization, id, iniDate, endDate, null, null);
-        Type localVarReturnType = new TypeToken<CdrResponse>(){}.getType();
+        Type localVarReturnType = new TypeToken<CdrResponse>() {
+        }.getType();
         return apiClient.execute(call, localVarReturnType);
     }
 
     /**
-     * Consulta CDRs (asynchronously)
-     *  ## **Funcionalidad**  Consulta información de CDRs de un activo &lt;br&gt;  ## **Parámetros**  Información necesaria y definición del intervalo de fechas de la consulta. Parámetros:   ##    |      Parámetro     |         Tipo         |            Requerido              |                  Descripción                   |  | ----------- | ---------------- | --------------------- | ------------------------------------- |  | id                  |  path           | Si  |  Id de activo  | iniDate             |  query          | Si  |  Fecha de inicio del intervalo        | endDate             |  query          | Si  |  Fecha de fin del intervalo  &lt;br&gt;  
-     * @param authorization  (required)
-     * @param id Id del activo para el que se va a consultar CDRs (Id de 18 caracteres) (required)
-     * @param iniDate Fecha de inicio de busqueda del periodo de facturación formato AAAA-MM-DD (required)
-     * @param endDate Fecha de fin de busqueda del periodo de facturación formato AAAA-MM-DD (required)
-     * @param callback The callback to be executed when the API call finishes
+     * Consulta CDRs (asynchronously) ## **Funcionalidad** Consulta información de CDRs de un activo &lt;br&gt; ## **Parámetros** Información
+     * necesaria y definición del intervalo de fechas de la consulta. Parámetros: ## | Parámetro | Tipo | Requerido | Descripción | | ----------- |
+     * ---------------- | --------------------- | ------------------------------------- | | id | path | Si | Id de activo | iniDate | query | Si |
+     * Fecha de inicio del intervalo | endDate | query | Si | Fecha de fin del intervalo &lt;br&gt;
+     * 
+     * @param authorization
+     *            (required)
+     * @param id
+     *            Id del activo para el que se va a consultar CDRs (Id de 18 caracteres) (required)
+     * @param iniDate
+     *            Fecha de inicio de busqueda del periodo de facturación formato AAAA-MM-DD (required)
+     * @param endDate
+     *            Fecha de fin de busqueda del periodo de facturación formato AAAA-MM-DD (required)
+     * @param callback
+     *            The callback to be executed when the API call finishes
      * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @throws ApiException
+     *             If fail to process the API call, e.g. serializing the request body object
      */
-    public com.squareup.okhttp.Call getCDRAsync(String authorization, String id, LocalDate iniDate, LocalDate endDate, final ApiCallback<CdrResponse> callback) throws ApiException {
+    public com.squareup.okhttp.Call getCDRAsync(String authorization, String id, LocalDate iniDate, LocalDate endDate,
+            final ApiCallback<CdrResponse> callback) throws ApiException {
 
         ProgressResponseBody.ProgressListener progressListener = null;
         ProgressRequestBody.ProgressRequestListener progressRequestListener = null;
@@ -1257,89 +1525,96 @@ public class ActivoApi {
         }
 
         com.squareup.okhttp.Call call = getCDRValidateBeforeCall(authorization, id, iniDate, endDate, progressListener, progressRequestListener);
-        Type localVarReturnType = new TypeToken<CdrResponse>(){}.getType();
+        Type localVarReturnType = new TypeToken<CdrResponse>() {
+        }.getType();
         apiClient.executeAsync(call, localVarReturnType, callback);
         return call;
     }
+
     /**
      * Build call for getContract
-     * @param authorization  (required)
-     * @param id Id del activo para el que se va a consultar contrato (Id de 18 caracteres) (required)
-     * @param progressListener Progress listener
-     * @param progressRequestListener Progress request listener
+     * 
+     * @param authorization
+     *            (required)
+     * @param id
+     *            Id del activo para el que se va a consultar contrato (Id de 18 caracteres) (required)
+     * @param progressListener
+     *            Progress listener
+     * @param progressRequestListener
+     *            Progress request listener
      * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @throws ApiException
+     *             If fail to serialize the request body object
      */
-    public com.squareup.okhttp.Call getContractCall(String authorization, String id, final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
+    public com.squareup.okhttp.Call getContractCall(String authorization, String id, final ProgressResponseBody.ProgressListener progressListener,
+            final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/v0/assets/{id}/contract"
-            .replaceAll("\\{" + "id" + "\\}", apiClient.escapeString(id.toString()));
+        String localVarPath = "/v1/assets/{id}/contract".replace("\\{" + "id" + "\\}", apiClient.escapeString(id));
 
-        List<Pair> localVarQueryParams = new ArrayList<Pair>();
-        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarQueryParams = new ArrayList<>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<>();
 
-        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarHeaderParams = new HashMap<>();
         if (authorization != null)
-        localVarHeaderParams.put("Authorization", apiClient.parameterToString(authorization));
+            localVarHeaderParams.put("Authorization", apiClient.parameterToString(authorization));
 
-        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+        Map<String, Object> localVarFormParams = new HashMap<>();
 
-        final String[] localVarAccepts = {
-            "application/json"
-        };
+        final String[] localVarAccepts = { "application/json" };
         final String localVarAccept = apiClient.selectHeaderAccept(localVarAccepts);
-        if (localVarAccept != null) localVarHeaderParams.put("Accept", localVarAccept);
+        if (localVarAccept != null)
+            localVarHeaderParams.put("Accept", localVarAccept);
 
-        final String[] localVarContentTypes = {
-            "application/json"
-        };
+        final String[] localVarContentTypes = { "application/json" };
         final String localVarContentType = apiClient.selectHeaderContentType(localVarContentTypes);
         localVarHeaderParams.put("Content-Type", localVarContentType);
 
-        if(progressListener != null) {
+        if (progressListener != null) {
             apiClient.getHttpClient().networkInterceptors().add(new com.squareup.okhttp.Interceptor() {
                 @Override
                 public com.squareup.okhttp.Response intercept(com.squareup.okhttp.Interceptor.Chain chain) throws IOException {
                     com.squareup.okhttp.Response originalResponse = chain.proceed(chain.request());
-                    return originalResponse.newBuilder()
-                    .body(new ProgressResponseBody(originalResponse.body(), progressListener))
-                    .build();
+                    return originalResponse.newBuilder().body(new ProgressResponseBody(originalResponse.body(), progressListener)).build();
                 }
             });
         }
 
-        String[] localVarAuthNames = new String[] {  };
-        return apiClient.buildCall(localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarAuthNames, progressRequestListener);
+        String[] localVarAuthNames = new String[] {};
+        return apiClient.buildCall(localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams,
+                localVarFormParams, localVarAuthNames, progressRequestListener);
     }
 
-    @SuppressWarnings("rawtypes")
-    private com.squareup.okhttp.Call getContractValidateBeforeCall(String authorization, String id, final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
-        
+    private com.squareup.okhttp.Call getContractValidateBeforeCall(String authorization, String id,
+            final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener)
+            throws ApiException {
+
         // verify the required parameter 'authorization' is set
         if (authorization == null) {
             throw new ApiException("Missing the required parameter 'authorization' when calling getContract(Async)");
         }
-        
+
         // verify the required parameter 'id' is set
         if (id == null) {
             throw new ApiException("Missing the required parameter 'id' when calling getContract(Async)");
         }
-        
 
-        com.squareup.okhttp.Call call = getContractCall(authorization, id, progressListener, progressRequestListener);
-        return call;
-
+        return getContractCall(authorization, id, progressListener, progressRequestListener);
     }
 
     /**
-     * Consulta contrato
-     *  ## **Funcionalidad**  Consulta contrato de un activo &lt;br&gt;  ## **Parámetros**  Información necesaria de la operación. Parámetros:   ##    |      Parámetro     |         Tipo         |            Requerido              |                  Descripción                   |  | ----------- | ---------------- | --------------------- | ------------------------------------- |  | id                  |  path           | Si  |  Id de activo      &lt;br&gt;  
-     * @param authorization  (required)
-     * @param id Id del activo para el que se va a consultar contrato (Id de 18 caracteres) (required)
+     * Consulta contrato ## **Funcionalidad** Consulta contrato de un activo &lt;br&gt; ## **Parámetros** Información necesaria de la operación.
+     * Parámetros: ## | Parámetro | Tipo | Requerido | Descripción | | ----------- | ---------------- | --------------------- |
+     * ------------------------------------- | | id | path | Si | Id de activo &lt;br&gt;
+     * 
+     * @param authorization
+     *            (required)
+     * @param id
+     *            Id del activo para el que se va a consultar contrato (Id de 18 caracteres) (required)
      * @return String
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @throws ApiException
+     *             If fail to call the API, e.g. server error or cannot deserialize the response body
      */
     public String getContract(String authorization, String id) throws ApiException {
         ApiResponse<String> resp = getContractWithHttpInfo(authorization, id);
@@ -1347,27 +1622,39 @@ public class ActivoApi {
     }
 
     /**
-     * Consulta contrato
-     *  ## **Funcionalidad**  Consulta contrato de un activo &lt;br&gt;  ## **Parámetros**  Información necesaria de la operación. Parámetros:   ##    |      Parámetro     |         Tipo         |            Requerido              |                  Descripción                   |  | ----------- | ---------------- | --------------------- | ------------------------------------- |  | id                  |  path           | Si  |  Id de activo      &lt;br&gt;  
-     * @param authorization  (required)
-     * @param id Id del activo para el que se va a consultar contrato (Id de 18 caracteres) (required)
+     * Consulta contrato ## **Funcionalidad** Consulta contrato de un activo &lt;br&gt; ## **Parámetros** Información necesaria de la operación.
+     * Parámetros: ## | Parámetro | Tipo | Requerido | Descripción | | ----------- | ---------------- | --------------------- |
+     * ------------------------------------- | | id | path | Si | Id de activo &lt;br&gt;
+     * 
+     * @param authorization
+     *            (required)
+     * @param id
+     *            Id del activo para el que se va a consultar contrato (Id de 18 caracteres) (required)
      * @return ApiResponse&lt;String&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @throws ApiException
+     *             If fail to call the API, e.g. server error or cannot deserialize the response body
      */
     public ApiResponse<String> getContractWithHttpInfo(String authorization, String id) throws ApiException {
         com.squareup.okhttp.Call call = getContractValidateBeforeCall(authorization, id, null, null);
-        Type localVarReturnType = new TypeToken<String>(){}.getType();
+        Type localVarReturnType = new TypeToken<String>() {
+        }.getType();
         return apiClient.execute(call, localVarReturnType);
     }
 
     /**
-     * Consulta contrato (asynchronously)
-     *  ## **Funcionalidad**  Consulta contrato de un activo &lt;br&gt;  ## **Parámetros**  Información necesaria de la operación. Parámetros:   ##    |      Parámetro     |         Tipo         |            Requerido              |                  Descripción                   |  | ----------- | ---------------- | --------------------- | ------------------------------------- |  | id                  |  path           | Si  |  Id de activo      &lt;br&gt;  
-     * @param authorization  (required)
-     * @param id Id del activo para el que se va a consultar contrato (Id de 18 caracteres) (required)
-     * @param callback The callback to be executed when the API call finishes
+     * Consulta contrato (asynchronously) ## **Funcionalidad** Consulta contrato de un activo &lt;br&gt; ## **Parámetros** Información necesaria de la
+     * operación. Parámetros: ## | Parámetro | Tipo | Requerido | Descripción | | ----------- | ---------------- | --------------------- |
+     * ------------------------------------- | | id | path | Si | Id de activo &lt;br&gt;
+     * 
+     * @param authorization
+     *            (required)
+     * @param id
+     *            Id del activo para el que se va a consultar contrato (Id de 18 caracteres) (required)
+     * @param callback
+     *            The callback to be executed when the API call finishes
      * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @throws ApiException
+     *             If fail to process the API call, e.g. serializing the request body object
      */
     public com.squareup.okhttp.Call getContractAsync(String authorization, String id, final ApiCallback<String> callback) throws ApiException {
 
@@ -1391,89 +1678,96 @@ public class ActivoApi {
         }
 
         com.squareup.okhttp.Call call = getContractValidateBeforeCall(authorization, id, progressListener, progressRequestListener);
-        Type localVarReturnType = new TypeToken<String>(){}.getType();
+        Type localVarReturnType = new TypeToken<String>() {
+        }.getType();
         apiClient.executeAsync(call, localVarReturnType, callback);
         return call;
     }
+
     /**
      * Build call for getHTarifa
-     * @param authorization  (required)
-     * @param id Id del activo para el que se va a consultar el histórico de tarifas (Id de 18 caracteres) (required)
-     * @param progressListener Progress listener
-     * @param progressRequestListener Progress request listener
+     * 
+     * @param authorization
+     *            (required)
+     * @param id
+     *            Id del activo para el que se va a consultar el histórico de tarifas (Id de 18 caracteres) (required)
+     * @param progressListener
+     *            Progress listener
+     * @param progressRequestListener
+     *            Progress request listener
      * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @throws ApiException
+     *             If fail to serialize the request body object
      */
-    public com.squareup.okhttp.Call getHTarifaCall(String authorization, String id, final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
+    public com.squareup.okhttp.Call getHTarifaCall(String authorization, String id, final ProgressResponseBody.ProgressListener progressListener,
+            final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/v0/assets/{id}/history"
-            .replaceAll("\\{" + "id" + "\\}", apiClient.escapeString(id.toString()));
+        String localVarPath = "/v1/assets/{id}/history".replace("\\{" + "id" + "\\}", apiClient.escapeString(id));
 
-        List<Pair> localVarQueryParams = new ArrayList<Pair>();
-        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarQueryParams = new ArrayList<>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<>();
 
-        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarHeaderParams = new HashMap<>();
         if (authorization != null)
-        localVarHeaderParams.put("Authorization", apiClient.parameterToString(authorization));
+            localVarHeaderParams.put("Authorization", apiClient.parameterToString(authorization));
 
-        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+        Map<String, Object> localVarFormParams = new HashMap<>();
 
-        final String[] localVarAccepts = {
-            "application/json"
-        };
+        final String[] localVarAccepts = { "application/json" };
         final String localVarAccept = apiClient.selectHeaderAccept(localVarAccepts);
-        if (localVarAccept != null) localVarHeaderParams.put("Accept", localVarAccept);
+        if (localVarAccept != null)
+            localVarHeaderParams.put("Accept", localVarAccept);
 
-        final String[] localVarContentTypes = {
-            "application/json"
-        };
+        final String[] localVarContentTypes = { "application/json" };
         final String localVarContentType = apiClient.selectHeaderContentType(localVarContentTypes);
         localVarHeaderParams.put("Content-Type", localVarContentType);
 
-        if(progressListener != null) {
+        if (progressListener != null) {
             apiClient.getHttpClient().networkInterceptors().add(new com.squareup.okhttp.Interceptor() {
                 @Override
                 public com.squareup.okhttp.Response intercept(com.squareup.okhttp.Interceptor.Chain chain) throws IOException {
                     com.squareup.okhttp.Response originalResponse = chain.proceed(chain.request());
-                    return originalResponse.newBuilder()
-                    .body(new ProgressResponseBody(originalResponse.body(), progressListener))
-                    .build();
+                    return originalResponse.newBuilder().body(new ProgressResponseBody(originalResponse.body(), progressListener)).build();
                 }
             });
         }
 
-        String[] localVarAuthNames = new String[] {  };
-        return apiClient.buildCall(localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarAuthNames, progressRequestListener);
+        String[] localVarAuthNames = new String[] {};
+        return apiClient.buildCall(localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams,
+                localVarFormParams, localVarAuthNames, progressRequestListener);
     }
 
-    @SuppressWarnings("rawtypes")
-    private com.squareup.okhttp.Call getHTarifaValidateBeforeCall(String authorization, String id, final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
-        
+    private com.squareup.okhttp.Call getHTarifaValidateBeforeCall(String authorization, String id,
+            final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener)
+            throws ApiException {
+
         // verify the required parameter 'authorization' is set
         if (authorization == null) {
             throw new ApiException("Missing the required parameter 'authorization' when calling getHTarifa(Async)");
         }
-        
+
         // verify the required parameter 'id' is set
         if (id == null) {
             throw new ApiException("Missing the required parameter 'id' when calling getHTarifa(Async)");
         }
-        
 
-        com.squareup.okhttp.Call call = getHTarifaCall(authorization, id, progressListener, progressRequestListener);
-        return call;
-
+        return getHTarifaCall(authorization, id, progressListener, progressRequestListener);
     }
 
     /**
-     * Consulta histórico de tarifas
-     *  ## **Funcionalidad**  Consulta información de histórico de tarifas de un activo. El activo debe pertenecer a un cliente de la cartera de clientes del Cableoperador &lt;br&gt;  ## **Parámetros**      ##   | Parámetro| Tipo | Requerido | Descripción  |-----|-----|-----|----- |id| path | Si |Id de activo &lt;br&gt;  
-     * @param authorization  (required)
-     * @param id Id del activo para el que se va a consultar el histórico de tarifas (Id de 18 caracteres) (required)
+     * Consulta histórico de tarifas ## **Funcionalidad** Consulta información de histórico de tarifas de un activo. El activo debe pertenecer a un
+     * cliente de la cartera de clientes del Cableoperador &lt;br&gt; ## **Parámetros** ## | Parámetro| Tipo | Requerido | Descripción
+     * |-----|-----|-----|----- |id| path | Si |Id de activo &lt;br&gt;
+     * 
+     * @param authorization
+     *            (required)
+     * @param id
+     *            Id del activo para el que se va a consultar el histórico de tarifas (Id de 18 caracteres) (required)
      * @return HistoryResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @throws ApiException
+     *             If fail to call the API, e.g. server error or cannot deserialize the response body
      */
     public HistoryResponse getHTarifa(String authorization, String id) throws ApiException {
         ApiResponse<HistoryResponse> resp = getHTarifaWithHttpInfo(authorization, id);
@@ -1481,29 +1775,42 @@ public class ActivoApi {
     }
 
     /**
-     * Consulta histórico de tarifas
-     *  ## **Funcionalidad**  Consulta información de histórico de tarifas de un activo. El activo debe pertenecer a un cliente de la cartera de clientes del Cableoperador &lt;br&gt;  ## **Parámetros**      ##   | Parámetro| Tipo | Requerido | Descripción  |-----|-----|-----|----- |id| path | Si |Id de activo &lt;br&gt;  
-     * @param authorization  (required)
-     * @param id Id del activo para el que se va a consultar el histórico de tarifas (Id de 18 caracteres) (required)
+     * Consulta histórico de tarifas ## **Funcionalidad** Consulta información de histórico de tarifas de un activo. El activo debe pertenecer a un
+     * cliente de la cartera de clientes del Cableoperador &lt;br&gt; ## **Parámetros** ## | Parámetro| Tipo | Requerido | Descripción
+     * |-----|-----|-----|----- |id| path | Si |Id de activo &lt;br&gt;
+     * 
+     * @param authorization
+     *            (required)
+     * @param id
+     *            Id del activo para el que se va a consultar el histórico de tarifas (Id de 18 caracteres) (required)
      * @return ApiResponse&lt;HistoryResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @throws ApiException
+     *             If fail to call the API, e.g. server error or cannot deserialize the response body
      */
     public ApiResponse<HistoryResponse> getHTarifaWithHttpInfo(String authorization, String id) throws ApiException {
         com.squareup.okhttp.Call call = getHTarifaValidateBeforeCall(authorization, id, null, null);
-        Type localVarReturnType = new TypeToken<HistoryResponse>(){}.getType();
+        Type localVarReturnType = new TypeToken<HistoryResponse>() {
+        }.getType();
         return apiClient.execute(call, localVarReturnType);
     }
 
     /**
-     * Consulta histórico de tarifas (asynchronously)
-     *  ## **Funcionalidad**  Consulta información de histórico de tarifas de un activo. El activo debe pertenecer a un cliente de la cartera de clientes del Cableoperador &lt;br&gt;  ## **Parámetros**      ##   | Parámetro| Tipo | Requerido | Descripción  |-----|-----|-----|----- |id| path | Si |Id de activo &lt;br&gt;  
-     * @param authorization  (required)
-     * @param id Id del activo para el que se va a consultar el histórico de tarifas (Id de 18 caracteres) (required)
-     * @param callback The callback to be executed when the API call finishes
+     * Consulta histórico de tarifas (asynchronously) ## **Funcionalidad** Consulta información de histórico de tarifas de un activo. El activo debe
+     * pertenecer a un cliente de la cartera de clientes del Cableoperador &lt;br&gt; ## **Parámetros** ## | Parámetro| Tipo | Requerido | Descripción
+     * |-----|-----|-----|----- |id| path | Si |Id de activo &lt;br&gt;
+     * 
+     * @param authorization
+     *            (required)
+     * @param id
+     *            Id del activo para el que se va a consultar el histórico de tarifas (Id de 18 caracteres) (required)
+     * @param callback
+     *            The callback to be executed when the API call finishes
      * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @throws ApiException
+     *             If fail to process the API call, e.g. serializing the request body object
      */
-    public com.squareup.okhttp.Call getHTarifaAsync(String authorization, String id, final ApiCallback<HistoryResponse> callback) throws ApiException {
+    public com.squareup.okhttp.Call getHTarifaAsync(String authorization, String id, final ApiCallback<HistoryResponse> callback)
+            throws ApiException {
 
         ProgressResponseBody.ProgressListener progressListener = null;
         ProgressRequestBody.ProgressRequestListener progressRequestListener = null;
@@ -1525,97 +1832,110 @@ public class ActivoApi {
         }
 
         com.squareup.okhttp.Call call = getHTarifaValidateBeforeCall(authorization, id, progressListener, progressRequestListener);
-        Type localVarReturnType = new TypeToken<HistoryResponse>(){}.getType();
+        Type localVarReturnType = new TypeToken<HistoryResponse>() {
+        }.getType();
         apiClient.executeAsync(call, localVarReturnType, callback);
         return call;
     }
+
     /**
      * Build call for getUsage
-     * @param authorization  (required)
-     * @param id Id del activo para el que se va a consultar consumo (Id de 18 caracteres) (required)
-     * @param iniDate Fecha de inicio de búsqueda del periodo de facturación formato AAAA-MM-DD (optional)
-     * @param endDate Fecha de fin de búsqueda del periodo de facturación formato AAAA-MM-DD (optional)
-     * @param progressListener Progress listener
-     * @param progressRequestListener Progress request listener
+     * 
+     * @param authorization
+     *            (required)
+     * @param id
+     *            Id del activo para el que se va a consultar consumo (Id de 18 caracteres) (required)
+     * @param iniDate
+     *            Fecha de inicio de búsqueda del periodo de facturación formato AAAA-MM-DD (optional)
+     * @param endDate
+     *            Fecha de fin de búsqueda del periodo de facturación formato AAAA-MM-DD (optional)
+     * @param progressListener
+     *            Progress listener
+     * @param progressRequestListener
+     *            Progress request listener
      * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @throws ApiException
+     *             If fail to serialize the request body object
      */
-    public com.squareup.okhttp.Call getUsageCall(String authorization, String id, LocalDate iniDate, LocalDate endDate, final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
+    public com.squareup.okhttp.Call getUsageCall(String authorization, String id, LocalDate iniDate, LocalDate endDate,
+            final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener)
+            throws ApiException {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/v0/assets/{id}/consumption"
-            .replaceAll("\\{" + "id" + "\\}", apiClient.escapeString(id.toString()));
+        String localVarPath = "/v2/assets/{id}/consumption".replace("\\{" + "id" + "\\}", apiClient.escapeString(id));
 
-        List<Pair> localVarQueryParams = new ArrayList<Pair>();
-        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarQueryParams = new ArrayList<>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<>();
         if (iniDate != null)
-        localVarQueryParams.addAll(apiClient.parameterToPair("iniDate", iniDate));
+            localVarQueryParams.addAll(apiClient.parameterToPair("iniDate", iniDate));
         if (endDate != null)
-        localVarQueryParams.addAll(apiClient.parameterToPair("endDate", endDate));
+            localVarQueryParams.addAll(apiClient.parameterToPair("endDate", endDate));
 
-        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarHeaderParams = new HashMap<>();
         if (authorization != null)
-        localVarHeaderParams.put("Authorization", apiClient.parameterToString(authorization));
+            localVarHeaderParams.put("Authorization", apiClient.parameterToString(authorization));
 
-        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+        Map<String, Object> localVarFormParams = new HashMap<>();
 
-        final String[] localVarAccepts = {
-            "application/json"
-        };
+        final String[] localVarAccepts = { "application/json" };
         final String localVarAccept = apiClient.selectHeaderAccept(localVarAccepts);
-        if (localVarAccept != null) localVarHeaderParams.put("Accept", localVarAccept);
+        if (localVarAccept != null)
+            localVarHeaderParams.put("Accept", localVarAccept);
 
-        final String[] localVarContentTypes = {
-            "application/json"
-        };
+        final String[] localVarContentTypes = { "application/json" };
         final String localVarContentType = apiClient.selectHeaderContentType(localVarContentTypes);
         localVarHeaderParams.put("Content-Type", localVarContentType);
 
-        if(progressListener != null) {
+        if (progressListener != null) {
             apiClient.getHttpClient().networkInterceptors().add(new com.squareup.okhttp.Interceptor() {
                 @Override
                 public com.squareup.okhttp.Response intercept(com.squareup.okhttp.Interceptor.Chain chain) throws IOException {
                     com.squareup.okhttp.Response originalResponse = chain.proceed(chain.request());
-                    return originalResponse.newBuilder()
-                    .body(new ProgressResponseBody(originalResponse.body(), progressListener))
-                    .build();
+                    return originalResponse.newBuilder().body(new ProgressResponseBody(originalResponse.body(), progressListener)).build();
                 }
             });
         }
 
-        String[] localVarAuthNames = new String[] {  };
-        return apiClient.buildCall(localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarAuthNames, progressRequestListener);
+        String[] localVarAuthNames = new String[] {};
+        return apiClient.buildCall(localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams,
+                localVarFormParams, localVarAuthNames, progressRequestListener);
     }
 
-    @SuppressWarnings("rawtypes")
-    private com.squareup.okhttp.Call getUsageValidateBeforeCall(String authorization, String id, LocalDate iniDate, LocalDate endDate, final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
-        
+    private com.squareup.okhttp.Call getUsageValidateBeforeCall(String authorization, String id, LocalDate iniDate, LocalDate endDate,
+            final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener)
+            throws ApiException {
+
         // verify the required parameter 'authorization' is set
         if (authorization == null) {
             throw new ApiException("Missing the required parameter 'authorization' when calling getUsage(Async)");
         }
-        
+
         // verify the required parameter 'id' is set
         if (id == null) {
             throw new ApiException("Missing the required parameter 'id' when calling getUsage(Async)");
         }
-        
 
-        com.squareup.okhttp.Call call = getUsageCall(authorization, id, iniDate, endDate, progressListener, progressRequestListener);
-        return call;
-
+        return getUsageCall(authorization, id, iniDate, endDate, progressListener, progressRequestListener);
     }
 
     /**
-     * Consulta consumo
-     *  ## **Funcionalidad**  Consulta información de consumo de un activo &lt;br&gt;  ## **Parámetros**  Información necesaria y definición del intervalo de fechas de la consulta. Parámetros:   ##    |      Parámetro     |         Tipo         |            Requerido              |                  Descripción                   |  | ----------- | ---------------- | --------------------- | ------------------------------------- |  | id                  |  path           | Si  |  Id de activo  | iniDate             |  query          | No  |  Fecha de inicio del intervalo        | endDate             |  query          | No  |  Fecha de fin del intervalo  &lt;br&gt;  
-     * @param authorization  (required)
-     * @param id Id del activo para el que se va a consultar consumo (Id de 18 caracteres) (required)
-     * @param iniDate Fecha de inicio de búsqueda del periodo de facturación formato AAAA-MM-DD (optional)
-     * @param endDate Fecha de fin de búsqueda del periodo de facturación formato AAAA-MM-DD (optional)
+     * Consulta consumo ## **Funcionalidad** Consulta información de consumo de un activo &lt;br&gt; ## **Parámetros** Información necesaria y
+     * definición del intervalo de fechas de la consulta. Parámetros: ## | Parámetro | Tipo | Requerido | Descripción | | ----------- |
+     * ---------------- | --------------------- | ------------------------------------- | | id | path | Si | Id de activo | iniDate | query | No |
+     * Fecha de inicio del intervalo | endDate | query | No | Fecha de fin del intervalo &lt;br&gt;
+     * 
+     * @param authorization
+     *            (required)
+     * @param id
+     *            Id del activo para el que se va a consultar consumo (Id de 18 caracteres) (required)
+     * @param iniDate
+     *            Fecha de inicio de búsqueda del periodo de facturación formato AAAA-MM-DD (optional)
+     * @param endDate
+     *            Fecha de fin de búsqueda del periodo de facturación formato AAAA-MM-DD (optional)
      * @return UsageResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @throws ApiException
+     *             If fail to call the API, e.g. server error or cannot deserialize the response body
      */
     public UsageResponse getUsage(String authorization, String id, LocalDate iniDate, LocalDate endDate) throws ApiException {
         ApiResponse<UsageResponse> resp = getUsageWithHttpInfo(authorization, id, iniDate, endDate);
@@ -1623,33 +1943,53 @@ public class ActivoApi {
     }
 
     /**
-     * Consulta consumo
-     *  ## **Funcionalidad**  Consulta información de consumo de un activo &lt;br&gt;  ## **Parámetros**  Información necesaria y definición del intervalo de fechas de la consulta. Parámetros:   ##    |      Parámetro     |         Tipo         |            Requerido              |                  Descripción                   |  | ----------- | ---------------- | --------------------- | ------------------------------------- |  | id                  |  path           | Si  |  Id de activo  | iniDate             |  query          | No  |  Fecha de inicio del intervalo        | endDate             |  query          | No  |  Fecha de fin del intervalo  &lt;br&gt;  
-     * @param authorization  (required)
-     * @param id Id del activo para el que se va a consultar consumo (Id de 18 caracteres) (required)
-     * @param iniDate Fecha de inicio de búsqueda del periodo de facturación formato AAAA-MM-DD (optional)
-     * @param endDate Fecha de fin de búsqueda del periodo de facturación formato AAAA-MM-DD (optional)
+     * Consulta consumo ## **Funcionalidad** Consulta información de consumo de un activo &lt;br&gt; ## **Parámetros** Información necesaria y
+     * definición del intervalo de fechas de la consulta. Parámetros: ## | Parámetro | Tipo | Requerido | Descripción | | ----------- |
+     * ---------------- | --------------------- | ------------------------------------- | | id | path | Si | Id de activo | iniDate | query | No |
+     * Fecha de inicio del intervalo | endDate | query | No | Fecha de fin del intervalo &lt;br&gt;
+     * 
+     * @param authorization
+     *            (required)
+     * @param id
+     *            Id del activo para el que se va a consultar consumo (Id de 18 caracteres) (required)
+     * @param iniDate
+     *            Fecha de inicio de búsqueda del periodo de facturación formato AAAA-MM-DD (optional)
+     * @param endDate
+     *            Fecha de fin de búsqueda del periodo de facturación formato AAAA-MM-DD (optional)
      * @return ApiResponse&lt;UsageResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @throws ApiException
+     *             If fail to call the API, e.g. server error or cannot deserialize the response body
      */
-    public ApiResponse<UsageResponse> getUsageWithHttpInfo(String authorization, String id, LocalDate iniDate, LocalDate endDate) throws ApiException {
+    public ApiResponse<UsageResponse> getUsageWithHttpInfo(String authorization, String id, LocalDate iniDate, LocalDate endDate)
+            throws ApiException {
         com.squareup.okhttp.Call call = getUsageValidateBeforeCall(authorization, id, iniDate, endDate, null, null);
-        Type localVarReturnType = new TypeToken<UsageResponse>(){}.getType();
+        Type localVarReturnType = new TypeToken<UsageResponse>() {
+        }.getType();
         return apiClient.execute(call, localVarReturnType);
     }
 
     /**
-     * Consulta consumo (asynchronously)
-     *  ## **Funcionalidad**  Consulta información de consumo de un activo &lt;br&gt;  ## **Parámetros**  Información necesaria y definición del intervalo de fechas de la consulta. Parámetros:   ##    |      Parámetro     |         Tipo         |            Requerido              |                  Descripción                   |  | ----------- | ---------------- | --------------------- | ------------------------------------- |  | id                  |  path           | Si  |  Id de activo  | iniDate             |  query          | No  |  Fecha de inicio del intervalo        | endDate             |  query          | No  |  Fecha de fin del intervalo  &lt;br&gt;  
-     * @param authorization  (required)
-     * @param id Id del activo para el que se va a consultar consumo (Id de 18 caracteres) (required)
-     * @param iniDate Fecha de inicio de búsqueda del periodo de facturación formato AAAA-MM-DD (optional)
-     * @param endDate Fecha de fin de búsqueda del periodo de facturación formato AAAA-MM-DD (optional)
-     * @param callback The callback to be executed when the API call finishes
+     * Consulta consumo (asynchronously) ## **Funcionalidad** Consulta información de consumo de un activo &lt;br&gt; ## **Parámetros** Información
+     * necesaria y definición del intervalo de fechas de la consulta. Parámetros: ## | Parámetro | Tipo | Requerido | Descripción | | ----------- |
+     * ---------------- | --------------------- | ------------------------------------- | | id | path | Si | Id de activo | iniDate | query | No |
+     * Fecha de inicio del intervalo | endDate | query | No | Fecha de fin del intervalo &lt;br&gt;
+     * 
+     * @param authorization
+     *            (required)
+     * @param id
+     *            Id del activo para el que se va a consultar consumo (Id de 18 caracteres) (required)
+     * @param iniDate
+     *            Fecha de inicio de búsqueda del periodo de facturación formato AAAA-MM-DD (optional)
+     * @param endDate
+     *            Fecha de fin de búsqueda del periodo de facturación formato AAAA-MM-DD (optional)
+     * @param callback
+     *            The callback to be executed when the API call finishes
      * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @throws ApiException
+     *             If fail to process the API call, e.g. serializing the request body object
      */
-    public com.squareup.okhttp.Call getUsageAsync(String authorization, String id, LocalDate iniDate, LocalDate endDate, final ApiCallback<UsageResponse> callback) throws ApiException {
+    public com.squareup.okhttp.Call getUsageAsync(String authorization, String id, LocalDate iniDate, LocalDate endDate,
+            final ApiCallback<UsageResponse> callback) throws ApiException {
 
         ProgressResponseBody.ProgressListener progressListener = null;
         ProgressRequestBody.ProgressRequestListener progressRequestListener = null;
@@ -1671,108 +2011,157 @@ public class ActivoApi {
         }
 
         com.squareup.okhttp.Call call = getUsageValidateBeforeCall(authorization, id, iniDate, endDate, progressListener, progressRequestListener);
-        Type localVarReturnType = new TypeToken<UsageResponse>(){}.getType();
+        Type localVarReturnType = new TypeToken<UsageResponse>() {
+        }.getType();
         apiClient.executeAsync(call, localVarReturnType, callback);
         return call;
     }
+
     /**
      * Build call for patchBarringHistory
-     * @param authorization  (required)
-     * @param id Id del activo para el que se va a actualizar barrings (Id de 18 caracteres) (required)
-     * @param patchBarring # Id de barring, estado valido y descripción:  - &#x60;roaming&#x60;                - **disabled** &#x3D;&gt; Roaming Bloqueo     - **calls-data-enabled** &#x3D;&gt; Roaming llamadas y datos  - &#x60;outboundPremiumCalls&#x60;     - **disabled** &#x3D;&gt; Llamadas salientes Premium bloqueo     - **enabled** &#x3D;&gt; Llamadas salientes Premium habilitado                              - &#x60;outboundCalls&#x60;         - **disabled** &#x3D;&gt; Llamadas salientes bloqueo     - **international-calls-disabled** &#x3D;&gt; Llamadas salientes internacionales bloqueo     - **enabled** &#x3D;&gt; Llamadas salientes todas habilitadas                             - &#x60;inboundCalls&#x60;     - **disabled** &#x3D;&gt; Llamadas entrantes bloqueo     - **enabled** &#x3D;&gt; Llamadas entrantes habilitado      - &#x60;outboundSMSs&#x60;     - **disabled** &#x3D;&gt; SMSs salientes bloqueo     - **enabled** &#x3D;&gt; SMSs salientes habilitado      - &#x60;inboundSMSs&#x60;     - **disabled** &#x3D;&gt; SMSs entrantes bloqueo     - **enabled** &#x3D;&gt; SMSs entrantes habilitado      - &#x60;data&#x60;     - **disabled** &#x3D;&gt; Servicio de datos bloqueo     - **enabled** &#x3D;&gt; Servicio de datos habilitado        - &#x60;premiumSMSs&#x60;     - **disabled** &#x3D;&gt; SMSs Premium bloqueo     - **enabled** &#x3D;&gt; SMSs Premium habilitado                        (required)
-     * @param progressListener Progress listener
-     * @param progressRequestListener Progress request listener
+     * 
+     * @param authorization
+     *            (required)
+     * @param id
+     *            Id del activo para el que se va a actualizar barrings (Id de 18 caracteres) (required)
+     * @param patchBarring
+     *            # Id de barring, estado valido y descripción: - &#x60;roaming&#x60; - **disabled** &#x3D;&gt; Roaming Bloqueo -
+     *            **calls-data-enabled** &#x3D;&gt; Roaming llamadas y datos - &#x60;outboundPremiumCalls&#x60; - **disabled** &#x3D;&gt; Llamadas
+     *            salientes Premium bloqueo - **enabled** &#x3D;&gt; Llamadas salientes Premium habilitado - &#x60;outboundCalls&#x60; - **disabled**
+     *            &#x3D;&gt; Llamadas salientes bloqueo - **international-calls-disabled** &#x3D;&gt; Llamadas salientes internacionales bloqueo -
+     *            **enabled** &#x3D;&gt; Llamadas salientes todas habilitadas - &#x60;inboundCalls&#x60; - **disabled** &#x3D;&gt; Llamadas entrantes
+     *            bloqueo - **enabled** &#x3D;&gt; Llamadas entrantes habilitado - &#x60;outboundSMSs&#x60; - **disabled** &#x3D;&gt; SMSs salientes
+     *            bloqueo - **enabled** &#x3D;&gt; SMSs salientes habilitado - &#x60;inboundSMSs&#x60; - **disabled** &#x3D;&gt; SMSs entrantes
+     *            bloqueo - **enabled** &#x3D;&gt; SMSs entrantes habilitado - &#x60;data&#x60; - **disabled** &#x3D;&gt; Servicio de datos bloqueo -
+     *            **enabled** &#x3D;&gt; Servicio de datos habilitado - &#x60;premiumSMSs&#x60; - **disabled** &#x3D;&gt; SMSs Premium bloqueo -
+     *            **enabled** &#x3D;&gt; SMSs Premium habilitado (required)
+     * @param progressListener
+     *            Progress listener
+     * @param progressRequestListener
+     *            Progress request listener
      * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @throws ApiException
+     *             If fail to serialize the request body object
      */
-    public com.squareup.okhttp.Call patchBarringHistoryCall(String authorization, String id, List<PatchBarring> patchBarring, final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
+    public com.squareup.okhttp.Call patchBarringHistoryCall(String authorization, String id, List<PatchBarring> patchBarring,
+            final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener)
+            throws ApiException {
         Object localVarPostBody = patchBarring;
 
         // create path and map variables
-        String localVarPath = "/v0/assets/{id}/barrings"
-            .replaceAll("\\{" + "id" + "\\}", apiClient.escapeString(id.toString()));
+        String localVarPath = "/v1/assets/{id}/barrings".replace("\\{" + "id" + "\\}", apiClient.escapeString(id));
 
-        List<Pair> localVarQueryParams = new ArrayList<Pair>();
-        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarQueryParams = new ArrayList<>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<>();
 
-        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarHeaderParams = new HashMap<>();
         if (authorization != null)
-        localVarHeaderParams.put("Authorization", apiClient.parameterToString(authorization));
+            localVarHeaderParams.put("Authorization", apiClient.parameterToString(authorization));
 
-        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+        Map<String, Object> localVarFormParams = new HashMap<>();
 
-        final String[] localVarAccepts = {
-            "application/json"
-        };
+        final String[] localVarAccepts = { "application/json" };
         final String localVarAccept = apiClient.selectHeaderAccept(localVarAccepts);
-        if (localVarAccept != null) localVarHeaderParams.put("Accept", localVarAccept);
+        if (localVarAccept != null)
+            localVarHeaderParams.put("Accept", localVarAccept);
 
-        final String[] localVarContentTypes = {
-            "application/json"
-        };
+        final String[] localVarContentTypes = { "application/json" };
         final String localVarContentType = apiClient.selectHeaderContentType(localVarContentTypes);
         localVarHeaderParams.put("Content-Type", localVarContentType);
 
-        if(progressListener != null) {
+        if (progressListener != null) {
             apiClient.getHttpClient().networkInterceptors().add(new com.squareup.okhttp.Interceptor() {
                 @Override
                 public com.squareup.okhttp.Response intercept(com.squareup.okhttp.Interceptor.Chain chain) throws IOException {
                     com.squareup.okhttp.Response originalResponse = chain.proceed(chain.request());
-                    return originalResponse.newBuilder()
-                    .body(new ProgressResponseBody(originalResponse.body(), progressListener))
-                    .build();
+                    return originalResponse.newBuilder().body(new ProgressResponseBody(originalResponse.body(), progressListener)).build();
                 }
             });
         }
 
-        String[] localVarAuthNames = new String[] {  };
-        return apiClient.buildCall(localVarPath, "PATCH", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarAuthNames, progressRequestListener);
+        String[] localVarAuthNames = new String[] {};
+        return apiClient.buildCall(localVarPath, "PATCH", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams,
+                localVarFormParams, localVarAuthNames, progressRequestListener);
     }
 
-    @SuppressWarnings("rawtypes")
-    private com.squareup.okhttp.Call patchBarringHistoryValidateBeforeCall(String authorization, String id, List<PatchBarring> patchBarring, final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
-        
+    private com.squareup.okhttp.Call patchBarringHistoryValidateBeforeCall(String authorization, String id, List<PatchBarring> patchBarring,
+            final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener)
+            throws ApiException {
+
         // verify the required parameter 'authorization' is set
         if (authorization == null) {
             throw new ApiException("Missing the required parameter 'authorization' when calling patchBarringHistory(Async)");
         }
-        
+
         // verify the required parameter 'id' is set
         if (id == null) {
             throw new ApiException("Missing the required parameter 'id' when calling patchBarringHistory(Async)");
         }
-        
+
         // verify the required parameter 'patchBarring' is set
         if (patchBarring == null) {
             throw new ApiException("Missing the required parameter 'patchBarring' when calling patchBarringHistory(Async)");
         }
-        
 
-        com.squareup.okhttp.Call call = patchBarringHistoryCall(authorization, id, patchBarring, progressListener, progressRequestListener);
-        return call;
-
+        return patchBarringHistoryCall(authorization, id, patchBarring, progressListener, progressRequestListener);
     }
 
     /**
-     * Actualiza estado de red
-     *  ## **Funcionalidad**  Actualización de estados de red de un activo. El activo debe pertenecer a un cliente de la cartera de clientes del Cableoperador &lt;br&gt;  ## **Parámetros**  Información necesaria y parametrización de barrings.   ##    |      Parámetro     |         Tipo         |            Requerido              |                  Descripción                   |  | ----------- | ---------------- | --------------------- | ------------------------------------- |  | id                  |  path           | Si  |  Id de activo  | patchBarring        |  body           | Si  |  Listado de barring:        | - roaming           |                 |     |  Itinerancia     | - outboundPremiumCalls  |                 |     |  Llamadas premium   | - outboundCalls     |                 |     |  Llamadas salientes   | - inboundCalls      |                 |     |  Llamadas entrantes   | - outboundSMSs      |                 |     |  SMS salientes   | - inboundSMSs       |                 |     |  SMS entrantes   | - data              |                 |     |  Servicio de datos   | - premiumSMSs       |                 |     |  SMS premium  &lt;br&gt;  
-     * @param authorization  (required)
-     * @param id Id del activo para el que se va a actualizar barrings (Id de 18 caracteres) (required)
-     * @param patchBarring # Id de barring, estado valido y descripción:  - &#x60;roaming&#x60;                - **disabled** &#x3D;&gt; Roaming Bloqueo     - **calls-data-enabled** &#x3D;&gt; Roaming llamadas y datos  - &#x60;outboundPremiumCalls&#x60;     - **disabled** &#x3D;&gt; Llamadas salientes Premium bloqueo     - **enabled** &#x3D;&gt; Llamadas salientes Premium habilitado                              - &#x60;outboundCalls&#x60;         - **disabled** &#x3D;&gt; Llamadas salientes bloqueo     - **international-calls-disabled** &#x3D;&gt; Llamadas salientes internacionales bloqueo     - **enabled** &#x3D;&gt; Llamadas salientes todas habilitadas                             - &#x60;inboundCalls&#x60;     - **disabled** &#x3D;&gt; Llamadas entrantes bloqueo     - **enabled** &#x3D;&gt; Llamadas entrantes habilitado      - &#x60;outboundSMSs&#x60;     - **disabled** &#x3D;&gt; SMSs salientes bloqueo     - **enabled** &#x3D;&gt; SMSs salientes habilitado      - &#x60;inboundSMSs&#x60;     - **disabled** &#x3D;&gt; SMSs entrantes bloqueo     - **enabled** &#x3D;&gt; SMSs entrantes habilitado      - &#x60;data&#x60;     - **disabled** &#x3D;&gt; Servicio de datos bloqueo     - **enabled** &#x3D;&gt; Servicio de datos habilitado        - &#x60;premiumSMSs&#x60;     - **disabled** &#x3D;&gt; SMSs Premium bloqueo     - **enabled** &#x3D;&gt; SMSs Premium habilitado                        (required)
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * Actualiza estado de red ## **Funcionalidad** Actualización de estados de red de un activo. El activo debe pertenecer a un cliente de la cartera
+     * de clientes del Cableoperador &lt;br&gt; ## **Parámetros** Información necesaria y parametrización de barrings. ## | Parámetro | Tipo |
+     * Requerido | Descripción | | ----------- | ---------------- | --------------------- | ------------------------------------- | | id | path | Si |
+     * Id de activo | patchBarring | body | Si | Listado de barring: | - roaming | | | Itinerancia | - outboundPremiumCalls | | | Llamadas premium | -
+     * outboundCalls | | | Llamadas salientes | - inboundCalls | | | Llamadas entrantes | - outboundSMSs | | | SMS salientes | - inboundSMSs | | | SMS
+     * entrantes | - data | | | Servicio de datos | - premiumSMSs | | | SMS premium &lt;br&gt;
+     * 
+     * @param authorization
+     *            (required)
+     * @param id
+     *            Id del activo para el que se va a actualizar barrings (Id de 18 caracteres) (required)
+     * @param patchBarring
+     *            # Id de barring, estado valido y descripción: - &#x60;roaming&#x60; - **disabled** &#x3D;&gt; Roaming Bloqueo -
+     *            **calls-data-enabled** &#x3D;&gt; Roaming llamadas y datos - &#x60;outboundPremiumCalls&#x60; - **disabled** &#x3D;&gt; Llamadas
+     *            salientes Premium bloqueo - **enabled** &#x3D;&gt; Llamadas salientes Premium habilitado - &#x60;outboundCalls&#x60; - **disabled**
+     *            &#x3D;&gt; Llamadas salientes bloqueo - **international-calls-disabled** &#x3D;&gt; Llamadas salientes internacionales bloqueo -
+     *            **enabled** &#x3D;&gt; Llamadas salientes todas habilitadas - &#x60;inboundCalls&#x60; - **disabled** &#x3D;&gt; Llamadas entrantes
+     *            bloqueo - **enabled** &#x3D;&gt; Llamadas entrantes habilitado - &#x60;outboundSMSs&#x60; - **disabled** &#x3D;&gt; SMSs salientes
+     *            bloqueo - **enabled** &#x3D;&gt; SMSs salientes habilitado - &#x60;inboundSMSs&#x60; - **disabled** &#x3D;&gt; SMSs entrantes
+     *            bloqueo - **enabled** &#x3D;&gt; SMSs entrantes habilitado - &#x60;data&#x60; - **disabled** &#x3D;&gt; Servicio de datos bloqueo -
+     *            **enabled** &#x3D;&gt; Servicio de datos habilitado - &#x60;premiumSMSs&#x60; - **disabled** &#x3D;&gt; SMSs Premium bloqueo -
+     *            **enabled** &#x3D;&gt; SMSs Premium habilitado (required)
+     * @throws ApiException
+     *             If fail to call the API, e.g. server error or cannot deserialize the response body
      */
     public void patchBarringHistory(String authorization, String id, List<PatchBarring> patchBarring) throws ApiException {
         patchBarringHistoryWithHttpInfo(authorization, id, patchBarring);
     }
 
     /**
-     * Actualiza estado de red
-     *  ## **Funcionalidad**  Actualización de estados de red de un activo. El activo debe pertenecer a un cliente de la cartera de clientes del Cableoperador &lt;br&gt;  ## **Parámetros**  Información necesaria y parametrización de barrings.   ##    |      Parámetro     |         Tipo         |            Requerido              |                  Descripción                   |  | ----------- | ---------------- | --------------------- | ------------------------------------- |  | id                  |  path           | Si  |  Id de activo  | patchBarring        |  body           | Si  |  Listado de barring:        | - roaming           |                 |     |  Itinerancia     | - outboundPremiumCalls  |                 |     |  Llamadas premium   | - outboundCalls     |                 |     |  Llamadas salientes   | - inboundCalls      |                 |     |  Llamadas entrantes   | - outboundSMSs      |                 |     |  SMS salientes   | - inboundSMSs       |                 |     |  SMS entrantes   | - data              |                 |     |  Servicio de datos   | - premiumSMSs       |                 |     |  SMS premium  &lt;br&gt;  
-     * @param authorization  (required)
-     * @param id Id del activo para el que se va a actualizar barrings (Id de 18 caracteres) (required)
-     * @param patchBarring # Id de barring, estado valido y descripción:  - &#x60;roaming&#x60;                - **disabled** &#x3D;&gt; Roaming Bloqueo     - **calls-data-enabled** &#x3D;&gt; Roaming llamadas y datos  - &#x60;outboundPremiumCalls&#x60;     - **disabled** &#x3D;&gt; Llamadas salientes Premium bloqueo     - **enabled** &#x3D;&gt; Llamadas salientes Premium habilitado                              - &#x60;outboundCalls&#x60;         - **disabled** &#x3D;&gt; Llamadas salientes bloqueo     - **international-calls-disabled** &#x3D;&gt; Llamadas salientes internacionales bloqueo     - **enabled** &#x3D;&gt; Llamadas salientes todas habilitadas                             - &#x60;inboundCalls&#x60;     - **disabled** &#x3D;&gt; Llamadas entrantes bloqueo     - **enabled** &#x3D;&gt; Llamadas entrantes habilitado      - &#x60;outboundSMSs&#x60;     - **disabled** &#x3D;&gt; SMSs salientes bloqueo     - **enabled** &#x3D;&gt; SMSs salientes habilitado      - &#x60;inboundSMSs&#x60;     - **disabled** &#x3D;&gt; SMSs entrantes bloqueo     - **enabled** &#x3D;&gt; SMSs entrantes habilitado      - &#x60;data&#x60;     - **disabled** &#x3D;&gt; Servicio de datos bloqueo     - **enabled** &#x3D;&gt; Servicio de datos habilitado        - &#x60;premiumSMSs&#x60;     - **disabled** &#x3D;&gt; SMSs Premium bloqueo     - **enabled** &#x3D;&gt; SMSs Premium habilitado                        (required)
+     * Actualiza estado de red ## **Funcionalidad** Actualización de estados de red de un activo. El activo debe pertenecer a un cliente de la cartera
+     * de clientes del Cableoperador &lt;br&gt; ## **Parámetros** Información necesaria y parametrización de barrings. ## | Parámetro | Tipo |
+     * Requerido | Descripción | | ----------- | ---------------- | --------------------- | ------------------------------------- | | id | path | Si |
+     * Id de activo | patchBarring | body | Si | Listado de barring: | - roaming | | | Itinerancia | - outboundPremiumCalls | | | Llamadas premium | -
+     * outboundCalls | | | Llamadas salientes | - inboundCalls | | | Llamadas entrantes | - outboundSMSs | | | SMS salientes | - inboundSMSs | | | SMS
+     * entrantes | - data | | | Servicio de datos | - premiumSMSs | | | SMS premium &lt;br&gt;
+     * 
+     * @param authorization
+     *            (required)
+     * @param id
+     *            Id del activo para el que se va a actualizar barrings (Id de 18 caracteres) (required)
+     * @param patchBarring
+     *            # Id de barring, estado valido y descripción: - &#x60;roaming&#x60; - **disabled** &#x3D;&gt; Roaming Bloqueo -
+     *            **calls-data-enabled** &#x3D;&gt; Roaming llamadas y datos - &#x60;outboundPremiumCalls&#x60; - **disabled** &#x3D;&gt; Llamadas
+     *            salientes Premium bloqueo - **enabled** &#x3D;&gt; Llamadas salientes Premium habilitado - &#x60;outboundCalls&#x60; - **disabled**
+     *            &#x3D;&gt; Llamadas salientes bloqueo - **international-calls-disabled** &#x3D;&gt; Llamadas salientes internacionales bloqueo -
+     *            **enabled** &#x3D;&gt; Llamadas salientes todas habilitadas - &#x60;inboundCalls&#x60; - **disabled** &#x3D;&gt; Llamadas entrantes
+     *            bloqueo - **enabled** &#x3D;&gt; Llamadas entrantes habilitado - &#x60;outboundSMSs&#x60; - **disabled** &#x3D;&gt; SMSs salientes
+     *            bloqueo - **enabled** &#x3D;&gt; SMSs salientes habilitado - &#x60;inboundSMSs&#x60; - **disabled** &#x3D;&gt; SMSs entrantes
+     *            bloqueo - **enabled** &#x3D;&gt; SMSs entrantes habilitado - &#x60;data&#x60; - **disabled** &#x3D;&gt; Servicio de datos bloqueo -
+     *            **enabled** &#x3D;&gt; Servicio de datos habilitado - &#x60;premiumSMSs&#x60; - **disabled** &#x3D;&gt; SMSs Premium bloqueo -
+     *            **enabled** &#x3D;&gt; SMSs Premium habilitado (required)
      * @return ApiResponse&lt;Void&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @throws ApiException
+     *             If fail to call the API, e.g. server error or cannot deserialize the response body
      */
     public ApiResponse<Void> patchBarringHistoryWithHttpInfo(String authorization, String id, List<PatchBarring> patchBarring) throws ApiException {
         com.squareup.okhttp.Call call = patchBarringHistoryValidateBeforeCall(authorization, id, patchBarring, null, null);
@@ -1780,16 +2169,36 @@ public class ActivoApi {
     }
 
     /**
-     * Actualiza estado de red (asynchronously)
-     *  ## **Funcionalidad**  Actualización de estados de red de un activo. El activo debe pertenecer a un cliente de la cartera de clientes del Cableoperador &lt;br&gt;  ## **Parámetros**  Información necesaria y parametrización de barrings.   ##    |      Parámetro     |         Tipo         |            Requerido              |                  Descripción                   |  | ----------- | ---------------- | --------------------- | ------------------------------------- |  | id                  |  path           | Si  |  Id de activo  | patchBarring        |  body           | Si  |  Listado de barring:        | - roaming           |                 |     |  Itinerancia     | - outboundPremiumCalls  |                 |     |  Llamadas premium   | - outboundCalls     |                 |     |  Llamadas salientes   | - inboundCalls      |                 |     |  Llamadas entrantes   | - outboundSMSs      |                 |     |  SMS salientes   | - inboundSMSs       |                 |     |  SMS entrantes   | - data              |                 |     |  Servicio de datos   | - premiumSMSs       |                 |     |  SMS premium  &lt;br&gt;  
-     * @param authorization  (required)
-     * @param id Id del activo para el que se va a actualizar barrings (Id de 18 caracteres) (required)
-     * @param patchBarring # Id de barring, estado valido y descripción:  - &#x60;roaming&#x60;                - **disabled** &#x3D;&gt; Roaming Bloqueo     - **calls-data-enabled** &#x3D;&gt; Roaming llamadas y datos  - &#x60;outboundPremiumCalls&#x60;     - **disabled** &#x3D;&gt; Llamadas salientes Premium bloqueo     - **enabled** &#x3D;&gt; Llamadas salientes Premium habilitado                              - &#x60;outboundCalls&#x60;         - **disabled** &#x3D;&gt; Llamadas salientes bloqueo     - **international-calls-disabled** &#x3D;&gt; Llamadas salientes internacionales bloqueo     - **enabled** &#x3D;&gt; Llamadas salientes todas habilitadas                             - &#x60;inboundCalls&#x60;     - **disabled** &#x3D;&gt; Llamadas entrantes bloqueo     - **enabled** &#x3D;&gt; Llamadas entrantes habilitado      - &#x60;outboundSMSs&#x60;     - **disabled** &#x3D;&gt; SMSs salientes bloqueo     - **enabled** &#x3D;&gt; SMSs salientes habilitado      - &#x60;inboundSMSs&#x60;     - **disabled** &#x3D;&gt; SMSs entrantes bloqueo     - **enabled** &#x3D;&gt; SMSs entrantes habilitado      - &#x60;data&#x60;     - **disabled** &#x3D;&gt; Servicio de datos bloqueo     - **enabled** &#x3D;&gt; Servicio de datos habilitado        - &#x60;premiumSMSs&#x60;     - **disabled** &#x3D;&gt; SMSs Premium bloqueo     - **enabled** &#x3D;&gt; SMSs Premium habilitado                        (required)
-     * @param callback The callback to be executed when the API call finishes
+     * Actualiza estado de red (asynchronously) ## **Funcionalidad** Actualización de estados de red de un activo. El activo debe pertenecer a un
+     * cliente de la cartera de clientes del Cableoperador &lt;br&gt; ## **Parámetros** Información necesaria y parametrización de barrings. ## |
+     * Parámetro | Tipo | Requerido | Descripción | | ----------- | ---------------- | --------------------- | ------------------------------------- |
+     * | id | path | Si | Id de activo | patchBarring | body | Si | Listado de barring: | - roaming | | | Itinerancia | - outboundPremiumCalls | | |
+     * Llamadas premium | - outboundCalls | | | Llamadas salientes | - inboundCalls | | | Llamadas entrantes | - outboundSMSs | | | SMS salientes | -
+     * inboundSMSs | | | SMS entrantes | - data | | | Servicio de datos | - premiumSMSs | | | SMS premium &lt;br&gt;
+     * 
+     * @param authorization
+     *            (required)
+     * @param id
+     *            Id del activo para el que se va a actualizar barrings (Id de 18 caracteres) (required)
+     * @param patchBarring
+     *            # Id de barring, estado valido y descripción: - &#x60;roaming&#x60; - **disabled** &#x3D;&gt; Roaming Bloqueo -
+     *            **calls-data-enabled** &#x3D;&gt; Roaming llamadas y datos - &#x60;outboundPremiumCalls&#x60; - **disabled** &#x3D;&gt; Llamadas
+     *            salientes Premium bloqueo - **enabled** &#x3D;&gt; Llamadas salientes Premium habilitado - &#x60;outboundCalls&#x60; - **disabled**
+     *            &#x3D;&gt; Llamadas salientes bloqueo - **international-calls-disabled** &#x3D;&gt; Llamadas salientes internacionales bloqueo -
+     *            **enabled** &#x3D;&gt; Llamadas salientes todas habilitadas - &#x60;inboundCalls&#x60; - **disabled** &#x3D;&gt; Llamadas entrantes
+     *            bloqueo - **enabled** &#x3D;&gt; Llamadas entrantes habilitado - &#x60;outboundSMSs&#x60; - **disabled** &#x3D;&gt; SMSs salientes
+     *            bloqueo - **enabled** &#x3D;&gt; SMSs salientes habilitado - &#x60;inboundSMSs&#x60; - **disabled** &#x3D;&gt; SMSs entrantes
+     *            bloqueo - **enabled** &#x3D;&gt; SMSs entrantes habilitado - &#x60;data&#x60; - **disabled** &#x3D;&gt; Servicio de datos bloqueo -
+     *            **enabled** &#x3D;&gt; Servicio de datos habilitado - &#x60;premiumSMSs&#x60; - **disabled** &#x3D;&gt; SMSs Premium bloqueo -
+     *            **enabled** &#x3D;&gt; SMSs Premium habilitado (required)
+     * @param callback
+     *            The callback to be executed when the API call finishes
      * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @throws ApiException
+     *             If fail to process the API call, e.g. serializing the request body object
      */
-    public com.squareup.okhttp.Call patchBarringHistoryAsync(String authorization, String id, List<PatchBarring> patchBarring, final ApiCallback<Void> callback) throws ApiException {
+    public com.squareup.okhttp.Call patchBarringHistoryAsync(String authorization, String id, List<PatchBarring> patchBarring,
+            final ApiCallback<Void> callback) throws ApiException {
 
         ProgressResponseBody.ProgressListener progressListener = null;
         ProgressRequestBody.ProgressRequestListener progressRequestListener = null;
@@ -1810,108 +2219,146 @@ public class ActivoApi {
             };
         }
 
-        com.squareup.okhttp.Call call = patchBarringHistoryValidateBeforeCall(authorization, id, patchBarring, progressListener, progressRequestListener);
+        com.squareup.okhttp.Call call = patchBarringHistoryValidateBeforeCall(authorization, id, patchBarring, progressListener,
+                progressRequestListener);
         apiClient.executeAsync(call, callback);
         return call;
     }
+
     /**
      * Build call for patchCallFwd
-     * @param authorization  (required)
-     * @param id Id del activo para el que se va a actualizar desvío de llamadas (Id de 18 caracteres) (required)
-     * @param patchCallFwd # Id de desvío, número de teléfono destino del desvío valido (activar servicio) o \&quot;0\&quot; (desactivar servicio), y descripción:  - &#x60;unconditional&#x60;                - **0** &#x3D;&gt; Desvío incondicional desactivado     - **612345678** &#x3D;&gt; Desvío incondicional activado  - &#x60;busy&#x60;            - **0** &#x3D;&gt; Desvío por ocupado desactivado     - **612345678** &#x3D;&gt; Desvío por ocupado activado                              - &#x60;nonReachable&#x60;             - **0** &#x3D;&gt; Desvío por inalcanzable desactivado     - **612345678** &#x3D;&gt; Desvío por inalcanzable activado                             - &#x60;nonReply&#x60;           - **0** &#x3D;&gt; Desvío por no respuesta desactivado     - **612345678** &#x3D;&gt; Desvío por no respuesta activado      - &#x60;voiceMail&#x60;         - **0** &#x3D;&gt; Desvío a buzón de voz desactivado     - **SF-VOICEMAIL** &#x3D;&gt; Desvío a buzón de voz activado       (required)
-     * @param progressListener Progress listener
-     * @param progressRequestListener Progress request listener
+     * 
+     * @param authorization
+     *            (required)
+     * @param id
+     *            Id del activo para el que se va a actualizar desvío de llamadas (Id de 18 caracteres) (required)
+     * @param patchCallFwd
+     *            # Id de desvío, número de teléfono destino del desvío valido (activar servicio) o \&quot;0\&quot; (desactivar servicio), y
+     *            descripción: - &#x60;unconditional&#x60; - **0** &#x3D;&gt; Desvío incondicional desactivado - **612345678** &#x3D;&gt; Desvío
+     *            incondicional activado - &#x60;busy&#x60; - **0** &#x3D;&gt; Desvío por ocupado desactivado - **612345678** &#x3D;&gt; Desvío por
+     *            ocupado activado - &#x60;nonReachable&#x60; - **0** &#x3D;&gt; Desvío por inalcanzable desactivado - **612345678** &#x3D;&gt; Desvío
+     *            por inalcanzable activado - &#x60;nonReply&#x60; - **0** &#x3D;&gt; Desvío por no respuesta desactivado - **612345678** &#x3D;&gt;
+     *            Desvío por no respuesta activado - &#x60;voiceMail&#x60; - **0** &#x3D;&gt; Desvío a buzón de voz desactivado - **SF-VOICEMAIL**
+     *            &#x3D;&gt; Desvío a buzón de voz activado (required)
+     * @param progressListener
+     *            Progress listener
+     * @param progressRequestListener
+     *            Progress request listener
      * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @throws ApiException
+     *             If fail to serialize the request body object
      */
-    public com.squareup.okhttp.Call patchCallFwdCall(String authorization, String id, List<PatchCallFwd> patchCallFwd, final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
+    public com.squareup.okhttp.Call patchCallFwdCall(String authorization, String id, List<PatchCallFwd> patchCallFwd,
+            final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener)
+            throws ApiException {
         Object localVarPostBody = patchCallFwd;
 
         // create path and map variables
-        String localVarPath = "/v0/assets/{id}/call-forwarding"
-            .replaceAll("\\{" + "id" + "\\}", apiClient.escapeString(id.toString()));
+        String localVarPath = "/v1/assets/{id}/call-forwarding".replace("\\{" + "id" + "\\}", apiClient.escapeString(id));
 
-        List<Pair> localVarQueryParams = new ArrayList<Pair>();
-        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarQueryParams = new ArrayList<>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<>();
 
-        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarHeaderParams = new HashMap<>();
         if (authorization != null)
-        localVarHeaderParams.put("Authorization", apiClient.parameterToString(authorization));
+            localVarHeaderParams.put("Authorization", apiClient.parameterToString(authorization));
 
-        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+        Map<String, Object> localVarFormParams = new HashMap<>();
 
-        final String[] localVarAccepts = {
-            "application/json"
-        };
+        final String[] localVarAccepts = { "application/json" };
         final String localVarAccept = apiClient.selectHeaderAccept(localVarAccepts);
-        if (localVarAccept != null) localVarHeaderParams.put("Accept", localVarAccept);
+        if (localVarAccept != null)
+            localVarHeaderParams.put("Accept", localVarAccept);
 
-        final String[] localVarContentTypes = {
-            "application/json"
-        };
+        final String[] localVarContentTypes = { "application/json" };
         final String localVarContentType = apiClient.selectHeaderContentType(localVarContentTypes);
         localVarHeaderParams.put("Content-Type", localVarContentType);
 
-        if(progressListener != null) {
+        if (progressListener != null) {
             apiClient.getHttpClient().networkInterceptors().add(new com.squareup.okhttp.Interceptor() {
                 @Override
                 public com.squareup.okhttp.Response intercept(com.squareup.okhttp.Interceptor.Chain chain) throws IOException {
                     com.squareup.okhttp.Response originalResponse = chain.proceed(chain.request());
-                    return originalResponse.newBuilder()
-                    .body(new ProgressResponseBody(originalResponse.body(), progressListener))
-                    .build();
+                    return originalResponse.newBuilder().body(new ProgressResponseBody(originalResponse.body(), progressListener)).build();
                 }
             });
         }
 
-        String[] localVarAuthNames = new String[] {  };
-        return apiClient.buildCall(localVarPath, "PATCH", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarAuthNames, progressRequestListener);
+        String[] localVarAuthNames = new String[] {};
+        return apiClient.buildCall(localVarPath, "PATCH", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams,
+                localVarFormParams, localVarAuthNames, progressRequestListener);
     }
 
-    @SuppressWarnings("rawtypes")
-    private com.squareup.okhttp.Call patchCallFwdValidateBeforeCall(String authorization, String id, List<PatchCallFwd> patchCallFwd, final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
-        
+    private com.squareup.okhttp.Call patchCallFwdValidateBeforeCall(String authorization, String id, List<PatchCallFwd> patchCallFwd,
+            final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener)
+            throws ApiException {
+
         // verify the required parameter 'authorization' is set
         if (authorization == null) {
             throw new ApiException("Missing the required parameter 'authorization' when calling patchCallFwd(Async)");
         }
-        
+
         // verify the required parameter 'id' is set
         if (id == null) {
             throw new ApiException("Missing the required parameter 'id' when calling patchCallFwd(Async)");
         }
-        
+
         // verify the required parameter 'patchCallFwd' is set
         if (patchCallFwd == null) {
             throw new ApiException("Missing the required parameter 'patchCallFwd' when calling patchCallFwd(Async)");
         }
-        
 
-        com.squareup.okhttp.Call call = patchCallFwdCall(authorization, id, patchCallFwd, progressListener, progressRequestListener);
-        return call;
-
+        return patchCallFwdCall(authorization, id, patchCallFwd, progressListener, progressRequestListener);
     }
 
     /**
-     * Actualiza desvío de llamadas
-     *  ## **Funcionalidad**  Actualización de desvíos de llamadas de un activo. El activo debe pertenecer a un cliente de la cartera de clientes del Cableoperador &lt;br&gt;  ## **Parámetros**  Información necesaria y parametrización de desvíos.   ##    |      Parámetro     |         Tipo         |            Requerido              |                  Descripción                   |  | ----------- | ---------------- | --------------------- | ------------------------------------- |  | id                  |  path           | Si  |  Id de activo  | patchCallFwd        |  body           | Si  |  Listado de desvíos:     | - unconditional     |                 |     |  Incondicional   | - busy              |                 |     |  Ocupado   | - nonReachable      |                 |     |  Sin cobertura   | - nonReply          |                 |     |  Sin respuesta   | - voiceMail         |                 |     |  Buzón de voz  &lt;br&gt;  
-     * @param authorization  (required)
-     * @param id Id del activo para el que se va a actualizar desvío de llamadas (Id de 18 caracteres) (required)
-     * @param patchCallFwd # Id de desvío, número de teléfono destino del desvío valido (activar servicio) o \&quot;0\&quot; (desactivar servicio), y descripción:  - &#x60;unconditional&#x60;                - **0** &#x3D;&gt; Desvío incondicional desactivado     - **612345678** &#x3D;&gt; Desvío incondicional activado  - &#x60;busy&#x60;            - **0** &#x3D;&gt; Desvío por ocupado desactivado     - **612345678** &#x3D;&gt; Desvío por ocupado activado                              - &#x60;nonReachable&#x60;             - **0** &#x3D;&gt; Desvío por inalcanzable desactivado     - **612345678** &#x3D;&gt; Desvío por inalcanzable activado                             - &#x60;nonReply&#x60;           - **0** &#x3D;&gt; Desvío por no respuesta desactivado     - **612345678** &#x3D;&gt; Desvío por no respuesta activado      - &#x60;voiceMail&#x60;         - **0** &#x3D;&gt; Desvío a buzón de voz desactivado     - **SF-VOICEMAIL** &#x3D;&gt; Desvío a buzón de voz activado       (required)
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * Actualiza desvío de llamadas ## **Funcionalidad** Actualización de desvíos de llamadas de un activo. El activo debe pertenecer a un cliente de
+     * la cartera de clientes del Cableoperador &lt;br&gt; ## **Parámetros** Información necesaria y parametrización de desvíos. ## | Parámetro | Tipo
+     * | Requerido | Descripción | | ----------- | ---------------- | --------------------- | ------------------------------------- | | id | path | Si
+     * | Id de activo | patchCallFwd | body | Si | Listado de desvíos: | - unconditional | | | Incondicional | - busy | | | Ocupado | - nonReachable |
+     * | | Sin cobertura | - nonReply | | | Sin respuesta | - voiceMail | | | Buzón de voz &lt;br&gt;
+     * 
+     * @param authorization
+     *            (required)
+     * @param id
+     *            Id del activo para el que se va a actualizar desvío de llamadas (Id de 18 caracteres) (required)
+     * @param patchCallFwd
+     *            # Id de desvío, número de teléfono destino del desvío valido (activar servicio) o \&quot;0\&quot; (desactivar servicio), y
+     *            descripción: - &#x60;unconditional&#x60; - **0** &#x3D;&gt; Desvío incondicional desactivado - **612345678** &#x3D;&gt; Desvío
+     *            incondicional activado - &#x60;busy&#x60; - **0** &#x3D;&gt; Desvío por ocupado desactivado - **612345678** &#x3D;&gt; Desvío por
+     *            ocupado activado - &#x60;nonReachable&#x60; - **0** &#x3D;&gt; Desvío por inalcanzable desactivado - **612345678** &#x3D;&gt; Desvío
+     *            por inalcanzable activado - &#x60;nonReply&#x60; - **0** &#x3D;&gt; Desvío por no respuesta desactivado - **612345678** &#x3D;&gt;
+     *            Desvío por no respuesta activado - &#x60;voiceMail&#x60; - **0** &#x3D;&gt; Desvío a buzón de voz desactivado - **SF-VOICEMAIL**
+     *            &#x3D;&gt; Desvío a buzón de voz activado (required)
+     * @throws ApiException
+     *             If fail to call the API, e.g. server error or cannot deserialize the response body
      */
     public void patchCallFwd(String authorization, String id, List<PatchCallFwd> patchCallFwd) throws ApiException {
         patchCallFwdWithHttpInfo(authorization, id, patchCallFwd);
     }
 
     /**
-     * Actualiza desvío de llamadas
-     *  ## **Funcionalidad**  Actualización de desvíos de llamadas de un activo. El activo debe pertenecer a un cliente de la cartera de clientes del Cableoperador &lt;br&gt;  ## **Parámetros**  Información necesaria y parametrización de desvíos.   ##    |      Parámetro     |         Tipo         |            Requerido              |                  Descripción                   |  | ----------- | ---------------- | --------------------- | ------------------------------------- |  | id                  |  path           | Si  |  Id de activo  | patchCallFwd        |  body           | Si  |  Listado de desvíos:     | - unconditional     |                 |     |  Incondicional   | - busy              |                 |     |  Ocupado   | - nonReachable      |                 |     |  Sin cobertura   | - nonReply          |                 |     |  Sin respuesta   | - voiceMail         |                 |     |  Buzón de voz  &lt;br&gt;  
-     * @param authorization  (required)
-     * @param id Id del activo para el que se va a actualizar desvío de llamadas (Id de 18 caracteres) (required)
-     * @param patchCallFwd # Id de desvío, número de teléfono destino del desvío valido (activar servicio) o \&quot;0\&quot; (desactivar servicio), y descripción:  - &#x60;unconditional&#x60;                - **0** &#x3D;&gt; Desvío incondicional desactivado     - **612345678** &#x3D;&gt; Desvío incondicional activado  - &#x60;busy&#x60;            - **0** &#x3D;&gt; Desvío por ocupado desactivado     - **612345678** &#x3D;&gt; Desvío por ocupado activado                              - &#x60;nonReachable&#x60;             - **0** &#x3D;&gt; Desvío por inalcanzable desactivado     - **612345678** &#x3D;&gt; Desvío por inalcanzable activado                             - &#x60;nonReply&#x60;           - **0** &#x3D;&gt; Desvío por no respuesta desactivado     - **612345678** &#x3D;&gt; Desvío por no respuesta activado      - &#x60;voiceMail&#x60;         - **0** &#x3D;&gt; Desvío a buzón de voz desactivado     - **SF-VOICEMAIL** &#x3D;&gt; Desvío a buzón de voz activado       (required)
+     * Actualiza desvío de llamadas ## **Funcionalidad** Actualización de desvíos de llamadas de un activo. El activo debe pertenecer a un cliente de
+     * la cartera de clientes del Cableoperador &lt;br&gt; ## **Parámetros** Información necesaria y parametrización de desvíos. ## | Parámetro | Tipo
+     * | Requerido | Descripción | | ----------- | ---------------- | --------------------- | ------------------------------------- | | id | path | Si
+     * | Id de activo | patchCallFwd | body | Si | Listado de desvíos: | - unconditional | | | Incondicional | - busy | | | Ocupado | - nonReachable |
+     * | | Sin cobertura | - nonReply | | | Sin respuesta | - voiceMail | | | Buzón de voz &lt;br&gt;
+     * 
+     * @param authorization
+     *            (required)
+     * @param id
+     *            Id del activo para el que se va a actualizar desvío de llamadas (Id de 18 caracteres) (required)
+     * @param patchCallFwd
+     *            # Id de desvío, número de teléfono destino del desvío valido (activar servicio) o \&quot;0\&quot; (desactivar servicio), y
+     *            descripción: - &#x60;unconditional&#x60; - **0** &#x3D;&gt; Desvío incondicional desactivado - **612345678** &#x3D;&gt; Desvío
+     *            incondicional activado - &#x60;busy&#x60; - **0** &#x3D;&gt; Desvío por ocupado desactivado - **612345678** &#x3D;&gt; Desvío por
+     *            ocupado activado - &#x60;nonReachable&#x60; - **0** &#x3D;&gt; Desvío por inalcanzable desactivado - **612345678** &#x3D;&gt; Desvío
+     *            por inalcanzable activado - &#x60;nonReply&#x60; - **0** &#x3D;&gt; Desvío por no respuesta desactivado - **612345678** &#x3D;&gt;
+     *            Desvío por no respuesta activado - &#x60;voiceMail&#x60; - **0** &#x3D;&gt; Desvío a buzón de voz desactivado - **SF-VOICEMAIL**
+     *            &#x3D;&gt; Desvío a buzón de voz activado (required)
      * @return ApiResponse&lt;Void&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @throws ApiException
+     *             If fail to call the API, e.g. server error or cannot deserialize the response body
      */
     public ApiResponse<Void> patchCallFwdWithHttpInfo(String authorization, String id, List<PatchCallFwd> patchCallFwd) throws ApiException {
         com.squareup.okhttp.Call call = patchCallFwdValidateBeforeCall(authorization, id, patchCallFwd, null, null);
@@ -1919,16 +2366,32 @@ public class ActivoApi {
     }
 
     /**
-     * Actualiza desvío de llamadas (asynchronously)
-     *  ## **Funcionalidad**  Actualización de desvíos de llamadas de un activo. El activo debe pertenecer a un cliente de la cartera de clientes del Cableoperador &lt;br&gt;  ## **Parámetros**  Información necesaria y parametrización de desvíos.   ##    |      Parámetro     |         Tipo         |            Requerido              |                  Descripción                   |  | ----------- | ---------------- | --------------------- | ------------------------------------- |  | id                  |  path           | Si  |  Id de activo  | patchCallFwd        |  body           | Si  |  Listado de desvíos:     | - unconditional     |                 |     |  Incondicional   | - busy              |                 |     |  Ocupado   | - nonReachable      |                 |     |  Sin cobertura   | - nonReply          |                 |     |  Sin respuesta   | - voiceMail         |                 |     |  Buzón de voz  &lt;br&gt;  
-     * @param authorization  (required)
-     * @param id Id del activo para el que se va a actualizar desvío de llamadas (Id de 18 caracteres) (required)
-     * @param patchCallFwd # Id de desvío, número de teléfono destino del desvío valido (activar servicio) o \&quot;0\&quot; (desactivar servicio), y descripción:  - &#x60;unconditional&#x60;                - **0** &#x3D;&gt; Desvío incondicional desactivado     - **612345678** &#x3D;&gt; Desvío incondicional activado  - &#x60;busy&#x60;            - **0** &#x3D;&gt; Desvío por ocupado desactivado     - **612345678** &#x3D;&gt; Desvío por ocupado activado                              - &#x60;nonReachable&#x60;             - **0** &#x3D;&gt; Desvío por inalcanzable desactivado     - **612345678** &#x3D;&gt; Desvío por inalcanzable activado                             - &#x60;nonReply&#x60;           - **0** &#x3D;&gt; Desvío por no respuesta desactivado     - **612345678** &#x3D;&gt; Desvío por no respuesta activado      - &#x60;voiceMail&#x60;         - **0** &#x3D;&gt; Desvío a buzón de voz desactivado     - **SF-VOICEMAIL** &#x3D;&gt; Desvío a buzón de voz activado       (required)
-     * @param callback The callback to be executed when the API call finishes
+     * Actualiza desvío de llamadas (asynchronously) ## **Funcionalidad** Actualización de desvíos de llamadas de un activo. El activo debe pertenecer
+     * a un cliente de la cartera de clientes del Cableoperador &lt;br&gt; ## **Parámetros** Información necesaria y parametrización de desvíos. ## |
+     * Parámetro | Tipo | Requerido | Descripción | | ----------- | ---------------- | --------------------- | ------------------------------------- |
+     * | id | path | Si | Id de activo | patchCallFwd | body | Si | Listado de desvíos: | - unconditional | | | Incondicional | - busy | | | Ocupado |
+     * - nonReachable | | | Sin cobertura | - nonReply | | | Sin respuesta | - voiceMail | | | Buzón de voz &lt;br&gt;
+     * 
+     * @param authorization
+     *            (required)
+     * @param id
+     *            Id del activo para el que se va a actualizar desvío de llamadas (Id de 18 caracteres) (required)
+     * @param patchCallFwd
+     *            # Id de desvío, número de teléfono destino del desvío valido (activar servicio) o \&quot;0\&quot; (desactivar servicio), y
+     *            descripción: - &#x60;unconditional&#x60; - **0** &#x3D;&gt; Desvío incondicional desactivado - **612345678** &#x3D;&gt; Desvío
+     *            incondicional activado - &#x60;busy&#x60; - **0** &#x3D;&gt; Desvío por ocupado desactivado - **612345678** &#x3D;&gt; Desvío por
+     *            ocupado activado - &#x60;nonReachable&#x60; - **0** &#x3D;&gt; Desvío por inalcanzable desactivado - **612345678** &#x3D;&gt; Desvío
+     *            por inalcanzable activado - &#x60;nonReply&#x60; - **0** &#x3D;&gt; Desvío por no respuesta desactivado - **612345678** &#x3D;&gt;
+     *            Desvío por no respuesta activado - &#x60;voiceMail&#x60; - **0** &#x3D;&gt; Desvío a buzón de voz desactivado - **SF-VOICEMAIL**
+     *            &#x3D;&gt; Desvío a buzón de voz activado (required)
+     * @param callback
+     *            The callback to be executed when the API call finishes
      * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @throws ApiException
+     *             If fail to process the API call, e.g. serializing the request body object
      */
-    public com.squareup.okhttp.Call patchCallFwdAsync(String authorization, String id, List<PatchCallFwd> patchCallFwd, final ApiCallback<Void> callback) throws ApiException {
+    public com.squareup.okhttp.Call patchCallFwdAsync(String authorization, String id, List<PatchCallFwd> patchCallFwd,
+            final ApiCallback<Void> callback) throws ApiException {
 
         ProgressResponseBody.ProgressListener progressListener = null;
         ProgressRequestBody.ProgressRequestListener progressRequestListener = null;
@@ -1953,106 +2416,123 @@ public class ActivoApi {
         apiClient.executeAsync(call, callback);
         return call;
     }
+
     /**
      * Build call for patchCompProfile
-     * @param authorization  (required)
-     * @param id Id del activo para el que se va a actualizar barrings (Id de 18 caracteres) (required)
-     * @param newConsum Porcentaje de nuevo consumo (required)
-     * @param progressListener Progress listener
-     * @param progressRequestListener Progress request listener
+     * 
+     * @param authorization
+     *            (required)
+     * @param id
+     *            Id del activo para el que se va a actualizar barrings (Id de 18 caracteres) (required)
+     * @param newConsum
+     *            Porcentaje de nuevo consumo (required)
+     * @param progressListener
+     *            Progress listener
+     * @param progressRequestListener
+     *            Progress request listener
      * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @throws ApiException
+     *             If fail to serialize the request body object
      */
-    public com.squareup.okhttp.Call patchCompProfileCall(String authorization, String id, String newConsum, final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
+    public com.squareup.okhttp.Call patchCompProfileCall(String authorization, String id, String newConsum,
+            final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener)
+            throws ApiException {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/v0/assets/{id}/consumption-profile"
-            .replaceAll("\\{" + "id" + "\\}", apiClient.escapeString(id.toString()));
+        String localVarPath = "/v1/assets/{id}/consumption-profile".replace("\\{" + "id" + "\\}", apiClient.escapeString(id));
 
-        List<Pair> localVarQueryParams = new ArrayList<Pair>();
-        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarQueryParams = new ArrayList<>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<>();
         if (newConsum != null)
-        localVarQueryParams.addAll(apiClient.parameterToPair("newConsum", newConsum));
+            localVarQueryParams.addAll(apiClient.parameterToPair("newConsum", newConsum));
 
-        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarHeaderParams = new HashMap<>();
         if (authorization != null)
-        localVarHeaderParams.put("Authorization", apiClient.parameterToString(authorization));
+            localVarHeaderParams.put("Authorization", apiClient.parameterToString(authorization));
 
-        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+        Map<String, Object> localVarFormParams = new HashMap<>();
 
-        final String[] localVarAccepts = {
-            "application/json"
-        };
+        final String[] localVarAccepts = { "application/json" };
         final String localVarAccept = apiClient.selectHeaderAccept(localVarAccepts);
-        if (localVarAccept != null) localVarHeaderParams.put("Accept", localVarAccept);
+        if (localVarAccept != null)
+            localVarHeaderParams.put("Accept", localVarAccept);
 
-        final String[] localVarContentTypes = {
-            "application/json"
-        };
+        final String[] localVarContentTypes = { "application/json" };
         final String localVarContentType = apiClient.selectHeaderContentType(localVarContentTypes);
         localVarHeaderParams.put("Content-Type", localVarContentType);
 
-        if(progressListener != null) {
+        if (progressListener != null) {
             apiClient.getHttpClient().networkInterceptors().add(new com.squareup.okhttp.Interceptor() {
                 @Override
                 public com.squareup.okhttp.Response intercept(com.squareup.okhttp.Interceptor.Chain chain) throws IOException {
                     com.squareup.okhttp.Response originalResponse = chain.proceed(chain.request());
-                    return originalResponse.newBuilder()
-                    .body(new ProgressResponseBody(originalResponse.body(), progressListener))
-                    .build();
+                    return originalResponse.newBuilder().body(new ProgressResponseBody(originalResponse.body(), progressListener)).build();
                 }
             });
         }
 
-        String[] localVarAuthNames = new String[] {  };
-        return apiClient.buildCall(localVarPath, "PATCH", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarAuthNames, progressRequestListener);
+        String[] localVarAuthNames = new String[] {};
+        return apiClient.buildCall(localVarPath, "PATCH", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams,
+                localVarFormParams, localVarAuthNames, progressRequestListener);
     }
 
-    @SuppressWarnings("rawtypes")
-    private com.squareup.okhttp.Call patchCompProfileValidateBeforeCall(String authorization, String id, String newConsum, final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
-        
+    private com.squareup.okhttp.Call patchCompProfileValidateBeforeCall(String authorization, String id, String newConsum,
+            final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener)
+            throws ApiException {
+
         // verify the required parameter 'authorization' is set
         if (authorization == null) {
             throw new ApiException("Missing the required parameter 'authorization' when calling patchCompProfile(Async)");
         }
-        
+
         // verify the required parameter 'id' is set
         if (id == null) {
             throw new ApiException("Missing the required parameter 'id' when calling patchCompProfile(Async)");
         }
-        
+
         // verify the required parameter 'newConsum' is set
         if (newConsum == null) {
             throw new ApiException("Missing the required parameter 'newConsum' when calling patchCompProfile(Async)");
         }
-        
 
-        com.squareup.okhttp.Call call = patchCompProfileCall(authorization, id, newConsum, progressListener, progressRequestListener);
-        return call;
-
+        return patchCompProfileCall(authorization, id, newConsum, progressListener, progressRequestListener);
     }
 
     /**
-     * Actualiza perfil de consumo línea compartida
-     *  ## **Funcionalidad**  Modificación porcentaje de consumo de un activo. El activo debe pertenecer a un cliente de la cartera de clientes del Cableoperador &lt;br&gt;  ## **Parámetros**  Información necesaria. Parámetros:   ##    |      Parámetro     |         Tipo         |            Requerido              |                  Descripción                   |  | ----------- | ---------------- | --------------------- | ------------------------------------- |  | id                  |  path           | Si  |  Id de activo  | newConsum           |  query          | Si  |  Porcentaje de consumo  &lt;br&gt;  
-     * @param authorization  (required)
-     * @param id Id del activo para el que se va a actualizar barrings (Id de 18 caracteres) (required)
-     * @param newConsum Porcentaje de nuevo consumo (required)
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * Actualiza perfil de consumo línea compartida ## **Funcionalidad** Modificación porcentaje de consumo de un activo. El activo debe pertenecer a
+     * un cliente de la cartera de clientes del Cableoperador &lt;br&gt; ## **Parámetros** Información necesaria. Parámetros: ## | Parámetro | Tipo |
+     * Requerido | Descripción | | ----------- | ---------------- | --------------------- | ------------------------------------- | | id | path | Si |
+     * Id de activo | newConsum | query | Si | Porcentaje de consumo &lt;br&gt;
+     * 
+     * @param authorization
+     *            (required)
+     * @param id
+     *            Id del activo para el que se va a actualizar barrings (Id de 18 caracteres) (required)
+     * @param newConsum
+     *            Porcentaje de nuevo consumo (required)
+     * @throws ApiException
+     *             If fail to call the API, e.g. server error or cannot deserialize the response body
      */
     public void patchCompProfile(String authorization, String id, String newConsum) throws ApiException {
         patchCompProfileWithHttpInfo(authorization, id, newConsum);
     }
 
     /**
-     * Actualiza perfil de consumo línea compartida
-     *  ## **Funcionalidad**  Modificación porcentaje de consumo de un activo. El activo debe pertenecer a un cliente de la cartera de clientes del Cableoperador &lt;br&gt;  ## **Parámetros**  Información necesaria. Parámetros:   ##    |      Parámetro     |         Tipo         |            Requerido              |                  Descripción                   |  | ----------- | ---------------- | --------------------- | ------------------------------------- |  | id                  |  path           | Si  |  Id de activo  | newConsum           |  query          | Si  |  Porcentaje de consumo  &lt;br&gt;  
-     * @param authorization  (required)
-     * @param id Id del activo para el que se va a actualizar barrings (Id de 18 caracteres) (required)
-     * @param newConsum Porcentaje de nuevo consumo (required)
+     * Actualiza perfil de consumo línea compartida ## **Funcionalidad** Modificación porcentaje de consumo de un activo. El activo debe pertenecer a
+     * un cliente de la cartera de clientes del Cableoperador &lt;br&gt; ## **Parámetros** Información necesaria. Parámetros: ## | Parámetro | Tipo |
+     * Requerido | Descripción | | ----------- | ---------------- | --------------------- | ------------------------------------- | | id | path | Si |
+     * Id de activo | newConsum | query | Si | Porcentaje de consumo &lt;br&gt;
+     * 
+     * @param authorization
+     *            (required)
+     * @param id
+     *            Id del activo para el que se va a actualizar barrings (Id de 18 caracteres) (required)
+     * @param newConsum
+     *            Porcentaje de nuevo consumo (required)
      * @return ApiResponse&lt;Void&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @throws ApiException
+     *             If fail to call the API, e.g. server error or cannot deserialize the response body
      */
     public ApiResponse<Void> patchCompProfileWithHttpInfo(String authorization, String id, String newConsum) throws ApiException {
         com.squareup.okhttp.Call call = patchCompProfileValidateBeforeCall(authorization, id, newConsum, null, null);
@@ -2060,16 +2540,25 @@ public class ActivoApi {
     }
 
     /**
-     * Actualiza perfil de consumo línea compartida (asynchronously)
-     *  ## **Funcionalidad**  Modificación porcentaje de consumo de un activo. El activo debe pertenecer a un cliente de la cartera de clientes del Cableoperador &lt;br&gt;  ## **Parámetros**  Información necesaria. Parámetros:   ##    |      Parámetro     |         Tipo         |            Requerido              |                  Descripción                   |  | ----------- | ---------------- | --------------------- | ------------------------------------- |  | id                  |  path           | Si  |  Id de activo  | newConsum           |  query          | Si  |  Porcentaje de consumo  &lt;br&gt;  
-     * @param authorization  (required)
-     * @param id Id del activo para el que se va a actualizar barrings (Id de 18 caracteres) (required)
-     * @param newConsum Porcentaje de nuevo consumo (required)
-     * @param callback The callback to be executed when the API call finishes
+     * Actualiza perfil de consumo línea compartida (asynchronously) ## **Funcionalidad** Modificación porcentaje de consumo de un activo. El activo
+     * debe pertenecer a un cliente de la cartera de clientes del Cableoperador &lt;br&gt; ## **Parámetros** Información necesaria. Parámetros: ## |
+     * Parámetro | Tipo | Requerido | Descripción | | ----------- | ---------------- | --------------------- | ------------------------------------- |
+     * | id | path | Si | Id de activo | newConsum | query | Si | Porcentaje de consumo &lt;br&gt;
+     * 
+     * @param authorization
+     *            (required)
+     * @param id
+     *            Id del activo para el que se va a actualizar barrings (Id de 18 caracteres) (required)
+     * @param newConsum
+     *            Porcentaje de nuevo consumo (required)
+     * @param callback
+     *            The callback to be executed when the API call finishes
      * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @throws ApiException
+     *             If fail to process the API call, e.g. serializing the request body object
      */
-    public com.squareup.okhttp.Call patchCompProfileAsync(String authorization, String id, String newConsum, final ApiCallback<Void> callback) throws ApiException {
+    public com.squareup.okhttp.Call patchCompProfileAsync(String authorization, String id, String newConsum, final ApiCallback<Void> callback)
+            throws ApiException {
 
         ProgressResponseBody.ProgressListener progressListener = null;
         ProgressRequestBody.ProgressRequestListener progressRequestListener = null;
@@ -2094,116 +2583,136 @@ public class ActivoApi {
         apiClient.executeAsync(call, callback);
         return call;
     }
+
     /**
      * Build call for switchBonus
-     * @param authorization  (required)
-     * @param id Id del activo para el que se va a realizar la petición (Id de 18 caracteres) (required)
-     * @param targetConsumption Porcentaje de consumo (required)
-     * @param idBond Id de activo del bono compartido (required)
-     * @param progressListener Progress listener
-     * @param progressRequestListener Progress request listener
+     * 
+     * @param authorization
+     *            (required)
+     * @param id
+     *            Id del activo para el que se va a realizar la petición (Id de 18 caracteres) (required)
+     * @param targetConsumption
+     *            Porcentaje de consumo (required)
+     * @param idBond
+     *            Id de activo del bono compartido (required)
+     * @param progressListener
+     *            Progress listener
+     * @param progressRequestListener
+     *            Progress request listener
      * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @throws ApiException
+     *             If fail to serialize the request body object
      */
-    public com.squareup.okhttp.Call switchBonusCall(String authorization, String id, String targetConsumption, String idBond, final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
+    public com.squareup.okhttp.Call switchBonusCall(String authorization, String id, String targetConsumption, String idBond,
+            final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener)
+            throws ApiException {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/v0/assets/{id}/switch-bonus"
-            .replaceAll("\\{" + "id" + "\\}", apiClient.escapeString(id.toString()));
+        String localVarPath = "/v1/assets/{id}/switch-bonus".replace("\\{" + "id" + "\\}", apiClient.escapeString(id));
 
-        List<Pair> localVarQueryParams = new ArrayList<Pair>();
-        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarQueryParams = new ArrayList<>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<>();
         if (targetConsumption != null)
-        localVarQueryParams.addAll(apiClient.parameterToPair("targetConsumption", targetConsumption));
+            localVarQueryParams.addAll(apiClient.parameterToPair("targetConsumption", targetConsumption));
         if (idBond != null)
-        localVarQueryParams.addAll(apiClient.parameterToPair("idBond", idBond));
+            localVarQueryParams.addAll(apiClient.parameterToPair("idBond", idBond));
 
-        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarHeaderParams = new HashMap<>();
         if (authorization != null)
-        localVarHeaderParams.put("Authorization", apiClient.parameterToString(authorization));
+            localVarHeaderParams.put("Authorization", apiClient.parameterToString(authorization));
 
-        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+        Map<String, Object> localVarFormParams = new HashMap<>();
 
-        final String[] localVarAccepts = {
-            "application/json"
-        };
+        final String[] localVarAccepts = { "application/json" };
         final String localVarAccept = apiClient.selectHeaderAccept(localVarAccepts);
-        if (localVarAccept != null) localVarHeaderParams.put("Accept", localVarAccept);
+        if (localVarAccept != null)
+            localVarHeaderParams.put("Accept", localVarAccept);
 
-        final String[] localVarContentTypes = {
-            "application/json"
-        };
+        final String[] localVarContentTypes = { "application/json" };
         final String localVarContentType = apiClient.selectHeaderContentType(localVarContentTypes);
         localVarHeaderParams.put("Content-Type", localVarContentType);
 
-        if(progressListener != null) {
+        if (progressListener != null) {
             apiClient.getHttpClient().networkInterceptors().add(new com.squareup.okhttp.Interceptor() {
                 @Override
                 public com.squareup.okhttp.Response intercept(com.squareup.okhttp.Interceptor.Chain chain) throws IOException {
                     com.squareup.okhttp.Response originalResponse = chain.proceed(chain.request());
-                    return originalResponse.newBuilder()
-                    .body(new ProgressResponseBody(originalResponse.body(), progressListener))
-                    .build();
+                    return originalResponse.newBuilder().body(new ProgressResponseBody(originalResponse.body(), progressListener)).build();
                 }
             });
         }
 
-        String[] localVarAuthNames = new String[] {  };
-        return apiClient.buildCall(localVarPath, "PATCH", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarAuthNames, progressRequestListener);
+        String[] localVarAuthNames = new String[] {};
+        return apiClient.buildCall(localVarPath, "PATCH", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams,
+                localVarFormParams, localVarAuthNames, progressRequestListener);
     }
 
-    @SuppressWarnings("rawtypes")
-    private com.squareup.okhttp.Call switchBonusValidateBeforeCall(String authorization, String id, String targetConsumption, String idBond, final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
-        
+    private com.squareup.okhttp.Call switchBonusValidateBeforeCall(String authorization, String id, String targetConsumption, String idBond,
+            final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener)
+            throws ApiException {
+
         // verify the required parameter 'authorization' is set
         if (authorization == null) {
             throw new ApiException("Missing the required parameter 'authorization' when calling switchBonus(Async)");
         }
-        
+
         // verify the required parameter 'id' is set
         if (id == null) {
             throw new ApiException("Missing the required parameter 'id' when calling switchBonus(Async)");
         }
-        
+
         // verify the required parameter 'targetConsumption' is set
         if (targetConsumption == null) {
             throw new ApiException("Missing the required parameter 'targetConsumption' when calling switchBonus(Async)");
         }
-        
+
         // verify the required parameter 'idBond' is set
         if (idBond == null) {
             throw new ApiException("Missing the required parameter 'idBond' when calling switchBonus(Async)");
         }
-        
 
-        com.squareup.okhttp.Call call = switchBonusCall(authorization, id, targetConsumption, idBond, progressListener, progressRequestListener);
-        return call;
-
+        return switchBonusCall(authorization, id, targetConsumption, idBond, progressListener, progressRequestListener);
     }
 
     /**
-     * Mover línea compartida entre bonos
-     *  ## **Funcionalidad**  Solicitud de cambio de línea entre bonos &lt;br&gt;  ## **Parámetros**  Información necesaria de la operación. Parámetros:   ##    |      Parámetro     |         Tipo         |            Requerido              |                  Descripción                   |  | ----------- | ---------------- | --------------------- | ------------------------------------- |  | id                  |  path           | Si  |  Id de activo  | targetConsumption   |  query          | Si  |  Porcentaje de consumo    | idBond              |  query          | Si  |  Id del bono    &lt;br&gt;  
-     * @param authorization  (required)
-     * @param id Id del activo para el que se va a realizar la petición (Id de 18 caracteres) (required)
-     * @param targetConsumption Porcentaje de consumo (required)
-     * @param idBond Id de activo del bono compartido (required)
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * Mover línea compartida entre bonos ## **Funcionalidad** Solicitud de cambio de línea entre bonos &lt;br&gt; ## **Parámetros** Información
+     * necesaria de la operación. Parámetros: ## | Parámetro | Tipo | Requerido | Descripción | | ----------- | ---------------- |
+     * --------------------- | ------------------------------------- | | id | path | Si | Id de activo | targetConsumption | query | Si | Porcentaje
+     * de consumo | idBond | query | Si | Id del bono &lt;br&gt;
+     * 
+     * @param authorization
+     *            (required)
+     * @param id
+     *            Id del activo para el que se va a realizar la petición (Id de 18 caracteres) (required)
+     * @param targetConsumption
+     *            Porcentaje de consumo (required)
+     * @param idBond
+     *            Id de activo del bono compartido (required)
+     * @throws ApiException
+     *             If fail to call the API, e.g. server error or cannot deserialize the response body
      */
     public void switchBonus(String authorization, String id, String targetConsumption, String idBond) throws ApiException {
         switchBonusWithHttpInfo(authorization, id, targetConsumption, idBond);
     }
 
     /**
-     * Mover línea compartida entre bonos
-     *  ## **Funcionalidad**  Solicitud de cambio de línea entre bonos &lt;br&gt;  ## **Parámetros**  Información necesaria de la operación. Parámetros:   ##    |      Parámetro     |         Tipo         |            Requerido              |                  Descripción                   |  | ----------- | ---------------- | --------------------- | ------------------------------------- |  | id                  |  path           | Si  |  Id de activo  | targetConsumption   |  query          | Si  |  Porcentaje de consumo    | idBond              |  query          | Si  |  Id del bono    &lt;br&gt;  
-     * @param authorization  (required)
-     * @param id Id del activo para el que se va a realizar la petición (Id de 18 caracteres) (required)
-     * @param targetConsumption Porcentaje de consumo (required)
-     * @param idBond Id de activo del bono compartido (required)
+     * Mover línea compartida entre bonos ## **Funcionalidad** Solicitud de cambio de línea entre bonos &lt;br&gt; ## **Parámetros** Información
+     * necesaria de la operación. Parámetros: ## | Parámetro | Tipo | Requerido | Descripción | | ----------- | ---------------- |
+     * --------------------- | ------------------------------------- | | id | path | Si | Id de activo | targetConsumption | query | Si | Porcentaje
+     * de consumo | idBond | query | Si | Id del bono &lt;br&gt;
+     * 
+     * @param authorization
+     *            (required)
+     * @param id
+     *            Id del activo para el que se va a realizar la petición (Id de 18 caracteres) (required)
+     * @param targetConsumption
+     *            Porcentaje de consumo (required)
+     * @param idBond
+     *            Id de activo del bono compartido (required)
      * @return ApiResponse&lt;Void&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @throws ApiException
+     *             If fail to call the API, e.g. server error or cannot deserialize the response body
      */
     public ApiResponse<Void> switchBonusWithHttpInfo(String authorization, String id, String targetConsumption, String idBond) throws ApiException {
         com.squareup.okhttp.Call call = switchBonusValidateBeforeCall(authorization, id, targetConsumption, idBond, null, null);
@@ -2211,17 +2720,27 @@ public class ActivoApi {
     }
 
     /**
-     * Mover línea compartida entre bonos (asynchronously)
-     *  ## **Funcionalidad**  Solicitud de cambio de línea entre bonos &lt;br&gt;  ## **Parámetros**  Información necesaria de la operación. Parámetros:   ##    |      Parámetro     |         Tipo         |            Requerido              |                  Descripción                   |  | ----------- | ---------------- | --------------------- | ------------------------------------- |  | id                  |  path           | Si  |  Id de activo  | targetConsumption   |  query          | Si  |  Porcentaje de consumo    | idBond              |  query          | Si  |  Id del bono    &lt;br&gt;  
-     * @param authorization  (required)
-     * @param id Id del activo para el que se va a realizar la petición (Id de 18 caracteres) (required)
-     * @param targetConsumption Porcentaje de consumo (required)
-     * @param idBond Id de activo del bono compartido (required)
-     * @param callback The callback to be executed when the API call finishes
+     * Mover línea compartida entre bonos (asynchronously) ## **Funcionalidad** Solicitud de cambio de línea entre bonos &lt;br&gt; ## **Parámetros**
+     * Información necesaria de la operación. Parámetros: ## | Parámetro | Tipo | Requerido | Descripción | | ----------- | ---------------- |
+     * --------------------- | ------------------------------------- | | id | path | Si | Id de activo | targetConsumption | query | Si | Porcentaje
+     * de consumo | idBond | query | Si | Id del bono &lt;br&gt;
+     * 
+     * @param authorization
+     *            (required)
+     * @param id
+     *            Id del activo para el que se va a realizar la petición (Id de 18 caracteres) (required)
+     * @param targetConsumption
+     *            Porcentaje de consumo (required)
+     * @param idBond
+     *            Id de activo del bono compartido (required)
+     * @param callback
+     *            The callback to be executed when the API call finishes
      * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @throws ApiException
+     *             If fail to process the API call, e.g. serializing the request body object
      */
-    public com.squareup.okhttp.Call switchBonusAsync(String authorization, String id, String targetConsumption, String idBond, final ApiCallback<Void> callback) throws ApiException {
+    public com.squareup.okhttp.Call switchBonusAsync(String authorization, String id, String targetConsumption, String idBond,
+            final ApiCallback<Void> callback) throws ApiException {
 
         ProgressResponseBody.ProgressListener progressListener = null;
         ProgressRequestBody.ProgressRequestListener progressRequestListener = null;
@@ -2242,7 +2761,8 @@ public class ActivoApi {
             };
         }
 
-        com.squareup.okhttp.Call call = switchBonusValidateBeforeCall(authorization, id, targetConsumption, idBond, progressListener, progressRequestListener);
+        com.squareup.okhttp.Call call = switchBonusValidateBeforeCall(authorization, id, targetConsumption, idBond, progressListener,
+                progressRequestListener);
         apiClient.executeAsync(call, callback);
         return call;
     }

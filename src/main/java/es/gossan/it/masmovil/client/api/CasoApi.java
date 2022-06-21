@@ -10,7 +10,6 @@
  * Do not edit the class manually.
  */
 
-
 package es.gossan.it.masmovil.client.api;
 
 import java.io.IOException;
@@ -58,91 +57,109 @@ public class CasoApi {
 
     /**
      * Build call for addCase
-     * @param authorization  (required)
-     * @param caseType Tipología del caso:   - **reclamation**  - Reclamaciones e Incidencias   - **newUser**  - Nuevo usuario   - **techIncidence** - Incidencia técnica telefonía móvil  (required)
-     * @param bodyCase Información necesaria para creación de casos (required)
-     * @param progressListener Progress listener
-     * @param progressRequestListener Progress request listener
+     * 
+     * @param authorization
+     *            (required)
+     * @param caseType
+     *            Tipología del caso: - **reclamation** - Reclamaciones e Incidencias - **newUser** - Nuevo usuario - **techIncidence** - Incidencia
+     *            técnica telefonía móvil (required)
+     * @param bodyCase
+     *            Información necesaria para creación de casos (required)
+     * @param progressListener
+     *            Progress listener
+     * @param progressRequestListener
+     *            Progress request listener
      * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @throws ApiException
+     *             If fail to serialize the request body object
      */
-    public com.squareup.okhttp.Call addCaseCall(String authorization, String caseType, CasesRequest bodyCase, final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
+    public com.squareup.okhttp.Call addCaseCall(String authorization, String caseType, CasesRequest bodyCase,
+            final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener)
+            throws ApiException {
         Object localVarPostBody = bodyCase;
 
         // create path and map variables
-        String localVarPath = "/v0/cases";
+        String localVarPath = "/v1/cases";
 
-        List<Pair> localVarQueryParams = new ArrayList<Pair>();
-        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarQueryParams = new ArrayList<>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<>();
         if (caseType != null)
-        localVarQueryParams.addAll(apiClient.parameterToPair("caseType", caseType));
+            localVarQueryParams.addAll(apiClient.parameterToPair("caseType", caseType));
 
-        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarHeaderParams = new HashMap<>();
         if (authorization != null)
-        localVarHeaderParams.put("Authorization", apiClient.parameterToString(authorization));
+            localVarHeaderParams.put("Authorization", apiClient.parameterToString(authorization));
 
-        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+        Map<String, Object> localVarFormParams = new HashMap<>();
 
-        final String[] localVarAccepts = {
-            "application/json"
-        };
+        final String[] localVarAccepts = { "application/json" };
         final String localVarAccept = apiClient.selectHeaderAccept(localVarAccepts);
-        if (localVarAccept != null) localVarHeaderParams.put("Accept", localVarAccept);
+        if (localVarAccept != null)
+            localVarHeaderParams.put("Accept", localVarAccept);
 
-        final String[] localVarContentTypes = {
-            "application/json"
-        };
+        final String[] localVarContentTypes = { "application/json" };
         final String localVarContentType = apiClient.selectHeaderContentType(localVarContentTypes);
         localVarHeaderParams.put("Content-Type", localVarContentType);
 
-        if(progressListener != null) {
+        if (progressListener != null) {
             apiClient.getHttpClient().networkInterceptors().add(new com.squareup.okhttp.Interceptor() {
                 @Override
                 public com.squareup.okhttp.Response intercept(com.squareup.okhttp.Interceptor.Chain chain) throws IOException {
                     com.squareup.okhttp.Response originalResponse = chain.proceed(chain.request());
-                    return originalResponse.newBuilder()
-                    .body(new ProgressResponseBody(originalResponse.body(), progressListener))
-                    .build();
+                    return originalResponse.newBuilder().body(new ProgressResponseBody(originalResponse.body(), progressListener)).build();
                 }
             });
         }
 
-        String[] localVarAuthNames = new String[] {  };
-        return apiClient.buildCall(localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarAuthNames, progressRequestListener);
+        String[] localVarAuthNames = new String[] {};
+        return apiClient.buildCall(localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams,
+                localVarFormParams, localVarAuthNames, progressRequestListener);
     }
 
-    @SuppressWarnings("rawtypes")
-    private com.squareup.okhttp.Call addCaseValidateBeforeCall(String authorization, String caseType, CasesRequest bodyCase, final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
-        
+    private com.squareup.okhttp.Call addCaseValidateBeforeCall(String authorization, String caseType, CasesRequest bodyCase,
+            final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener)
+            throws ApiException {
+
         // verify the required parameter 'authorization' is set
         if (authorization == null) {
             throw new ApiException("Missing the required parameter 'authorization' when calling addCase(Async)");
         }
-        
+
         // verify the required parameter 'caseType' is set
         if (caseType == null) {
             throw new ApiException("Missing the required parameter 'caseType' when calling addCase(Async)");
         }
-        
+
         // verify the required parameter 'bodyCase' is set
         if (bodyCase == null) {
             throw new ApiException("Missing the required parameter 'bodyCase' when calling addCase(Async)");
         }
-        
 
-        com.squareup.okhttp.Call call = addCaseCall(authorization, caseType, bodyCase, progressListener, progressRequestListener);
-        return call;
-
+        return addCaseCall(authorization, caseType, bodyCase, progressListener, progressRequestListener);
     }
 
     /**
-     * Alta de caso
-     * # Creación de casos, tipología e información necesaria para cada uno de ellos:      - &#x60;Reclamaciones e Incidencias&#x60;           - **name** &#x3D;&gt; Nombre del cliente       - **surname** &#x3D;&gt; Apellidos del cliente       - **phone** &#x3D;&gt; Línea afectada       - **idCaseCatalog** &#x3D;&gt; Id de categoría de caso postventa, obtenido en la operación getCCases.                      - **accountId** &#x3D;&gt; Id de cliente       - **assetId** &#x3D;&gt; Id de activo       - **billingCode** &#x3D;&gt; Código de facturación, obtenido en la operación loginAPI       - **affectedLines** &#x3D;&gt; Intervalo de líneas afectadas       - **comment** &#x3D;&gt; Comentario       - **attachment** &#x3D;&gt; Fichero adjunto en formato base64              **requeridos:** _idCaseCatalog, affectedLines, comment_    - &#x60;Nuevo usuario&#x60;           - **name** &#x3D;&gt; Nombre del nuevo usuario       - **surname** &#x3D;&gt; Apellidos del nuevo usuario       - **email** &#x3D;&gt; Email        - **phone** &#x3D;&gt; Teléfono       - **documentType** &#x3D;&gt; Tipo de documento       - **documentNumber** &#x3D;&gt; Número de documento              **requeridos:** name, surname, email, phone, documentType, documentNumber_                                  - &#x60;Incidencia técnica telefonía móvil&#x60;         - **billingCode** &#x3D;&gt; Código de facturación, obtenido en la operación loginAPI       - **comment** &#x3D;&gt; Comentario           - **orderItemId** &#x3D;&gt; Id de orden              **requeridos:** _comment, orderItemId_    
-     * @param authorization  (required)
-     * @param caseType Tipología del caso:   - **reclamation**  - Reclamaciones e Incidencias   - **newUser**  - Nuevo usuario   - **techIncidence** - Incidencia técnica telefonía móvil  (required)
-     * @param bodyCase Información necesaria para creación de casos (required)
+     * Alta de caso # Creación de casos, tipología e información necesaria para cada uno de ellos: - &#x60;Reclamaciones e Incidencias&#x60; -
+     * **name** &#x3D;&gt; Nombre del cliente - **surname** &#x3D;&gt; Apellidos del cliente - **phone** &#x3D;&gt; Línea afectada - **idCaseCatalog**
+     * &#x3D;&gt; Id de categoría de caso postventa, obtenido en la operación getCCases. - **accountId** &#x3D;&gt; Id de cliente - **assetId**
+     * &#x3D;&gt; Id de activo - **billingCode** &#x3D;&gt; Código de facturación, obtenido en la operación loginAPI - **affectedLines** &#x3D;&gt;
+     * Intervalo de líneas afectadas - **comment** &#x3D;&gt; Comentario - **attachment** &#x3D;&gt; Fichero adjunto en formato base64 **requeridos:**
+     * _idCaseCatalog, affectedLines, comment_ - &#x60;Nuevo usuario&#x60; - **name** &#x3D;&gt; Nombre del nuevo usuario - **surname** &#x3D;&gt;
+     * Apellidos del nuevo usuario - **email** &#x3D;&gt; Email - **phone** &#x3D;&gt; Teléfono - **documentType** &#x3D;&gt; Tipo de documento -
+     * **documentNumber** &#x3D;&gt; Número de documento **requeridos:** name, surname, email, phone, documentType, documentNumber_ - &#x60;Incidencia
+     * técnica telefonía móvil&#x60; - **billingCode** &#x3D;&gt; Código de facturación, obtenido en la operación loginAPI - **comment** &#x3D;&gt;
+     * Comentario - **orderItemId** &#x3D;&gt; Id de orden **requeridos:** _comment, orderItemId_
+     * 
+     * @param authorization
+     *            (required)
+     * @param caseType
+     *            Tipología del caso: - **reclamation** - Reclamaciones e Incidencias - **newUser** - Nuevo usuario - **techIncidence** - Incidencia
+     *            técnica telefonía móvil (required)
+     * @param bodyCase
+     *            Información necesaria para creación de casos (required)
      * @return String
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @throws ApiException
+     *             If fail to call the API, e.g. server error or cannot deserialize the response body
      */
     public String addCase(String authorization, String caseType, CasesRequest bodyCase) throws ApiException {
         ApiResponse<String> resp = addCaseWithHttpInfo(authorization, caseType, bodyCase);
@@ -150,31 +167,62 @@ public class CasoApi {
     }
 
     /**
-     * Alta de caso
-     * # Creación de casos, tipología e información necesaria para cada uno de ellos:      - &#x60;Reclamaciones e Incidencias&#x60;           - **name** &#x3D;&gt; Nombre del cliente       - **surname** &#x3D;&gt; Apellidos del cliente       - **phone** &#x3D;&gt; Línea afectada       - **idCaseCatalog** &#x3D;&gt; Id de categoría de caso postventa, obtenido en la operación getCCases.                      - **accountId** &#x3D;&gt; Id de cliente       - **assetId** &#x3D;&gt; Id de activo       - **billingCode** &#x3D;&gt; Código de facturación, obtenido en la operación loginAPI       - **affectedLines** &#x3D;&gt; Intervalo de líneas afectadas       - **comment** &#x3D;&gt; Comentario       - **attachment** &#x3D;&gt; Fichero adjunto en formato base64              **requeridos:** _idCaseCatalog, affectedLines, comment_    - &#x60;Nuevo usuario&#x60;           - **name** &#x3D;&gt; Nombre del nuevo usuario       - **surname** &#x3D;&gt; Apellidos del nuevo usuario       - **email** &#x3D;&gt; Email        - **phone** &#x3D;&gt; Teléfono       - **documentType** &#x3D;&gt; Tipo de documento       - **documentNumber** &#x3D;&gt; Número de documento              **requeridos:** name, surname, email, phone, documentType, documentNumber_                                  - &#x60;Incidencia técnica telefonía móvil&#x60;         - **billingCode** &#x3D;&gt; Código de facturación, obtenido en la operación loginAPI       - **comment** &#x3D;&gt; Comentario           - **orderItemId** &#x3D;&gt; Id de orden              **requeridos:** _comment, orderItemId_    
-     * @param authorization  (required)
-     * @param caseType Tipología del caso:   - **reclamation**  - Reclamaciones e Incidencias   - **newUser**  - Nuevo usuario   - **techIncidence** - Incidencia técnica telefonía móvil  (required)
-     * @param bodyCase Información necesaria para creación de casos (required)
+     * Alta de caso # Creación de casos, tipología e información necesaria para cada uno de ellos: - &#x60;Reclamaciones e Incidencias&#x60; -
+     * **name** &#x3D;&gt; Nombre del cliente - **surname** &#x3D;&gt; Apellidos del cliente - **phone** &#x3D;&gt; Línea afectada - **idCaseCatalog**
+     * &#x3D;&gt; Id de categoría de caso postventa, obtenido en la operación getCCases. - **accountId** &#x3D;&gt; Id de cliente - **assetId**
+     * &#x3D;&gt; Id de activo - **billingCode** &#x3D;&gt; Código de facturación, obtenido en la operación loginAPI - **affectedLines** &#x3D;&gt;
+     * Intervalo de líneas afectadas - **comment** &#x3D;&gt; Comentario - **attachment** &#x3D;&gt; Fichero adjunto en formato base64 **requeridos:**
+     * _idCaseCatalog, affectedLines, comment_ - &#x60;Nuevo usuario&#x60; - **name** &#x3D;&gt; Nombre del nuevo usuario - **surname** &#x3D;&gt;
+     * Apellidos del nuevo usuario - **email** &#x3D;&gt; Email - **phone** &#x3D;&gt; Teléfono - **documentType** &#x3D;&gt; Tipo de documento -
+     * **documentNumber** &#x3D;&gt; Número de documento **requeridos:** name, surname, email, phone, documentType, documentNumber_ - &#x60;Incidencia
+     * técnica telefonía móvil&#x60; - **billingCode** &#x3D;&gt; Código de facturación, obtenido en la operación loginAPI - **comment** &#x3D;&gt;
+     * Comentario - **orderItemId** &#x3D;&gt; Id de orden **requeridos:** _comment, orderItemId_
+     * 
+     * @param authorization
+     *            (required)
+     * @param caseType
+     *            Tipología del caso: - **reclamation** - Reclamaciones e Incidencias - **newUser** - Nuevo usuario - **techIncidence** - Incidencia
+     *            técnica telefonía móvil (required)
+     * @param bodyCase
+     *            Información necesaria para creación de casos (required)
      * @return ApiResponse&lt;String&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @throws ApiException
+     *             If fail to call the API, e.g. server error or cannot deserialize the response body
      */
     public ApiResponse<String> addCaseWithHttpInfo(String authorization, String caseType, CasesRequest bodyCase) throws ApiException {
         com.squareup.okhttp.Call call = addCaseValidateBeforeCall(authorization, caseType, bodyCase, null, null);
-        Type localVarReturnType = new TypeToken<String>(){}.getType();
+        Type localVarReturnType = new TypeToken<String>() {
+        }.getType();
         return apiClient.execute(call, localVarReturnType);
     }
 
     /**
-     * Alta de caso (asynchronously)
-     * # Creación de casos, tipología e información necesaria para cada uno de ellos:      - &#x60;Reclamaciones e Incidencias&#x60;           - **name** &#x3D;&gt; Nombre del cliente       - **surname** &#x3D;&gt; Apellidos del cliente       - **phone** &#x3D;&gt; Línea afectada       - **idCaseCatalog** &#x3D;&gt; Id de categoría de caso postventa, obtenido en la operación getCCases.                      - **accountId** &#x3D;&gt; Id de cliente       - **assetId** &#x3D;&gt; Id de activo       - **billingCode** &#x3D;&gt; Código de facturación, obtenido en la operación loginAPI       - **affectedLines** &#x3D;&gt; Intervalo de líneas afectadas       - **comment** &#x3D;&gt; Comentario       - **attachment** &#x3D;&gt; Fichero adjunto en formato base64              **requeridos:** _idCaseCatalog, affectedLines, comment_    - &#x60;Nuevo usuario&#x60;           - **name** &#x3D;&gt; Nombre del nuevo usuario       - **surname** &#x3D;&gt; Apellidos del nuevo usuario       - **email** &#x3D;&gt; Email        - **phone** &#x3D;&gt; Teléfono       - **documentType** &#x3D;&gt; Tipo de documento       - **documentNumber** &#x3D;&gt; Número de documento              **requeridos:** name, surname, email, phone, documentType, documentNumber_                                  - &#x60;Incidencia técnica telefonía móvil&#x60;         - **billingCode** &#x3D;&gt; Código de facturación, obtenido en la operación loginAPI       - **comment** &#x3D;&gt; Comentario           - **orderItemId** &#x3D;&gt; Id de orden              **requeridos:** _comment, orderItemId_    
-     * @param authorization  (required)
-     * @param caseType Tipología del caso:   - **reclamation**  - Reclamaciones e Incidencias   - **newUser**  - Nuevo usuario   - **techIncidence** - Incidencia técnica telefonía móvil  (required)
-     * @param bodyCase Información necesaria para creación de casos (required)
-     * @param callback The callback to be executed when the API call finishes
+     * Alta de caso (asynchronously) # Creación de casos, tipología e información necesaria para cada uno de ellos: - &#x60;Reclamaciones e
+     * Incidencias&#x60; - **name** &#x3D;&gt; Nombre del cliente - **surname** &#x3D;&gt; Apellidos del cliente - **phone** &#x3D;&gt; Línea afectada
+     * - **idCaseCatalog** &#x3D;&gt; Id de categoría de caso postventa, obtenido en la operación getCCases. - **accountId** &#x3D;&gt; Id de cliente
+     * - **assetId** &#x3D;&gt; Id de activo - **billingCode** &#x3D;&gt; Código de facturación, obtenido en la operación loginAPI - **affectedLines**
+     * &#x3D;&gt; Intervalo de líneas afectadas - **comment** &#x3D;&gt; Comentario - **attachment** &#x3D;&gt; Fichero adjunto en formato base64
+     * **requeridos:** _idCaseCatalog, affectedLines, comment_ - &#x60;Nuevo usuario&#x60; - **name** &#x3D;&gt; Nombre del nuevo usuario -
+     * **surname** &#x3D;&gt; Apellidos del nuevo usuario - **email** &#x3D;&gt; Email - **phone** &#x3D;&gt; Teléfono - **documentType** &#x3D;&gt;
+     * Tipo de documento - **documentNumber** &#x3D;&gt; Número de documento **requeridos:** name, surname, email, phone, documentType,
+     * documentNumber_ - &#x60;Incidencia técnica telefonía móvil&#x60; - **billingCode** &#x3D;&gt; Código de facturación, obtenido en la operación
+     * loginAPI - **comment** &#x3D;&gt; Comentario - **orderItemId** &#x3D;&gt; Id de orden **requeridos:** _comment, orderItemId_
+     * 
+     * @param authorization
+     *            (required)
+     * @param caseType
+     *            Tipología del caso: - **reclamation** - Reclamaciones e Incidencias - **newUser** - Nuevo usuario - **techIncidence** - Incidencia
+     *            técnica telefonía móvil (required)
+     * @param bodyCase
+     *            Información necesaria para creación de casos (required)
+     * @param callback
+     *            The callback to be executed when the API call finishes
      * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @throws ApiException
+     *             If fail to process the API call, e.g. serializing the request body object
      */
-    public com.squareup.okhttp.Call addCaseAsync(String authorization, String caseType, CasesRequest bodyCase, final ApiCallback<String> callback) throws ApiException {
+    public com.squareup.okhttp.Call addCaseAsync(String authorization, String caseType, CasesRequest bodyCase, final ApiCallback<String> callback)
+            throws ApiException {
 
         ProgressResponseBody.ProgressListener progressListener = null;
         ProgressRequestBody.ProgressRequestListener progressRequestListener = null;
@@ -196,89 +244,95 @@ public class CasoApi {
         }
 
         com.squareup.okhttp.Call call = addCaseValidateBeforeCall(authorization, caseType, bodyCase, progressListener, progressRequestListener);
-        Type localVarReturnType = new TypeToken<String>(){}.getType();
+        Type localVarReturnType = new TypeToken<String>() {
+        }.getType();
         apiClient.executeAsync(call, localVarReturnType, callback);
         return call;
     }
+
     /**
      * Build call for getCaseById
-     * @param authorization  (required)
-     * @param id Id del caso (Id de 18 caracteres) (required)
-     * @param progressListener Progress listener
-     * @param progressRequestListener Progress request listener
+     * 
+     * @param authorization
+     *            (required)
+     * @param id
+     *            Id del caso (Id de 18 caracteres) (required)
+     * @param progressListener
+     *            Progress listener
+     * @param progressRequestListener
+     *            Progress request listener
      * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @throws ApiException
+     *             If fail to serialize the request body object
      */
-    public com.squareup.okhttp.Call getCaseByIdCall(String authorization, String id, final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
+    public com.squareup.okhttp.Call getCaseByIdCall(String authorization, String id, final ProgressResponseBody.ProgressListener progressListener,
+            final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/v0/cases/{id}"
-            .replaceAll("\\{" + "id" + "\\}", apiClient.escapeString(id.toString()));
+        String localVarPath = "/v1/cases/{id}".replace("\\{" + "id" + "\\}", apiClient.escapeString(id));
 
-        List<Pair> localVarQueryParams = new ArrayList<Pair>();
-        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarQueryParams = new ArrayList<>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<>();
 
-        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarHeaderParams = new HashMap<>();
         if (authorization != null)
-        localVarHeaderParams.put("Authorization", apiClient.parameterToString(authorization));
+            localVarHeaderParams.put("Authorization", apiClient.parameterToString(authorization));
 
-        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+        Map<String, Object> localVarFormParams = new HashMap<>();
 
-        final String[] localVarAccepts = {
-            "application/json"
-        };
+        final String[] localVarAccepts = { "application/json" };
         final String localVarAccept = apiClient.selectHeaderAccept(localVarAccepts);
-        if (localVarAccept != null) localVarHeaderParams.put("Accept", localVarAccept);
+        if (localVarAccept != null)
+            localVarHeaderParams.put("Accept", localVarAccept);
 
-        final String[] localVarContentTypes = {
-            "application/json"
-        };
+        final String[] localVarContentTypes = { "application/json" };
         final String localVarContentType = apiClient.selectHeaderContentType(localVarContentTypes);
         localVarHeaderParams.put("Content-Type", localVarContentType);
 
-        if(progressListener != null) {
+        if (progressListener != null) {
             apiClient.getHttpClient().networkInterceptors().add(new com.squareup.okhttp.Interceptor() {
                 @Override
                 public com.squareup.okhttp.Response intercept(com.squareup.okhttp.Interceptor.Chain chain) throws IOException {
                     com.squareup.okhttp.Response originalResponse = chain.proceed(chain.request());
-                    return originalResponse.newBuilder()
-                    .body(new ProgressResponseBody(originalResponse.body(), progressListener))
-                    .build();
+                    return originalResponse.newBuilder().body(new ProgressResponseBody(originalResponse.body(), progressListener)).build();
                 }
             });
         }
 
-        String[] localVarAuthNames = new String[] {  };
-        return apiClient.buildCall(localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarAuthNames, progressRequestListener);
+        String[] localVarAuthNames = new String[] {};
+        return apiClient.buildCall(localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams,
+                localVarFormParams, localVarAuthNames, progressRequestListener);
     }
 
-    @SuppressWarnings("rawtypes")
-    private com.squareup.okhttp.Call getCaseByIdValidateBeforeCall(String authorization, String id, final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
-        
+    private com.squareup.okhttp.Call getCaseByIdValidateBeforeCall(String authorization, String id,
+            final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener)
+            throws ApiException {
+
         // verify the required parameter 'authorization' is set
         if (authorization == null) {
             throw new ApiException("Missing the required parameter 'authorization' when calling getCaseById(Async)");
         }
-        
+
         // verify the required parameter 'id' is set
         if (id == null) {
             throw new ApiException("Missing the required parameter 'id' when calling getCaseById(Async)");
         }
-        
 
-        com.squareup.okhttp.Call call = getCaseByIdCall(authorization, id, progressListener, progressRequestListener);
-        return call;
-
+        return getCaseByIdCall(authorization, id, progressListener, progressRequestListener);
     }
 
     /**
-     * Consulta caso por Id
-     *  ## **Funcionalidad**  Consulta información de un caso por Id del mismo. &lt;br&gt;  ## **Parámetros**      ##   | Parámetro| Tipo | Requerido | Descripción  |-----|-----|-----|----- |id| path | Si |Id de caso &lt;br&gt;  
-     * @param authorization  (required)
-     * @param id Id del caso (Id de 18 caracteres) (required)
+     * Consulta caso por Id ## **Funcionalidad** Consulta información de un caso por Id del mismo. &lt;br&gt; ## **Parámetros** ## | Parámetro| Tipo |
+     * Requerido | Descripción |-----|-----|-----|----- |id| path | Si |Id de caso &lt;br&gt;
+     * 
+     * @param authorization
+     *            (required)
+     * @param id
+     *            Id del caso (Id de 18 caracteres) (required)
      * @return CaseListRows
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @throws ApiException
+     *             If fail to call the API, e.g. server error or cannot deserialize the response body
      */
     public CaseListRows getCaseById(String authorization, String id) throws ApiException {
         ApiResponse<CaseListRows> resp = getCaseByIdWithHttpInfo(authorization, id);
@@ -286,27 +340,37 @@ public class CasoApi {
     }
 
     /**
-     * Consulta caso por Id
-     *  ## **Funcionalidad**  Consulta información de un caso por Id del mismo. &lt;br&gt;  ## **Parámetros**      ##   | Parámetro| Tipo | Requerido | Descripción  |-----|-----|-----|----- |id| path | Si |Id de caso &lt;br&gt;  
-     * @param authorization  (required)
-     * @param id Id del caso (Id de 18 caracteres) (required)
+     * Consulta caso por Id ## **Funcionalidad** Consulta información de un caso por Id del mismo. &lt;br&gt; ## **Parámetros** ## | Parámetro| Tipo |
+     * Requerido | Descripción |-----|-----|-----|----- |id| path | Si |Id de caso &lt;br&gt;
+     * 
+     * @param authorization
+     *            (required)
+     * @param id
+     *            Id del caso (Id de 18 caracteres) (required)
      * @return ApiResponse&lt;CaseListRows&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @throws ApiException
+     *             If fail to call the API, e.g. server error or cannot deserialize the response body
      */
     public ApiResponse<CaseListRows> getCaseByIdWithHttpInfo(String authorization, String id) throws ApiException {
         com.squareup.okhttp.Call call = getCaseByIdValidateBeforeCall(authorization, id, null, null);
-        Type localVarReturnType = new TypeToken<CaseListRows>(){}.getType();
+        Type localVarReturnType = new TypeToken<CaseListRows>() {
+        }.getType();
         return apiClient.execute(call, localVarReturnType);
     }
 
     /**
-     * Consulta caso por Id (asynchronously)
-     *  ## **Funcionalidad**  Consulta información de un caso por Id del mismo. &lt;br&gt;  ## **Parámetros**      ##   | Parámetro| Tipo | Requerido | Descripción  |-----|-----|-----|----- |id| path | Si |Id de caso &lt;br&gt;  
-     * @param authorization  (required)
-     * @param id Id del caso (Id de 18 caracteres) (required)
-     * @param callback The callback to be executed when the API call finishes
+     * Consulta caso por Id (asynchronously) ## **Funcionalidad** Consulta información de un caso por Id del mismo. &lt;br&gt; ## **Parámetros** ## |
+     * Parámetro| Tipo | Requerido | Descripción |-----|-----|-----|----- |id| path | Si |Id de caso &lt;br&gt;
+     * 
+     * @param authorization
+     *            (required)
+     * @param id
+     *            Id del caso (Id de 18 caracteres) (required)
+     * @param callback
+     *            The callback to be executed when the API call finishes
      * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @throws ApiException
+     *             If fail to process the API call, e.g. serializing the request body object
      */
     public com.squareup.okhttp.Call getCaseByIdAsync(String authorization, String id, final ApiCallback<CaseListRows> callback) throws ApiException {
 
@@ -330,149 +394,198 @@ public class CasoApi {
         }
 
         com.squareup.okhttp.Call call = getCaseByIdValidateBeforeCall(authorization, id, progressListener, progressRequestListener);
-        Type localVarReturnType = new TypeToken<CaseListRows>(){}.getType();
+        Type localVarReturnType = new TypeToken<CaseListRows>() {
+        }.getType();
         apiClient.executeAsync(call, localVarReturnType, callback);
         return call;
     }
+
     /**
      * Build call for getCaseList
-     * @param authorization  (required)
-     * @param rowsPerPage Filas por Pagina (required)
-     * @param actualPage Pagina actual (required)
-     * @param iniDate Fecha de inicio del periodo que se quiere recuperar, formato AAAA-MM-DD (optional)
-     * @param endDate Fecha de fin del periodo que se quiere recuperar, formato AAAA-MM-DD (optional)
-     * @param caseType Tipología del caso (optional)
-     * @param progressListener Progress listener
-     * @param progressRequestListener Progress request listener
+     * 
+     * @param authorization
+     *            (required)
+     * @param rowsPerPage
+     *            Filas por Pagina (required)
+     * @param actualPage
+     *            Pagina actual (required)
+     * @param iniDate
+     *            Fecha de inicio del periodo que se quiere recuperar, formato AAAA-MM-DD (optional)
+     * @param endDate
+     *            Fecha de fin del periodo que se quiere recuperar, formato AAAA-MM-DD (optional)
+     * @param caseType
+     *            Tipología del caso (optional)
+     * @param progressListener
+     *            Progress listener
+     * @param progressRequestListener
+     *            Progress request listener
      * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * @throws ApiException
+     *             If fail to serialize the request body object
      */
-    public com.squareup.okhttp.Call getCaseListCall(String authorization, BigDecimal rowsPerPage, BigDecimal actualPage, LocalDate iniDate, LocalDate endDate, String caseType, final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
+    public com.squareup.okhttp.Call getCaseListCall(String authorization, BigDecimal rowsPerPage, BigDecimal actualPage, LocalDate iniDate,
+            LocalDate endDate, String caseType, final ProgressResponseBody.ProgressListener progressListener,
+            final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/v0/cases";
+        String localVarPath = "/v1/cases";
 
-        List<Pair> localVarQueryParams = new ArrayList<Pair>();
-        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarQueryParams = new ArrayList<>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<>();
         if (rowsPerPage != null)
-        localVarQueryParams.addAll(apiClient.parameterToPair("rowsPerPage", rowsPerPage));
+            localVarQueryParams.addAll(apiClient.parameterToPair("rowsPerPage", rowsPerPage));
         if (actualPage != null)
-        localVarQueryParams.addAll(apiClient.parameterToPair("actualPage", actualPage));
+            localVarQueryParams.addAll(apiClient.parameterToPair("actualPage", actualPage));
         if (iniDate != null)
-        localVarQueryParams.addAll(apiClient.parameterToPair("iniDate", iniDate));
+            localVarQueryParams.addAll(apiClient.parameterToPair("iniDate", iniDate));
         if (endDate != null)
-        localVarQueryParams.addAll(apiClient.parameterToPair("endDate", endDate));
+            localVarQueryParams.addAll(apiClient.parameterToPair("endDate", endDate));
         if (caseType != null)
-        localVarQueryParams.addAll(apiClient.parameterToPair("caseType", caseType));
+            localVarQueryParams.addAll(apiClient.parameterToPair("caseType", caseType));
 
-        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarHeaderParams = new HashMap<>();
         if (authorization != null)
-        localVarHeaderParams.put("Authorization", apiClient.parameterToString(authorization));
+            localVarHeaderParams.put("Authorization", apiClient.parameterToString(authorization));
 
-        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+        Map<String, Object> localVarFormParams = new HashMap<>();
 
-        final String[] localVarAccepts = {
-            "application/json"
-        };
+        final String[] localVarAccepts = { "application/json" };
         final String localVarAccept = apiClient.selectHeaderAccept(localVarAccepts);
-        if (localVarAccept != null) localVarHeaderParams.put("Accept", localVarAccept);
+        if (localVarAccept != null)
+            localVarHeaderParams.put("Accept", localVarAccept);
 
-        final String[] localVarContentTypes = {
-            "application/json"
-        };
+        final String[] localVarContentTypes = { "application/json" };
         final String localVarContentType = apiClient.selectHeaderContentType(localVarContentTypes);
         localVarHeaderParams.put("Content-Type", localVarContentType);
 
-        if(progressListener != null) {
+        if (progressListener != null) {
             apiClient.getHttpClient().networkInterceptors().add(new com.squareup.okhttp.Interceptor() {
                 @Override
                 public com.squareup.okhttp.Response intercept(com.squareup.okhttp.Interceptor.Chain chain) throws IOException {
                     com.squareup.okhttp.Response originalResponse = chain.proceed(chain.request());
-                    return originalResponse.newBuilder()
-                    .body(new ProgressResponseBody(originalResponse.body(), progressListener))
-                    .build();
+                    return originalResponse.newBuilder().body(new ProgressResponseBody(originalResponse.body(), progressListener)).build();
                 }
             });
         }
 
-        String[] localVarAuthNames = new String[] {  };
-        return apiClient.buildCall(localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarAuthNames, progressRequestListener);
+        String[] localVarAuthNames = new String[] {};
+        return apiClient.buildCall(localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams,
+                localVarFormParams, localVarAuthNames, progressRequestListener);
     }
 
-    @SuppressWarnings("rawtypes")
-    private com.squareup.okhttp.Call getCaseListValidateBeforeCall(String authorization, BigDecimal rowsPerPage, BigDecimal actualPage, LocalDate iniDate, LocalDate endDate, String caseType, final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
-        
+    private com.squareup.okhttp.Call getCaseListValidateBeforeCall(String authorization, BigDecimal rowsPerPage, BigDecimal actualPage,
+            LocalDate iniDate, LocalDate endDate, String caseType, final ProgressResponseBody.ProgressListener progressListener,
+            final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
+
         // verify the required parameter 'authorization' is set
         if (authorization == null) {
             throw new ApiException("Missing the required parameter 'authorization' when calling getCaseList(Async)");
         }
-        
+
         // verify the required parameter 'rowsPerPage' is set
         if (rowsPerPage == null) {
             throw new ApiException("Missing the required parameter 'rowsPerPage' when calling getCaseList(Async)");
         }
-        
+
         // verify the required parameter 'actualPage' is set
         if (actualPage == null) {
             throw new ApiException("Missing the required parameter 'actualPage' when calling getCaseList(Async)");
         }
-        
 
-        com.squareup.okhttp.Call call = getCaseListCall(authorization, rowsPerPage, actualPage, iniDate, endDate, caseType, progressListener, progressRequestListener);
-        return call;
-
+        return getCaseListCall(authorization, rowsPerPage, actualPage, iniDate, endDate, caseType, progressListener, progressRequestListener);
     }
 
     /**
-     * Consulta casos del Cableoperador
-     *  ## **Funcionalidad**  Consulta información de casos de un Cableoperador &lt;br&gt;  ## **Parámetros**  Información necesaria, configuración de paginación y filtros de la consulta. Parámetros:  * query - Parámetros que se añaden a la URL. Por ejemplo, en /items?id&#x3D;###, el parámetro de consulta es id.&lt;br&gt; [Parameter Object](https://swagger.io/specification/v2/)   ##    |      Parámetro     |         Tipo         |            Requerido              |                  Descripción                   |  | ----------- | ---------------- | --------------------- | ------------------------------------- |  | rowsPerPage         |  query          | Si  |  Número de registros por pagina   | actualPage          |  query          | Si  |  Número de pagina         | iniDate             |  query          | No  |  Fecha de inicio del intervalo        | endDate             |  query          | No  |  Fecha de fin del intervalo      | caseType            |  query          | No  |  Tipología del caso &lt;br&gt;  
-     * @param authorization  (required)
-     * @param rowsPerPage Filas por Pagina (required)
-     * @param actualPage Pagina actual (required)
-     * @param iniDate Fecha de inicio del periodo que se quiere recuperar, formato AAAA-MM-DD (optional)
-     * @param endDate Fecha de fin del periodo que se quiere recuperar, formato AAAA-MM-DD (optional)
-     * @param caseType Tipología del caso (optional)
+     * Consulta casos del Cableoperador ## **Funcionalidad** Consulta información de casos de un Cableoperador &lt;br&gt; ## **Parámetros**
+     * Información necesaria, configuración de paginación y filtros de la consulta. Parámetros: * query - Parámetros que se añaden a la URL. Por
+     * ejemplo, en /items?id&#x3D;###, el parámetro de consulta es id.&lt;br&gt; [Parameter Object](https://swagger.io/specification/v2/) ## |
+     * Parámetro | Tipo | Requerido | Descripción | | ----------- | ---------------- | --------------------- | ------------------------------------- |
+     * | rowsPerPage | query | Si | Número de registros por pagina | actualPage | query | Si | Número de pagina | iniDate | query | No | Fecha de
+     * inicio del intervalo | endDate | query | No | Fecha de fin del intervalo | caseType | query | No | Tipología del caso &lt;br&gt;
+     * 
+     * @param authorization
+     *            (required)
+     * @param rowsPerPage
+     *            Filas por Pagina (required)
+     * @param actualPage
+     *            Pagina actual (required)
+     * @param iniDate
+     *            Fecha de inicio del periodo que se quiere recuperar, formato AAAA-MM-DD (optional)
+     * @param endDate
+     *            Fecha de fin del periodo que se quiere recuperar, formato AAAA-MM-DD (optional)
+     * @param caseType
+     *            Tipología del caso (optional)
      * @return CasesResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @throws ApiException
+     *             If fail to call the API, e.g. server error or cannot deserialize the response body
      */
-    public CasesResponse getCaseList(String authorization, BigDecimal rowsPerPage, BigDecimal actualPage, LocalDate iniDate, LocalDate endDate, String caseType) throws ApiException {
+    public CasesResponse getCaseList(String authorization, BigDecimal rowsPerPage, BigDecimal actualPage, LocalDate iniDate, LocalDate endDate,
+            String caseType) throws ApiException {
         ApiResponse<CasesResponse> resp = getCaseListWithHttpInfo(authorization, rowsPerPage, actualPage, iniDate, endDate, caseType);
         return resp.getData();
     }
 
     /**
-     * Consulta casos del Cableoperador
-     *  ## **Funcionalidad**  Consulta información de casos de un Cableoperador &lt;br&gt;  ## **Parámetros**  Información necesaria, configuración de paginación y filtros de la consulta. Parámetros:  * query - Parámetros que se añaden a la URL. Por ejemplo, en /items?id&#x3D;###, el parámetro de consulta es id.&lt;br&gt; [Parameter Object](https://swagger.io/specification/v2/)   ##    |      Parámetro     |         Tipo         |            Requerido              |                  Descripción                   |  | ----------- | ---------------- | --------------------- | ------------------------------------- |  | rowsPerPage         |  query          | Si  |  Número de registros por pagina   | actualPage          |  query          | Si  |  Número de pagina         | iniDate             |  query          | No  |  Fecha de inicio del intervalo        | endDate             |  query          | No  |  Fecha de fin del intervalo      | caseType            |  query          | No  |  Tipología del caso &lt;br&gt;  
-     * @param authorization  (required)
-     * @param rowsPerPage Filas por Pagina (required)
-     * @param actualPage Pagina actual (required)
-     * @param iniDate Fecha de inicio del periodo que se quiere recuperar, formato AAAA-MM-DD (optional)
-     * @param endDate Fecha de fin del periodo que se quiere recuperar, formato AAAA-MM-DD (optional)
-     * @param caseType Tipología del caso (optional)
+     * Consulta casos del Cableoperador ## **Funcionalidad** Consulta información de casos de un Cableoperador &lt;br&gt; ## **Parámetros**
+     * Información necesaria, configuración de paginación y filtros de la consulta. Parámetros: * query - Parámetros que se añaden a la URL. Por
+     * ejemplo, en /items?id&#x3D;###, el parámetro de consulta es id.&lt;br&gt; [Parameter Object](https://swagger.io/specification/v2/) ## |
+     * Parámetro | Tipo | Requerido | Descripción | | ----------- | ---------------- | --------------------- | ------------------------------------- |
+     * | rowsPerPage | query | Si | Número de registros por pagina | actualPage | query | Si | Número de pagina | iniDate | query | No | Fecha de
+     * inicio del intervalo | endDate | query | No | Fecha de fin del intervalo | caseType | query | No | Tipología del caso &lt;br&gt;
+     * 
+     * @param authorization
+     *            (required)
+     * @param rowsPerPage
+     *            Filas por Pagina (required)
+     * @param actualPage
+     *            Pagina actual (required)
+     * @param iniDate
+     *            Fecha de inicio del periodo que se quiere recuperar, formato AAAA-MM-DD (optional)
+     * @param endDate
+     *            Fecha de fin del periodo que se quiere recuperar, formato AAAA-MM-DD (optional)
+     * @param caseType
+     *            Tipología del caso (optional)
      * @return ApiResponse&lt;CasesResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @throws ApiException
+     *             If fail to call the API, e.g. server error or cannot deserialize the response body
      */
-    public ApiResponse<CasesResponse> getCaseListWithHttpInfo(String authorization, BigDecimal rowsPerPage, BigDecimal actualPage, LocalDate iniDate, LocalDate endDate, String caseType) throws ApiException {
+    public ApiResponse<CasesResponse> getCaseListWithHttpInfo(String authorization, BigDecimal rowsPerPage, BigDecimal actualPage, LocalDate iniDate,
+            LocalDate endDate, String caseType) throws ApiException {
         com.squareup.okhttp.Call call = getCaseListValidateBeforeCall(authorization, rowsPerPage, actualPage, iniDate, endDate, caseType, null, null);
-        Type localVarReturnType = new TypeToken<CasesResponse>(){}.getType();
+        Type localVarReturnType = new TypeToken<CasesResponse>() {
+        }.getType();
         return apiClient.execute(call, localVarReturnType);
     }
 
     /**
-     * Consulta casos del Cableoperador (asynchronously)
-     *  ## **Funcionalidad**  Consulta información de casos de un Cableoperador &lt;br&gt;  ## **Parámetros**  Información necesaria, configuración de paginación y filtros de la consulta. Parámetros:  * query - Parámetros que se añaden a la URL. Por ejemplo, en /items?id&#x3D;###, el parámetro de consulta es id.&lt;br&gt; [Parameter Object](https://swagger.io/specification/v2/)   ##    |      Parámetro     |         Tipo         |            Requerido              |                  Descripción                   |  | ----------- | ---------------- | --------------------- | ------------------------------------- |  | rowsPerPage         |  query          | Si  |  Número de registros por pagina   | actualPage          |  query          | Si  |  Número de pagina         | iniDate             |  query          | No  |  Fecha de inicio del intervalo        | endDate             |  query          | No  |  Fecha de fin del intervalo      | caseType            |  query          | No  |  Tipología del caso &lt;br&gt;  
-     * @param authorization  (required)
-     * @param rowsPerPage Filas por Pagina (required)
-     * @param actualPage Pagina actual (required)
-     * @param iniDate Fecha de inicio del periodo que se quiere recuperar, formato AAAA-MM-DD (optional)
-     * @param endDate Fecha de fin del periodo que se quiere recuperar, formato AAAA-MM-DD (optional)
-     * @param caseType Tipología del caso (optional)
-     * @param callback The callback to be executed when the API call finishes
+     * Consulta casos del Cableoperador (asynchronously) ## **Funcionalidad** Consulta información de casos de un Cableoperador &lt;br&gt; ##
+     * **Parámetros** Información necesaria, configuración de paginación y filtros de la consulta. Parámetros: * query - Parámetros que se añaden a la
+     * URL. Por ejemplo, en /items?id&#x3D;###, el parámetro de consulta es id.&lt;br&gt; [Parameter Object](https://swagger.io/specification/v2/) ##
+     * | Parámetro | Tipo | Requerido | Descripción | | ----------- | ---------------- | --------------------- | -------------------------------------
+     * | | rowsPerPage | query | Si | Número de registros por pagina | actualPage | query | Si | Número de pagina | iniDate | query | No | Fecha de
+     * inicio del intervalo | endDate | query | No | Fecha de fin del intervalo | caseType | query | No | Tipología del caso &lt;br&gt;
+     * 
+     * @param authorization
+     *            (required)
+     * @param rowsPerPage
+     *            Filas por Pagina (required)
+     * @param actualPage
+     *            Pagina actual (required)
+     * @param iniDate
+     *            Fecha de inicio del periodo que se quiere recuperar, formato AAAA-MM-DD (optional)
+     * @param endDate
+     *            Fecha de fin del periodo que se quiere recuperar, formato AAAA-MM-DD (optional)
+     * @param caseType
+     *            Tipología del caso (optional)
+     * @param callback
+     *            The callback to be executed when the API call finishes
      * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @throws ApiException
+     *             If fail to process the API call, e.g. serializing the request body object
      */
-    public com.squareup.okhttp.Call getCaseListAsync(String authorization, BigDecimal rowsPerPage, BigDecimal actualPage, LocalDate iniDate, LocalDate endDate, String caseType, final ApiCallback<CasesResponse> callback) throws ApiException {
+    public com.squareup.okhttp.Call getCaseListAsync(String authorization, BigDecimal rowsPerPage, BigDecimal actualPage, LocalDate iniDate,
+            LocalDate endDate, String caseType, final ApiCallback<CasesResponse> callback) throws ApiException {
 
         ProgressResponseBody.ProgressListener progressListener = null;
         ProgressRequestBody.ProgressRequestListener progressRequestListener = null;
@@ -493,8 +606,10 @@ public class CasoApi {
             };
         }
 
-        com.squareup.okhttp.Call call = getCaseListValidateBeforeCall(authorization, rowsPerPage, actualPage, iniDate, endDate, caseType, progressListener, progressRequestListener);
-        Type localVarReturnType = new TypeToken<CasesResponse>(){}.getType();
+        com.squareup.okhttp.Call call = getCaseListValidateBeforeCall(authorization, rowsPerPage, actualPage, iniDate, endDate, caseType,
+                progressListener, progressRequestListener);
+        Type localVarReturnType = new TypeToken<CasesResponse>() {
+        }.getType();
         apiClient.executeAsync(call, localVarReturnType, callback);
         return call;
     }

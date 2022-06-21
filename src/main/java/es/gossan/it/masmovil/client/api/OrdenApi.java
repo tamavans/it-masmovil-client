@@ -80,20 +80,20 @@ public class OrdenApi {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/v0/order-items/{id}/cancel".replaceAll("\\{" + "id" + "\\}", apiClient.escapeString(id.toString()));
+        String localVarPath = "/v1/order-items/{id}/cancel".replace("\\{" + "id" + "\\}", apiClient.escapeString(id));
 
-        List<Pair> localVarQueryParams = new ArrayList<Pair>();
-        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarQueryParams = new ArrayList<>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<>();
         if (motivo != null)
             localVarQueryParams.addAll(apiClient.parameterToPair("motivo", motivo));
         if (submotivo != null)
             localVarQueryParams.addAll(apiClient.parameterToPair("submotivo", submotivo));
 
-        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarHeaderParams = new HashMap<>();
         if (authorization != null)
             localVarHeaderParams.put("Authorization", apiClient.parameterToString(authorization));
 
-        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+        Map<String, Object> localVarFormParams = new HashMap<>();
 
         final String[] localVarAccepts = { "application/json" };
         final String localVarAccept = apiClient.selectHeaderAccept(localVarAccepts);
@@ -119,7 +119,6 @@ public class OrdenApi {
                 localVarFormParams, localVarAuthNames, progressRequestListener);
     }
 
-    @SuppressWarnings("rawtypes")
     private com.squareup.okhttp.Call cancelOIValidateBeforeCall(String authorization, String id, String motivo, String submotivo,
             final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener)
             throws ApiException {
@@ -144,9 +143,7 @@ public class OrdenApi {
             throw new ApiException("Missing the required parameter 'submotivo' when calling cancelOI(Async)");
         }
 
-        com.squareup.okhttp.Call call = cancelOICall(authorization, id, motivo, submotivo, progressListener, progressRequestListener);
-        return call;
-
+        return cancelOICall(authorization, id, motivo, submotivo, progressListener, progressRequestListener);
     }
 
     /**
@@ -267,16 +264,16 @@ public class OrdenApi {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/v0/order-items/{id}".replaceAll("\\{" + "id" + "\\}", apiClient.escapeString(id.toString()));
+        String localVarPath = "/v2/order-items/{id}".replace("\\{" + "id" + "\\}", apiClient.escapeString(id));
 
-        List<Pair> localVarQueryParams = new ArrayList<Pair>();
-        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarQueryParams = new ArrayList<>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<>();
 
-        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarHeaderParams = new HashMap<>();
         if (authorization != null)
             localVarHeaderParams.put("Authorization", apiClient.parameterToString(authorization));
 
-        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+        Map<String, Object> localVarFormParams = new HashMap<>();
 
         final String[] localVarAccepts = { "application/json" };
         final String localVarAccept = apiClient.selectHeaderAccept(localVarAccepts);
@@ -302,7 +299,6 @@ public class OrdenApi {
                 localVarFormParams, localVarAuthNames, progressRequestListener);
     }
 
-    @SuppressWarnings("rawtypes")
     private com.squareup.okhttp.Call getOIByIdValidateBeforeCall(String authorization, String id,
             final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener)
             throws ApiException {
@@ -317,9 +313,7 @@ public class OrdenApi {
             throw new ApiException("Missing the required parameter 'id' when calling getOIById(Async)");
         }
 
-        com.squareup.okhttp.Call call = getOIByIdCall(authorization, id, progressListener, progressRequestListener);
-        return call;
-
+        return getOIByIdCall(authorization, id, progressListener, progressRequestListener);
     }
 
     /**
@@ -432,10 +426,10 @@ public class OrdenApi {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/v0/order-items";
+        String localVarPath = "/v1/order-items";
 
-        List<Pair> localVarQueryParams = new ArrayList<Pair>();
-        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarQueryParams = new ArrayList<>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<>();
         if (rowsPerPage != null)
             localVarQueryParams.addAll(apiClient.parameterToPair("rowsPerPage", rowsPerPage));
         if (actualPage != null)
@@ -447,11 +441,11 @@ public class OrdenApi {
         if (endDate != null)
             localVarQueryParams.addAll(apiClient.parameterToPair("endDate", endDate));
 
-        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarHeaderParams = new HashMap<>();
         if (authorization != null)
             localVarHeaderParams.put("Authorization", apiClient.parameterToString(authorization));
 
-        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+        Map<String, Object> localVarFormParams = new HashMap<>();
 
         final String[] localVarAccepts = { "application/json" };
         final String localVarAccept = apiClient.selectHeaderAccept(localVarAccepts);
@@ -477,7 +471,6 @@ public class OrdenApi {
                 localVarFormParams, localVarAuthNames, progressRequestListener);
     }
 
-    @SuppressWarnings("rawtypes")
     private com.squareup.okhttp.Call getOIListValidateBeforeCall(String authorization, BigDecimal rowsPerPage, BigDecimal actualPage, String phone,
             LocalDate iniDate, LocalDate endDate, final ProgressResponseBody.ProgressListener progressListener,
             final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
@@ -497,10 +490,7 @@ public class OrdenApi {
             throw new ApiException("Missing the required parameter 'actualPage' when calling getOIList(Async)");
         }
 
-        com.squareup.okhttp.Call call = getOIListCall(authorization, rowsPerPage, actualPage, phone, iniDate, endDate, progressListener,
-                progressRequestListener);
-        return call;
-
+        return getOIListCall(authorization, rowsPerPage, actualPage, phone, iniDate, endDate, progressListener, progressRequestListener);
     }
 
     /**
@@ -641,16 +631,16 @@ public class OrdenApi {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/v0/order-items/{id}/retry".replaceAll("\\{" + "id" + "\\}", apiClient.escapeString(id.toString()));
+        String localVarPath = "/v1/order-items/{id}/retry".replace("\\{" + "id" + "\\}", apiClient.escapeString(id));
 
-        List<Pair> localVarQueryParams = new ArrayList<Pair>();
-        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarQueryParams = new ArrayList<>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<>();
 
-        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarHeaderParams = new HashMap<>();
         if (authorization != null)
             localVarHeaderParams.put("Authorization", apiClient.parameterToString(authorization));
 
-        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+        Map<String, Object> localVarFormParams = new HashMap<>();
 
         final String[] localVarAccepts = { "application/json" };
         final String localVarAccept = apiClient.selectHeaderAccept(localVarAccepts);
@@ -676,7 +666,6 @@ public class OrdenApi {
                 localVarFormParams, localVarAuthNames, progressRequestListener);
     }
 
-    @SuppressWarnings("rawtypes")
     private com.squareup.okhttp.Call sendOIValidateBeforeCall(String authorization, String id,
             final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener)
             throws ApiException {
@@ -691,9 +680,7 @@ public class OrdenApi {
             throw new ApiException("Missing the required parameter 'id' when calling sendOI(Async)");
         }
 
-        com.squareup.okhttp.Call call = sendOICall(authorization, id, progressListener, progressRequestListener);
-        return call;
-
+        return sendOICall(authorization, id, progressListener, progressRequestListener);
     }
 
     /**
