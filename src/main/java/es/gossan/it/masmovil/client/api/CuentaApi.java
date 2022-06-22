@@ -808,7 +808,7 @@ public class CuentaApi {
      * @throws ApiException
      *             If fail to serialize the request body object
      */
-    public com.squareup.okhttp.Call getAccountListCall(String authorization, Long rowsPerPage, Long actualPage,
+    public com.squareup.okhttp.Call getAccountListCall(String authorization, Long rowsPerPage, Long actualPage, String documentNumber,
             final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener)
             throws ApiException {
         Object localVarPostBody = null;
@@ -822,6 +822,8 @@ public class CuentaApi {
             localVarQueryParams.addAll(apiClient.parameterToPair("rowsPerPage", rowsPerPage));
         if (actualPage != null)
             localVarQueryParams.addAll(apiClient.parameterToPair("actualPage", actualPage));
+        if (documentNumber != null)
+            localVarQueryParams.addAll(apiClient.parameterToPair("documentNumber", documentNumber));
 
         Map<String, String> localVarHeaderParams = new HashMap<>();
         if (authorization != null)
@@ -853,7 +855,7 @@ public class CuentaApi {
                 localVarFormParams, localVarAuthNames, progressRequestListener);
     }
 
-    private com.squareup.okhttp.Call getAccountListValidateBeforeCall(String authorization, Long rowsPerPage, Long actualPage,
+    private com.squareup.okhttp.Call getAccountListValidateBeforeCall(String authorization, Long rowsPerPage, Long actualPage, String documentNumber,
             final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener)
             throws ApiException {
 
@@ -872,7 +874,7 @@ public class CuentaApi {
             throw new ApiException("Missing the required parameter 'actualPage' when calling getAccountList(Async)");
         }
 
-        return getAccountListCall(authorization, rowsPerPage, actualPage, progressListener, progressRequestListener);
+        return getAccountListCall(authorization, rowsPerPage, actualPage, documentNumber, progressListener, progressRequestListener);
     }
 
     /**
@@ -886,12 +888,14 @@ public class CuentaApi {
      *            Filas por Pagina (required)
      * @param actualPage
      *            Pagina actual (required)
+     * @param documentNumber
+     *            Documento de identificación personal (optional)
      * @return AccountsResponse
      * @throws ApiException
      *             If fail to call the API, e.g. server error or cannot deserialize the response body
      */
-    public AccountsResponse getAccountList(String authorization, Long rowsPerPage, Long actualPage) throws ApiException {
-        ApiResponse<AccountsResponse> resp = getAccountListWithHttpInfo(authorization, rowsPerPage, actualPage);
+    public AccountsResponse getAccountList(String authorization, Long rowsPerPage, Long actualPage, String documentNumber) throws ApiException {
+        ApiResponse<AccountsResponse> resp = getAccountListWithHttpInfo(authorization, rowsPerPage, actualPage, documentNumber);
         return resp.getData();
     }
 
@@ -910,8 +914,9 @@ public class CuentaApi {
      * @throws ApiException
      *             If fail to call the API, e.g. server error or cannot deserialize the response body
      */
-    public ApiResponse<AccountsResponse> getAccountListWithHttpInfo(String authorization, Long rowsPerPage, Long actualPage) throws ApiException {
-        com.squareup.okhttp.Call call = getAccountListValidateBeforeCall(authorization, rowsPerPage, actualPage, null, null);
+    public ApiResponse<AccountsResponse> getAccountListWithHttpInfo(String authorization, Long rowsPerPage, Long actualPage, String documentNumber)
+            throws ApiException {
+        com.squareup.okhttp.Call call = getAccountListValidateBeforeCall(authorization, rowsPerPage, actualPage, documentNumber, null, null);
         Type localVarReturnType = new TypeToken<AccountsResponse>() {
         }.getType();
         return apiClient.execute(call, localVarReturnType);
@@ -934,7 +939,7 @@ public class CuentaApi {
      * @throws ApiException
      *             If fail to process the API call, e.g. serializing the request body object
      */
-    public com.squareup.okhttp.Call getAccountListAsync(String authorization, Long rowsPerPage, Long actualPage,
+    public com.squareup.okhttp.Call getAccountListAsync(String authorization, Long rowsPerPage, Long actualPage, String documentNumber,
             final ApiCallback<AccountsResponse> callback) throws ApiException {
 
         ProgressResponseBody.ProgressListener progressListener = null;
@@ -956,7 +961,7 @@ public class CuentaApi {
             };
         }
 
-        com.squareup.okhttp.Call call = getAccountListValidateBeforeCall(authorization, rowsPerPage, actualPage, progressListener,
+        com.squareup.okhttp.Call call = getAccountListValidateBeforeCall(authorization, rowsPerPage, actualPage, documentNumber, progressListener,
                 progressRequestListener);
         Type localVarReturnType = new TypeToken<AccountsResponse>() {
         }.getType();
