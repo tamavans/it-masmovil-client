@@ -10,7 +10,6 @@
  * Do not edit the class manually.
  */
 
-
 package es.gossan.it.masmovil.client.model;
 
 import java.util.Objects;
@@ -24,69 +23,81 @@ import io.swagger.annotations.ApiModelProperty;
  */
 @javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2020-09-01T08:11:05.299Z")
 
-
-
 public class Promotions {
-  @SerializedName("id")
-  private String id = null;
+    @SerializedName("Id")
+    private String id = null;
 
-  public Promotions id(String id) {
-    this.id = id;
-    return this;
-  }
+    @SerializedName("Nombre")
+    private String nombre = null;
 
-   /**
-   * Id de 18 caracteres de la Promoción
-   * @return id
-  **/
-  @ApiModelProperty(example = "01t8E0000094Zj7QAE", value = "Id de 18 caracteres de la Promoción")
-  public String getId() {
-    return id;
-  }
-
-  public void setId(String id) {
-    this.id = id;
-  }
-
-
-  @Override
-  public boolean equals(java.lang.Object o) {
-    if (this == o) {
-      return true;
+    public Promotions id(String id) {
+        this.id = id;
+        return this;
     }
-    if (o == null || getClass() != o.getClass()) {
-      return false;
+
+    public Promotions nombre(String nombre) {
+        this.nombre = nombre;
+        return this;
     }
-    Promotions promotions = (Promotions) o;
-    return Objects.equals(this.id, promotions.id);
-  }
 
-  @Override
-  public int hashCode() {
-    return Objects.hash(id);
-  }
-
-
-  @Override
-  public String toString() {
-    StringBuilder sb = new StringBuilder();
-    sb.append("class Promotions {\n");
-    
-    sb.append("    id: ").append(toIndentedString(id)).append("\n");
-    sb.append("}");
-    return sb.toString();
-  }
-
-  /**
-   * Convert the given object to string with each line indented by 4 spaces
-   * (except the first line).
-   */
-  private String toIndentedString(java.lang.Object o) {
-    if (o == null) {
-      return "null";
+    /**
+     * Id de 18 caracteres de la Promoción
+     * @return id
+     **/
+    @ApiModelProperty(example = "01t8E0000094Zj7QAE", value = "Id de 18 caracteres de la Promoción")
+    public String getId() {
+        return id;
     }
-    return o.toString().replace("\n", "\n    ");
-  }
+
+    public void setId(String id) {
+        this.id = id;
+    }
+
+    @ApiModelProperty(example = "Promoción 1Gb", value = "Nombre de la Promoción")
+    public String getNombre() {
+        return nombre;
+    }
+
+    public void setNombre(String nombre) {
+        this.nombre = nombre;
+    }
+
+    @Override
+    public boolean equals(java.lang.Object o) {
+        if (this == o) {
+            return true;
+        }
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
+        Promotions promotions = (Promotions) o;
+        return Objects.equals(this.id, promotions.id) && Objects.equals(this.nombre, promotions.nombre);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(id, nombre);
+    }
+
+    @Override
+    public String toString() {
+        StringBuilder sb = new StringBuilder();
+        sb.append("class Promotions {\n");
+
+        sb.append("    id: ").append(toIndentedString(id)).append("\n");
+        sb.append("    nombre: ").append(toIndentedString(nombre)).append("\n");
+        sb.append("}");
+        return sb.toString();
+    }
+
+    /**
+     * Convert the given object to string with each line indented by 4 spaces (except the first line).
+     */
+    private String toIndentedString(java.lang.Object o) {
+        if (o == null) {
+            return "null";
+        }
+        return o.toString().replace("\n", "\n    ");
+    }
 
 }
-
