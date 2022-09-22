@@ -16,13 +16,13 @@ import java.util.Objects;
 
 import com.google.gson.annotations.SerializedName;
 
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 
 /**
  * LoginRequest
  */
 
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2022-06-21T11:31:49.429Z[GMT]")
+@javax.annotation.Generated(value = "io.swagger.codegen.v3.generators.java.JavaClientCodegen", date = "2022-09-21T11:43:18.819Z[GMT]")
 public class LoginRequest {
     @SerializedName("username")
     private String username = null;
@@ -40,7 +40,7 @@ public class LoginRequest {
      * 
      * @return username
      **/
-    @ApiModelProperty(example = "apicommunity@cablemovil.es.api", required = true, value = "Login Username")
+    @Schema(example = "apicommunity@cablemovil.es.api", required = true, description = "Login Username")
     public String getUsername() {
         return username;
     }
@@ -59,7 +59,7 @@ public class LoginRequest {
      * 
      * @return password
      **/
-    @ApiModelProperty(example = "CableMovil0521", required = true, value = "Login User Password")
+    @Schema(example = "CableMovil0521", required = true, description = "Login User Password")
     public String getPassword() {
         return password;
     }

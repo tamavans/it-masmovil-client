@@ -16,13 +16,13 @@ import java.util.Objects;
 
 import com.google.gson.annotations.SerializedName;
 
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 
 /**
  * PriceInfo
  */
 
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2022-06-21T11:31:49.429Z[GMT]")
+@javax.annotation.Generated(value = "io.swagger.codegen.v3.generators.java.JavaClientCodegen", date = "2022-09-21T11:43:18.819Z[GMT]")
 public class PriceInfo {
     @SerializedName("price")
     private String price = null;
@@ -40,7 +40,7 @@ public class PriceInfo {
      * 
      * @return price
      **/
-    @ApiModelProperty(example = "16.45", value = "Precio")
+    @Schema(example = "16.45", description = "Precio")
     public String getPrice() {
         return price;
     }
@@ -59,7 +59,7 @@ public class PriceInfo {
      * 
      * @return chargetype
      **/
-    @ApiModelProperty(example = "Precio Recurrente Mensual", value = "Tipo de cargo")
+    @Schema(example = "Precio Recurrente Mensual", description = "Tipo de cargo")
     public String getChargetype() {
         return chargetype;
     }

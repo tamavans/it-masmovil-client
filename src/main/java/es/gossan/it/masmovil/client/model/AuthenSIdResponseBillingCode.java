@@ -16,14 +16,13 @@ import java.util.Objects;
 
 import com.google.gson.annotations.SerializedName;
 
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 
 /**
  * Código de facturación
  */
-@ApiModel(description = "Código de facturación")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2022-06-21T11:31:49.429Z[GMT]")
+@Schema(description = "Código de facturación")
+@javax.annotation.Generated(value = "io.swagger.codegen.v3.generators.java.JavaClientCodegen", date = "2022-09-21T11:43:18.819Z[GMT]")
 public class AuthenSIdResponseBillingCode {
     @SerializedName("factCode")
     private Boolean factCode = null;
@@ -37,7 +36,7 @@ public class AuthenSIdResponseBillingCode {
      * 
      * @return factCode
      **/
-    @ApiModelProperty(example = "true", value = " ")
+    @Schema(example = "true", description = " ")
     public Boolean isFactCode() {
         return factCode;
     }
