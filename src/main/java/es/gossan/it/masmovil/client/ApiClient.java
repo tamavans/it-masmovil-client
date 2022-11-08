@@ -57,6 +57,7 @@ import com.squareup.okhttp.Call;
 import com.squareup.okhttp.Callback;
 import com.squareup.okhttp.FormEncodingBuilder;
 import com.squareup.okhttp.Headers;
+import com.squareup.okhttp.Interceptor;
 import com.squareup.okhttp.MediaType;
 import com.squareup.okhttp.MultipartBuilder;
 import com.squareup.okhttp.OkHttpClient;
@@ -91,7 +92,7 @@ public class ApiClient {
     private OkHttpClient httpClient;
     private JSON json;
 
-    private HttpLoggingInterceptor loggingInterceptor;
+    private Interceptor loggingInterceptor;
 
     /*
      * Constructor for ApiClient
@@ -412,8 +413,11 @@ public class ApiClient {
     public ApiClient setDebugging(boolean debugging) {
         if (debugging != this.debugging) {
             if (debugging) {
-                loggingInterceptor = new HttpLoggingInterceptor();
-                loggingInterceptor.setLevel(Level.BODY);
+                if (loggingInterceptor == null) {
+                    HttpLoggingInterceptor httpLoggingInterceptor = new HttpLoggingInterceptor();
+                    httpLoggingInterceptor.setLevel(Level.BODY);
+                    loggingInterceptor = httpLoggingInterceptor;
+                }
                 httpClient.interceptors().add(loggingInterceptor);
             } else {
                 httpClient.interceptors().remove(loggingInterceptor);
@@ -1298,5 +1302,14 @@ public class ApiClient {
         } catch (IOException e) {
             throw new AssertionError(e);
         }
+    }
+
+    public Interceptor getLoggingInterceptor() {
+        return loggingInterceptor;
+    }
+
+    public ApiClient setLoggingInterceptor(Interceptor loggingInterceptor) {
+        this.loggingInterceptor = loggingInterceptor;
+        return this;
     }
 }
