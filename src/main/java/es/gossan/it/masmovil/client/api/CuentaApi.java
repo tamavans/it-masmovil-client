@@ -1857,8 +1857,20 @@ public class CuentaApi {
      */
     public OrdersResponse getOrderHierarchy(String id, BigDecimal rowsPerPage, BigDecimal actualPage, String phone, LocalDate iniDate,
             LocalDate endDate) throws ApiException {
-        ApiResponse<OrdersResponse> resp = getOrderHierarchyWithHttpInfo(id, rowsPerPage, actualPage, phone, iniDate, endDate);
-        return resp.getData();
+        try {
+            ApiResponse<OrdersResponse> resp = getOrderHierarchyWithHttpInfo(id, rowsPerPage, actualPage, phone, iniDate, endDate);
+            return resp.getData();
+        } catch (ApiException e) {
+            /*
+             * Másmóvil tiene un problema con ciertos clientes que al consultar las órdenes del cliente devuelve el siguiente error, en este caso
+             * indicamos devolvemos una respuesta vacía.
+             */
+            if (e.getCode() == 500 && e.getMessage() != null && e.getMessage().contains("Attempt to de-reference a null object")) {
+                return new OrdersResponse();
+            }
+
+            throw e;
+        }
     }
 
     /**
