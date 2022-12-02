@@ -1865,7 +1865,7 @@ public class CuentaApi {
              * Másmóvil tiene un problema con ciertos clientes que al consultar las órdenes del cliente devuelve el siguiente error, en este caso
              * indicamos devolvemos una respuesta vacía.
              */
-            if (e.getCode() == 500 && e.getMessage() != null && e.getMessage().contains("Attempt to de-reference a null object")) {
+            if (e.getCode() == 500 && e.getMessage() != null && e.getResponseBody().contains("Attempt to de-reference a null object")) {
                 return new OrdersResponse();
             }
 
