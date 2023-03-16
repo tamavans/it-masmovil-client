@@ -24,14 +24,6 @@ import org.threeten.bp.LocalDate;
 
 import com.google.gson.reflect.TypeToken;
 
-import es.gossan.it.masmovil.client.ApiCallback;
-import es.gossan.it.masmovil.client.ApiClient;
-import es.gossan.it.masmovil.client.ApiException;
-import es.gossan.it.masmovil.client.ApiResponse;
-import es.gossan.it.masmovil.client.Configuration;
-import es.gossan.it.masmovil.client.Pair;
-import es.gossan.it.masmovil.client.ProgressRequestBody;
-import es.gossan.it.masmovil.client.ProgressResponseBody;
 import es.gossan.it.masmovil.client.model.CaseAttachmentList;
 import es.gossan.it.masmovil.client.model.CaseCommentList;
 import es.gossan.it.masmovil.client.model.CaseHistoryList;
@@ -41,6 +33,14 @@ import es.gossan.it.masmovil.client.model.CasesResponse;
 import es.gossan.it.masmovil.client.model.NewCaseAttachment;
 import es.gossan.it.masmovil.client.model.NewCaseComment;
 import es.gossan.it.masmovil.client.model.UpdateCase;
+import es.gossan.it.rest.client.ApiCallback;
+import es.gossan.it.rest.client.ApiClient;
+import es.gossan.it.rest.client.ApiException;
+import es.gossan.it.rest.client.ApiResponse;
+import es.gossan.it.rest.client.Configuration;
+import es.gossan.it.rest.client.Pair;
+import es.gossan.it.rest.client.ProgressRequestBody;
+import es.gossan.it.rest.client.ProgressResponseBody;
 
 public class CasoApi {
     private ApiClient apiClient;
