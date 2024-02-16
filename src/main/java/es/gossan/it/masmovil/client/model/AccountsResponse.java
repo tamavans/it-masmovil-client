@@ -24,7 +24,7 @@ import io.swagger.v3.oas.annotations.media.Schema;
  * Resultado de la consulta de Clientes de un Cable Operador
  */
 @Schema(description = "Resultado de la consulta de Clientes de un Cable Operador")
-@javax.annotation.Generated(value = "io.swagger.codegen.v3.generators.java.JavaClientCodegen", date = "2022-09-21T11:43:18.819Z[GMT]")
+@javax.annotation.processing.Generated(value = "io.swagger.codegen.v3.generators.java.JavaClientCodegen", date = "2022-09-21T11:43:18.819Z[GMT]")
 public class AccountsResponse {
     @SerializedName("headers")
     private List<String> headers = null;

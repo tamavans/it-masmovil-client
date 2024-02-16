@@ -21,7 +21,7 @@ import io.swagger.v3.oas.annotations.media.Schema;
  * Informacion de Consumos
  */
 @Schema(description = "Informacion de Consumos")
-@javax.annotation.Generated(value = "io.swagger.codegen.v3.generators.java.JavaClientCodegen", date = "2022-09-21T11:43:18.819Z[GMT]")
+@javax.annotation.processing.Generated(value = "io.swagger.codegen.v3.generators.java.JavaClientCodegen", date = "2022-09-21T11:43:18.819Z[GMT]")
 public class UsageResponse extends ArrayList<UsageResponseInner> {
 
     @Override

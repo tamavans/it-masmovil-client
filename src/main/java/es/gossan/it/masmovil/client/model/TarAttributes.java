@@ -22,7 +22,7 @@ import io.swagger.v3.oas.annotations.media.Schema;
  * Atributos de la tarifa
  */
 @Schema(description = "Atributos de la tarifa")
-@javax.annotation.Generated(value = "io.swagger.codegen.v3.generators.java.JavaClientCodegen", date = "2022-09-21T11:43:18.819Z[GMT]")
+@javax.annotation.processing.Generated(value = "io.swagger.codegen.v3.generators.java.JavaClientCodegen", date = "2022-09-21T11:43:18.819Z[GMT]")
 public class TarAttributes {
     @SerializedName("Fecha_planificada_de_solicitud_de_portabilidad")
     private String fechaPlanificadaDeSolicitudDePortabilidad = null;

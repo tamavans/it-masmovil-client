@@ -22,7 +22,7 @@ import io.swagger.v3.oas.annotations.media.Schema;
  * Atributos de la orden
  */
 @Schema(description = "Atributos de la orden")
-@javax.annotation.Generated(value = "io.swagger.codegen.v3.generators.java.JavaClientCodegen", date = "2022-09-21T11:43:18.819Z[GMT]")
+@javax.annotation.processing.Generated(value = "io.swagger.codegen.v3.generators.java.JavaClientCodegen", date = "2022-09-21T11:43:18.819Z[GMT]")
 public class Attributes {
     @SerializedName("Apellidos")
     private String apellidos = null;
